@@ -80,4 +80,4 @@ function upd(){btn.disabled=!boxes.every(function(b){return b.checked})}
 boxes.forEach(function(b){b.addEventListener('change',upd)});
 btn.addEventListener('click',function(){if(btn.disabled)return;mark();el.hidden=true;root.classList.remove('glo-gate-open')});
 el.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].slice.call(el.querySelectorAll('input,button:not([disabled]),a')),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
-})();</script></body></html>
+})();</script><script src="/glo-cart.js" data-glo="cart"></script></body></html>
