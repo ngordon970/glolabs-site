@@ -136,6 +136,6 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 
 ## Round 12: payment logos
 
-- Checkout payment rows now use brand marks (Venmo, Cash App, PayPal, Zelle tiles; Visa, Mastercard, Amex, Apple Pay, Google Pay in the card row) instead of letter tiles. These are inline-SVG approximations drawn for the design preview. In Lapis, keep the official logo files already used on the live checkout.
+- Checkout payment rows now use brand marks (Venmo, Cash App, PayPal, Zelle tiles; Visa, Mastercard, Amex, Apple Pay, Google Pay in the card row) instead of letter tiles. Venmo, Cash App, PayPal and Zelle use the real logo images supplied by Noah (resized to 160px in `assets/pay/`). The card brands (Visa, Mastercard, Amex, Apple Pay, Google Pay) are still inline-SVG approximations; in Lapis, keep the official files already used on the live checkout.
 
 - Zelle "Save 5%" badge and the Zelle discount math were removed on request.
