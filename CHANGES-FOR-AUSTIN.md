@@ -77,3 +77,9 @@ including two of the three certificates and the data rows inside the certificate
 - **Product cards (home + catalog)**: every card now has a size pill, including single-size products (taken from each product page). Title, size pills and price are centered.
 - **Catalog**: H1 "Research compounds"; subtitle and "All" chip removed; taller search bar with shadow and focus ring; sort dropdown (Featured default, price low to high, high to low, A-Z) plus a live "18 compounds" count. Sort and search are inline JS (`data-glo="catalog-tools"`). In Lapis this needs real implementation: sort by lowest variant price, name, and original order. Cards carry `data-i`, `data-price`, `data-name` for this.
 - **Home "About" (desktop)**: logo + "Research Peptides" lockup removed; replaced by a heading, copy, a "Read the lab results" button and three proof-point cards.
+
+## Round 4: lab results page, header
+
+- **Header**: the arrow-to-catalog button is removed on every page. On mobile the cart and menu buttons now sit together as a matching pair.
+- **Announcement bar + page background on inner pages**: lab results, about, contact, faq and affiliate render the bar, header and footer outside `<main>`, so the `#lapis-main` rules missed them (the bar showed unstyled, and the page background was the old blue). The bar rules are now un-prefixed and there is an un-prefixed `.lf-page` block in section 4.
+- **/lab-results**: cream background, gold eyebrow, trust chips (16 certificates on file, independent lab, tied to a batch), styled lot lookup, a prominent live search with count (inline JS, `data-glo="lab-search"`), certificate cards with a product thumbnail, batch, green "Tested" date chip and a View button (1 / 2 / 3 columns), a restyled "How our testing works", and a closing "Read the report, then order" button to the catalog. The View buttons are the original ones, so their behavior is unchanged. The thumbnails reuse the catalog product photos.
