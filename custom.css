@@ -1,1 +1,294 @@
-/* Overrides: put your design changes here, then send them to Austin. */
+/* ==========================================================================
+   Glo Labs – design overrides ("clean + warm" refresh)
+   --------------------------------------------------------------------------
+   Everything is prefixed with #lapis-main so it beats the Lapis theme rules
+   AND the existing inline "Custom CSS" block without needing more !important
+   wars. In Lapis, paste this whole file into the Custom CSS box (after the
+   existing rules) – see CHANGES-FOR-AUSTIN.md.
+   Sections: 1 Palette · 2 Type · 3 Announcement bar · 4 Header · 5 Buttons
+             6 Hero + countdown · 7 Benefits · 8 Product cards · 9 Product page
+             10 Misc polish
+   ========================================================================== */
+
+/* ---------- 1. PALETTE ---------------------------------------------------
+   One warm family instead of brown + cool blue-grey.
+   brand brown #4A4038 · glo gold #B8862B · deep gold #8A6420 · cream #F6F2EC
+   ink #1F1915 · muted #6B6159 · line #E9E2D8 · verified green #1E7A4A     */
+#lapis-main {
+  --background: 0 0% 100% !important;
+  --foreground: 28 20% 10% !important;
+  --card: 0 0% 100% !important;
+  --card-foreground: 28 20% 10% !important;
+  --primary: 26 14% 25% !important;
+  --primary-foreground: 0 0% 100% !important;
+  --secondary: 36 33% 94% !important;
+  --secondary-foreground: 26 14% 25% !important;
+  --muted: 36 33% 95% !important;
+  --muted-foreground: 28 9% 38% !important;
+  --accent: 40 61% 44% !important;
+  --accent-foreground: 0 0% 100% !important;
+  --border: 36 28% 88% !important;
+  --input: 36 28% 88% !important;
+  --theme-accent: 40 61% 44% !important;
+  /* product-card / PDP image wells: one neutral tone instead of 4 pastels */
+  --aionsci-well-lavender: 36 33% 94% !important;
+  --aionsci-well-rose: 36 33% 94% !important;
+  --aionsci-well-mint: 36 33% 94% !important;
+  --aionsci-well-grey: 36 33% 94% !important;
+  --aionsci-teal: 40 61% 44% !important;
+  --aionsci-teal-deep: 40 66% 32% !important;
+  --aionsci-orange: 40 61% 44% !important;
+  --aionsci-violet: 26 14% 25% !important;
+  --aionsci-plum: 26 14% 25% !important;
+  --aionsci-grad-from: 26 14% 25% !important;
+  --aionsci-grad-to: 26 14% 25% !important;
+  --brand-gradient: linear-gradient(120deg, #4A4038 0%, #B8862B 100%) !important;
+  --glo-ink: #1F1915;
+  --glo-brand-brown: #4A4038;
+  --glo-gold: #B8862B;
+  --glo-gold-deep: #8A6420;
+  --glo-gold-soft: #E9C77B;
+  --glo-cream: #F6F2EC;
+  --glo-line: #E9E2D8;
+  --glo-muted: #6B6159;
+  --glo-green: #1E7A4A;
+  --glo-shadow: 0 1px 2px rgba(31,25,21,.05), 0 8px 24px -8px rgba(31,25,21,.10);
+  /* one font family for UI; Geist stays for big headings */
+  --font-accent: "Inter", system-ui, sans-serif !important;
+}
+/* page background: very light warm tone on mobile so white cards separate */
+#lapis-main .theme-aionsci { background: #FBF9F5 !important; }
+@media (min-width: 1024px) { #lapis-main .theme-aionsci { background: #fff !important; } }
+
+/* ---------- 2. TYPE ------------------------------------------------------ */
+#lapis-main .aionsci-exo,
+#lapis-main .font-aionsci-ui,
+#lapis-main .lf-accent { font-family: "Inter", system-ui, sans-serif !important; }
+#lapis-main h1, #lapis-main h2, #lapis-main h3 { letter-spacing: -0.02em; }
+#lapis-main h2.font-aionsci-display { font-weight: 800 !important; color: var(--glo-ink); }
+
+/* ---------- 3. ANNOUNCEMENT BAR ----------------------------------------- */
+#lapis-main .glo-announce {
+  background: var(--glo-brand-brown); color: #fff; text-align: center;
+  font: 600 12px/1.3 "Inter", system-ui, sans-serif; letter-spacing: .02em;
+  padding: 9px 16px;
+}
+#lapis-main .glo-announce span { color: var(--glo-gold-soft); padding: 0 6px; }
+#lapis-main .glo-announce em { font-style: normal; }
+@media (max-width: 520px) { #lapis-main .glo-announce .glo-x { display: none; } }
+@media (min-width: 1024px) { #lapis-main .glo-announce { font-size: 13px; padding: 10px 16px; } }
+
+/* ---------- 4. HEADER ---------------------------------------------------- */
+#lapis-main header.sticky {
+  background: rgba(255,255,255,.96) !important; border-bottom: 1px solid var(--glo-line) !important;
+  backdrop-filter: saturate(1.4) blur(8px);
+}
+#lapis-main header nav a { font-weight: 600 !important; letter-spacing: 0 !important; color: var(--glo-ink); }
+#lapis-main header nav a:hover { color: var(--glo-gold-deep); }
+
+/* ---------- 5. BUTTONS --------------------------------------------------- */
+#lapis-main .aionsci-btn,
+#lapis-main .aionsci-btn-primary {
+  background: var(--glo-brand-brown) !important; background-image: none !important; color: #fff !important;
+  border: 0 !important; border-radius: 999px !important; font-weight: 700 !important;
+  box-shadow: 0 6px 16px -6px rgba(74,64,56,.45) !important;
+  transition: background .15s, transform .15s, box-shadow .15s;
+}
+#lapis-main .aionsci-btn:hover:not(:disabled) { background: #362E28 !important; transform: translateY(-1px); }
+#lapis-main .aionsci-btn-outline {
+  background: #fff !important; color: var(--glo-brand-brown) !important; font-weight: 700 !important;
+  border: 1.5px solid #D8CDBD !important; border-radius: 999px !important; box-shadow: none !important;
+}
+#lapis-main .aionsci-btn-outline:hover { border-color: var(--glo-brand-brown) !important; }
+#lapis-main .aionsci-btn:focus-visible, #lapis-main .aionsci-btn-outline:focus-visible,
+#lapis-main .glo-btn:focus-visible { outline: 3px solid var(--glo-gold) !important; outline-offset: 2px; }
+
+/* ---------- 6. HERO + COUNTDOWN ----------------------------------------- */
+#lapis-main .lf-section-hero {
+  background: linear-gradient(180deg, #F6F2EC 0%, #FBF9F5 100%);
+  padding-top: 0 !important;
+}
+#lapis-main .lf-section-hero > div { padding-top: 28px !important; padding-bottom: 28px !important; row-gap: 8px; }
+#lapis-main .lf-section-hero .lf-hero-headline {
+  font-size: clamp(34px, 9.6vw, 46px) !important; line-height: 1.04 !important;
+  font-weight: 800 !important; letter-spacing: -0.03em !important; color: var(--glo-ink) !important;
+}
+#lapis-main .lf-section-hero .lf-hero-headline::after {
+  width: 48px !important; height: 4px !important; margin-top: 14px !important;
+  background: linear-gradient(90deg, #B8862B, #E9C77B) !important;
+}
+#lapis-main .lf-section-hero p { color: var(--glo-muted) !important; }
+#lapis-main .lf-section-hero p.lg\:block { color: var(--glo-muted) !important; font-weight: 500 !important; }
+/* old 3-tile list in hero is replaced by the benefits strip below it */
+#lapis-main .lf-section-hero ul { display: none !important; }
+/* text first on mobile (CTA above the fold), image second */
+#lapis-main .lf-section-hero .lf-hero-media { order: 2 !important; max-width: 340px; margin-top: 4px; }
+@media (min-width: 640px) { #lapis-main .lf-section-hero .lf-hero-media { max-width: 420px; } }
+@media (min-width: 1024px) {
+  #lapis-main .lf-section-hero { background: linear-gradient(100deg, #F6F2EC 0%, #FBF9F5 55%, #fff 100%); }
+  #lapis-main .lf-section-hero > div { padding-top: 64px !important; padding-bottom: 64px !important; align-items: center !important; }
+  #lapis-main .lf-section-hero .lf-hero-headline { font-size: clamp(52px, 4.4vw, 68px) !important; }
+  #lapis-main .lf-section-hero .lf-hero-media { order: 0 !important; max-width: none; }
+  #lapis-main .lf-section-hero .lf-hero-media img { max-width: 78% !important; margin: 0 auto !important; display: block !important; }
+}
+
+/* countdown card */
+#lapis-main .glo-deal {
+  display: inline-flex; flex-direction: column; gap: 10px; margin-top: 20px;
+  padding: 14px 16px 16px; border-radius: 18px; background: #fff;
+  border: 1px solid var(--glo-line); box-shadow: var(--glo-shadow);
+}
+#lapis-main .glo-deal-label {
+  display: flex; align-items: center; gap: 8px;
+  font: 700 12px/1 "Inter", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--glo-gold-deep);
+}
+#lapis-main .glo-deal-label i { width: 8px; height: 8px; border-radius: 50%; background: #D64545; box-shadow: 0 0 0 0 rgba(214,69,69,.5); animation: glo-pulse 1.8s infinite; }
+@keyframes glo-pulse { 70% { box-shadow: 0 0 0 8px rgba(214,69,69,0); } 100% { box-shadow: 0 0 0 0 rgba(214,69,69,0); } }
+@media (prefers-reduced-motion: reduce) { #lapis-main .glo-deal-label i { animation: none; } }
+#lapis-main .glo-timer { display: flex; gap: 8px; }
+#lapis-main .glo-timer > div {
+  min-width: 64px; padding: 9px 8px 8px; border-radius: 12px; text-align: center;
+  background: var(--glo-brand-brown); color: #fff;
+}
+#lapis-main .glo-timer b { display: block; font: 800 26px/1 "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+#lapis-main .glo-timer small { display: block; margin-top: 5px; font: 600 9.5px/1 "Inter", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--glo-gold-soft); }
+
+/* hero CTA buttons (Ascend-style pills) */
+#lapis-main .glo-cta { display: flex; gap: 10px; margin-top: 22px; max-width: 460px; }
+#lapis-main .glo-btn {
+  flex: 1 1 0; min-height: 54px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 999px; font: 700 15px/1 "Inter", system-ui, sans-serif; text-decoration: none; white-space: nowrap;
+  transition: background .15s, transform .15s, border-color .15s;
+}
+#lapis-main .glo-btn-primary { background: var(--glo-brand-brown); color: #fff; box-shadow: 0 8px 20px -8px rgba(74,64,56,.55); }
+#lapis-main .glo-btn-primary:hover { background: #362E28; transform: translateY(-1px); }
+#lapis-main .glo-btn-outline { background: #fff; color: var(--glo-brand-brown); border: 1.5px solid #D8CDBD; }
+#lapis-main .glo-btn-outline:hover { border-color: var(--glo-brand-brown); }
+@media (min-width: 1024px) { #lapis-main .glo-btn { flex: 0 1 auto; min-width: 190px; min-height: 58px; font-size: 16px; } }
+
+/* ---------- 7. BENEFITS STRIP ------------------------------------------- */
+#lapis-main .glo-benefits { background: #fff; border-bottom: 1px solid var(--glo-line); }
+#lapis-main .glo-benefits ul {
+  list-style: none; margin: 0 auto; padding: 0; max-width: 1240px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#lapis-main .glo-benefits li {
+  display: flex; align-items: center; gap: 12px; padding: 18px 16px;
+  border-bottom: 1px solid var(--glo-line); border-right: 1px solid var(--glo-line);
+}
+#lapis-main .glo-benefits li:nth-child(2n) { border-right: 0; }
+#lapis-main .glo-benefits li:nth-last-child(-n+2) { border-bottom: 0; }
+#lapis-main .glo-benefits .ico {
+  flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--glo-brand-brown); color: var(--glo-gold-soft);
+}
+#lapis-main .glo-benefits .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#lapis-main .glo-benefits b { display: block; font: 800 13px/1.2 "Inter", system-ui, sans-serif; letter-spacing: .02em; text-transform: uppercase; color: var(--glo-ink); }
+#lapis-main .glo-benefits span.sub { display: block; margin-top: 3px; font: 400 12.5px/1.3 "Inter", system-ui, sans-serif; color: var(--glo-muted); }
+@media (min-width: 1024px) {
+  #lapis-main .glo-benefits ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #lapis-main .glo-benefits li { padding: 28px 28px; border-bottom: 0; border-right: 1px solid var(--glo-line); }
+  #lapis-main .glo-benefits li:nth-child(2n) { border-right: 1px solid var(--glo-line); }
+  #lapis-main .glo-benefits li:last-child { border-right: 0; }
+  #lapis-main .glo-benefits .ico { width: 52px; height: 52px; }
+  #lapis-main .glo-benefits b { font-size: 14px; }
+  #lapis-main .glo-benefits span.sub { font-size: 14px; }
+}
+
+/* ---------- 8. PRODUCT CARDS (home carousel, catalog, "completes the set") */
+#lapis-main .lf-card {
+  border: 1px solid var(--glo-line) !important; border-radius: 18px !important; background: #fff !important;
+  box-shadow: var(--glo-shadow) !important; transition: transform .2s, box-shadow .2s;
+}
+@media (hover: hover) { #lapis-main .lf-card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(31,25,21,.06), 0 16px 32px -12px rgba(31,25,21,.18) !important; } }
+#lapis-main .lf-card .lf-card-media { background: var(--glo-cream) !important; }
+/* purity chip: same style everywhere */
+#lapis-main .lf-card .lf-card-media > span {
+  background: rgba(255,255,255,.94) !important; color: var(--glo-green) !important;
+  border: 1px solid rgba(30,122,74,.18) !important; font: 700 11.5px/1 "Inter", system-ui, sans-serif !important;
+  padding: 6px 9px !important; top: 10px !important; right: 10px !important;
+}
+#lapis-main .lf-card > div:last-child { padding: 14px 14px 16px !important; }
+@media (min-width: 1024px) { #lapis-main .lf-card > div:last-child { padding: 18px 18px 20px !important; } }
+#lapis-main .lf-card .lf-card-title { font: 700 15px/1.25 "Inter", system-ui, sans-serif !important; letter-spacing: -.01em; color: var(--glo-ink); }
+@media (min-width: 1024px) { #lapis-main .lf-card .lf-card-title { font-size: 17px !important; } }
+/* sizes: show on every breakpoint (was hidden by old custom CSS) */
+#lapis-main .lf-card [role="group"] { display: flex !important; flex-wrap: wrap; margin-top: 8px !important; gap: 5px !important; }
+#lapis-main .lf-card button.lf-size-pill {
+  display: inline-flex !important; font: 600 10.5px/1 "Inter", system-ui, sans-serif !important; padding: 6px 7px !important;
+  min-height: 0 !important; border-radius: 999px !important; border: 1.5px solid var(--glo-line) !important;
+  background: #fff !important; color: var(--glo-ink) !important; box-shadow: none !important;
+}
+#lapis-main .lf-card button.lf-size-pill[aria-pressed="true"] { border-color: var(--glo-brand-brown) !important; background: var(--glo-brand-brown) !important; color: #fff !important; }
+/* price: pinned to the bottom block so rows line up */
+#lapis-main .lf-card > div:last-child > p { margin-top: auto !important; padding-top: 10px; }
+#lapis-main .lf-card > div:last-child > p span { color: var(--glo-ink) !important; font: 800 18px/1 "Inter", system-ui, sans-serif !important; letter-spacing: -.02em; }
+#lapis-main .lf-card > div:last-child > div:last-child { padding-top: 10px !important; margin-top: 0 !important; }
+/* Add button: full width, compact */
+#lapis-main .lf-card .aionsci-btn { min-height: 44px !important; height: 44px !important; font-size: 14px !important; padding: 0 14px !important; box-shadow: none !important; }
+#lapis-main .lf-card a.aionsci-btn-outline { height: 44px !important; min-height: 44px !important; font-size: 14px !important; }
+
+/* featured carousel on mobile: slightly narrower cards so the next one peeks */
+@media (max-width: 1023px) {
+  #lapis-main .lf-section-featured > div:nth-child(2) > div { width: 216px !important; }
+}
+/* catalog grid gaps */
+#lapis-main .lf-page-catalog .grid { gap: 12px !important; }
+@media (min-width: 1024px) { #lapis-main .lf-page-catalog .grid { gap: 22px !important; } }
+#lapis-main .lf-page-catalog h1 { font-weight: 800 !important; color: var(--glo-ink) !important; }
+
+/* ---------- 9. PRODUCT PAGE --------------------------------------------- */
+#lapis-main .lf-page-product h1 { color: var(--glo-ink) !important; }
+#lapis-main .lf-product-media { border-radius: 20px !important; border: 1px solid var(--glo-line); background: var(--glo-cream) !important; }
+#lapis-main .lf-size-pill { border-radius: 14px !important; border: 1.5px solid var(--glo-line) !important; background: #fff !important; color: var(--glo-ink) !important; font-weight: 700 !important; }
+#lapis-main .lf-size-pill[aria-pressed="true"], #lapis-main .lf-size-pill-active { background: var(--glo-brand-brown) !important; border-color: var(--glo-brand-brown) !important; color: #fff !important; box-shadow: none !important; }
+#lapis-main .lf-product-price { color: var(--glo-ink) !important; }
+#lapis-main .aionsci-pdp-qty { background: #fff !important; border: 1.5px solid var(--glo-line) !important; color: var(--glo-ink) !important; }
+#lapis-main .aionsci-pdp-atc, #lapis-main .aionsci-pdp-buynow { min-height: 56px; width: 100%; font-size: 16px !important; }
+/* purity pill under the price */
+#lapis-main .lf-page-product p.rounded-full { background: #E8F3EC !important; color: var(--glo-green) !important; font-weight: 700 !important; }
+/* trust box ("Third-Party Tested") – one tidy row instead of a floating card */
+#lapis-main .aionsci-pdp-rise.aionsci-pdp-rise-late > ul {
+  max-width: none !important; width: 100% !important; padding: 14px 16px !important;
+  background: #fff !important; border: 1px solid var(--glo-line) !important; border-radius: 14px !important;
+}
+#lapis-main .aionsci-pdp-rise.aionsci-pdp-rise-late > ul li { font-weight: 700 !important; color: var(--glo-ink); }
+/* BUG FIX: the old custom CSS hid li:nth-child(1,2,4) of EVERY <ul> in this column,
+   which also hid the first two certificate-of-analysis cards. Show them again. */
+#lapis-main .lf-pdp-coa-cards ul { max-width: none !important; width: auto !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; }
+#lapis-main .lf-pdp-coa-cards ul > li { display: flex !important; font-weight: 400 !important; }
+#lapis-main .lf-pdp-coa-cards h2 { font-weight: 800 !important; color: var(--glo-ink); }
+#lapis-main .lf-pdp-coa-cards li { border-color: var(--glo-line) !important; box-shadow: var(--glo-shadow); border-radius: 16px !important; }
+#lapis-main .lf-pdp-coa-cards li > div:first-child { background: var(--glo-cream) !important; }
+#lapis-main .lf-pdp-coa-cards li .bg-emerald-700 { background: var(--glo-green) !important; }
+
+/* ---------- 10. MISC POLISH --------------------------------------------- */
+#lapis-main details, #lapis-main .aionsci-card { border-color: var(--glo-line); }
+#lapis-main footer { background: #fff; }
+#lapis-main a:focus-visible, #lapis-main button:focus-visible { outline-color: var(--glo-gold); }
+
+/* PDP (mobile): the 2x2 trust grid is cut down to just the compliance tile by the old
+   custom CSS – render that tile as a clean full-width row instead of a floating box */
+#lapis-main .aionsci-pdp-rise-late > ul[class*="auto-rows-fr"] {
+  display: grid !important; grid-template-columns: 1fr !important; max-width: none !important; width: 100% !important;
+  padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; margin-top: 12px;
+}
+#lapis-main .aionsci-pdp-rise-late > ul[class*="auto-rows-fr"] > li { flex-direction: row !important; align-items: center; padding: 12px 14px !important; border-radius: 14px !important; border-color: var(--glo-line) !important; }
+/* research-use-only disclaimer panel: warm tint instead of cool blue (stays fully visible) */
+#lapis-main .lf-page-product div[data-lf-ruo].rounded-xl { background: var(--glo-cream) !important; border-color: var(--glo-line) !important; }
+
+/* "Completes the set": swipeable row on mobile, 3-up on larger screens, same card look */
+#lapis-main section[aria-label="Completes The Set"] h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+#lapis-main section[aria-label="Completes The Set"] > div {
+  display: flex !important; gap: 12px !important; overflow-x: auto; scroll-snap-type: x mandatory;
+  margin: 20px -20px 0; padding: 4px 20px 12px;
+}
+#lapis-main section[aria-label="Completes The Set"] > div > div { flex: 0 0 64%; scroll-snap-align: start; border: 1px solid var(--glo-line) !important; border-radius: 18px !important; box-shadow: var(--glo-shadow); }
+#lapis-main section[aria-label="Completes The Set"] a.aspect-square { padding: 0 !important; background: var(--glo-cream) !important; }
+#lapis-main section[aria-label="Completes The Set"] a.aspect-square img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+#lapis-main section[aria-label="Completes The Set"] button { background: var(--glo-brand-brown) !important; color: #fff !important; border: 0 !important; padding: 8px 18px !important; font-size: 13px !important; }
+@media (min-width: 640px) {
+  #lapis-main section[aria-label="Completes The Set"] > div { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; overflow: visible; margin: 20px 0 0; padding: 0; }
+  #lapis-main section[aria-label="Completes The Set"] > div > div { flex: none; }
+}
