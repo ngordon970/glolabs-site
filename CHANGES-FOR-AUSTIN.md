@@ -104,3 +104,7 @@ BOGO copy now says it is unlimited and free: announcement bar ("Unlimited BOGO: 
   - Cart step: free-shipping progress bar, a BOGO status strip, line items with quantity steppers, "BOGO FREE" tags with struck-through prices, an "add one more to unlock another free vial" nudge when the unit count is odd, subtotal / BOGO savings / shipping / total.
   - Details step: floating-label fields, inline validation. Payment step: ship-to recap, a placeholder where the payment provider's card form loads, and a required research-use-only confirmation.
   - **Assumptions in the sample logic (confirm against Lapis)**: free shipping at $150 measured after BOGO savings; flat $9.95 shipping under that (placeholder); BOGO = units sorted by price, then every second unit (the cheaper of each pair) is free, with no cap.
+
+## Round 8: product page top section (CSS section 15)
+
+Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping still works), and the "Research Compound" label above the title. The title is smaller (26px mobile, 40px desktop) with the price on the same row at the right. Size pills are smaller (38px tall), fully rounded and centered, with the "SIZE" label centered above them. All CSS-only, so each can be reverted by deleting its rule.

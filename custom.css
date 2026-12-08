@@ -324,7 +324,7 @@
 #lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) { display: contents !important; }
 #lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > span:first-child { display: none; }          /* "Qty" label */
 #lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > span:last-child { order: 3; flex: 0 0 100%; margin: 14px 0 0 !important; display: flex; align-items: baseline; gap: 8px; }
-#lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > span:last-child > span:first-child { font: 600 12px/1 "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--glo-muted); margin: 0 !important; }
+#lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > span:last-child > span:first-child:not(.lf-product-price) { font: 600 12px/1 "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--glo-muted); margin: 0 !important; }
 #lapis-main .lf-product-price { color: var(--glo-ink) !important; font-size: 40px !important; letter-spacing: -.03em; }
 #lapis-main .aionsci-pdp-rise-late > h1 + p { order: 4; flex: 0 0 100%; margin: 22px 0 8px !important; font: 700 12px/1 "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--glo-muted); }
 #lapis-main .aionsci-pdp-rise-late > h1 + p + div { order: 5; margin: 0 0 18px !important; }
@@ -806,3 +806,38 @@ html.glo-gate-open { overflow: hidden; }
   .co-note { max-width: 600px; }
 }
 @media (max-width: 1023px) { .co:not([data-step="cart"]) .co-aside:not(.open) { padding-bottom: 0; } }
+
+/* ---------- 15. PRODUCT PAGE, ROUND 3: cleaner top of the buy box ---------- */
+/* removed on request: "Tap to zoom" pill, carousel dots under the photo, "Research Compound" label above the title */
+#lapis-main .lf-page-product button[class*="bottom-4"][class*="right-4"],
+#lapis-main .lf-page-product div[role="group"][aria-label="Product images"] { display: none !important; }
+#lapis-main .aionsci-pdp-rise-late > p:first-child { display: none !important; }
+/* title on the left, price on the right, same row */
+#lapis-main .aionsci-pdp-rise-late { align-items: center !important; }
+#lapis-main .aionsci-pdp-rise-late > h1 {
+  order: 2; flex: 1 1 0 !important; min-width: 0; margin: 0 !important;
+  font-size: 26px !important; line-height: 1.12 !important; letter-spacing: -.02em !important;
+}
+#lapis-main .aionsci-pdp-rise-late > h1::after { display: none !important; }
+#lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > span:last-child {
+  order: 3; flex: 0 0 auto !important; margin: 0 !important; display: flex !important; flex-direction: column; align-items: flex-end !important; gap: 3px !important; margin-left: auto !important;
+}
+#lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > span:last-child > span:first-child:not(.lf-product-price) { font-size: 10.5px; line-height: 1; }
+#lapis-main .lf-page-product .lf-product-price { font-size: 26px !important; line-height: 1 !important; letter-spacing: -.02em; margin: 0 !important; }
+/* size pills: smaller, fully rounded, centered */
+#lapis-main .aionsci-pdp-rise-late > h1 + p { margin: 18px 0 10px !important; text-align: center; }
+#lapis-main .aionsci-pdp-rise-late > h1 + p + div {
+  display: flex !important; flex-wrap: wrap; justify-content: center; gap: 8px !important; margin: 0 0 18px !important;
+}
+#lapis-main .aionsci-pdp-rise-late .lf-size-pill {
+  min-height: 38px !important; height: 38px; padding: 0 20px !important; border-radius: 999px !important;
+  font: 700 13.5px/1 "Inter", system-ui, sans-serif !important; letter-spacing: .01em; flex: 0 0 auto;
+}
+@media (min-width: 1024px) {
+  #lapis-main .aionsci-pdp-rise-late > h1 { font-size: 40px !important; }
+  #lapis-main .lf-page-product .lf-product-price { font-size: 32px !important; }
+  #lapis-main .aionsci-pdp-rise-late .lf-size-pill { min-height: 40px !important; height: 40px; padding: 0 24px !important; font-size: 14px !important; }
+}
+#lapis-main .aionsci-pdp-rise-late { align-content: flex-start !important; }
+#lapis-main .lf-page-product .lf-product-price { font-family: "Inter", system-ui, sans-serif !important; font-weight: 800 !important; }
+@media (min-width: 1024px) { #lapis-main .aionsci-pdp-rise-late > h1 { margin-top: 4px !important; } #lapis-main .aionsci-pdp-rise-late > h1 + p { margin-top: 26px !important; } }
