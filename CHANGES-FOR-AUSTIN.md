@@ -94,3 +94,13 @@ BOGO copy now says it is unlimited and free: announcement bar ("Unlimited BOGO: 
 - Appears once per browser. Remembered in `localStorage` (`glo-researcher-verified`) with a 1-year cookie fallback. It is skipped on `/legal/*` so the Terms link can be read. Visit any page with `?verify=reset` to see it again.
 - Markup (`#glo-gate`) and script (`data-glo="gate-script"`) sit at the end of `<body>` on every page; styles are section 13 of `custom.css`. In Lapis this needs to go in as a site-wide custom HTML / footer script block.
 - This is a client-side acknowledgement only, not real age verification. Whether it satisfies your legal requirements is a question for your counsel.
+
+## Round 7: BOGO wording, top banner, cart + checkout design
+
+- **BOGO wording** now matches the real mechanic: "Pick any two. The cheaper one is free. No code needed. Applies automatically at checkout." (banner, hero note, callouts on home / catalog / product pages, and the checkout page).
+- **Top banner**: gold "UNLIMITED BOGO" tag, bold main line, quieter sub-line (CSS section 3 + `.glo-ann-*` markup). Single row on desktop, two rows on mobile.
+- **Cart + checkout**: the snapshot never contained `/checkout` (the header cart icon links there), so it 404'd locally. I built `checkout/index.html` as a **design stand-in** (and `/cart` redirects to it). It is NOT the real Lapis checkout: the cart items are hard-coded samples and the Place order button does nothing. What it shows is the layout and styling to apply to the real one (CSS section 14, classes `.co-*`; the live site's own classes include `.lf-checkout-card`, `.lf-checkout-summary`, `.lf-checkout-steps`, `.lf-fsb`, `.lf-field` so the equivalent rules can be re-keyed to those).
+  - 3 steps (Cart, Details, Payment) with a stepper; mobile has a sticky bottom bar (total + main button) and a collapsible order summary on steps 2-3; desktop is two columns with a sticky summary.
+  - Cart step: free-shipping progress bar, a BOGO status strip, line items with quantity steppers, "BOGO FREE" tags with struck-through prices, an "add one more to unlock another free vial" nudge when the unit count is odd, subtotal / BOGO savings / shipping / total.
+  - Details step: floating-label fields, inline validation. Payment step: ship-to recap, a placeholder where the payment provider's card form loads, and a required research-use-only confirmation.
+  - **Assumptions in the sample logic (confirm against Lapis)**: free shipping at $150 measured after BOGO savings; flat $9.95 shipping under that (placeholder); BOGO = units sorted by price, then every second unit (the cheaper of each pair) is free, with no cap.
