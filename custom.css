@@ -929,3 +929,33 @@ a[aria-label^="Cart"] { position: relative; }
   .gc-checkout { min-height: 54px; }
   .gc-ruo { margin-top: 8px; }
 }
+
+/* ---------- 17. MOBILE MENU: full-height panel under the header ---------- */
+html.glo-menu-open { overflow: hidden; }
+header.sticky > div:has(> nav.glo-menu) {
+  position: absolute !important; top: 100%; left: 0; right: 0; z-index: 45; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: #FBF9F5 !important; border-top: 1px solid #E9E2D8 !important; box-shadow: 0 30px 40px -30px rgba(31,25,21,.5);
+  animation: glo-menu-in .22s cubic-bezier(.2,.8,.2,1);
+}
+header.sticky > div:has(> nav.glo-menu)[hidden] { display: none !important; }
+@keyframes glo-menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+nav.glo-menu { display: flex; flex-direction: column; gap: 10px; min-height: 100%; padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); font-family: "Inter", system-ui, sans-serif; }
+.glo-menu-hero {
+  position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 150px; padding: 18px 8px 18px 20px; overflow: hidden; text-decoration: none; border-radius: 22px;
+  background: linear-gradient(135deg, #FFF6DC 0%, #F6E2A8 60%, #E9C768 100%); border: 1px solid #E3C77A;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 2px 0 #D9B656, 0 16px 26px -18px rgba(150,105,26,.7);
+}
+.glo-menu-hero-tx { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.glo-menu-hero-tx small { font: 800 10.5px/1 "Inter", system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8A6420; }
+.glo-menu-hero-tx b { font: 800 26px/1.08 "Inter", system-ui, sans-serif; letter-spacing: -.03em; color: #2A2018; max-width: 9ch; }
+.glo-menu-hero-go { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font: 700 13px/1 "Inter", system-ui, sans-serif; color: #fff; background: linear-gradient(180deg, #6A5D53, #4A4038 52%, #3B322C); box-shadow: 0 2px 0 #29221D; }
+.glo-menu-hero-go i { font-style: normal; }
+.glo-menu-hero img { position: absolute; right: -4px; bottom: -6px; width: 46%; max-width: 190px; height: auto; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
+.glo-menu-tile { display: flex; align-items: center; gap: 14px; padding: 13px 14px; text-decoration: none; border-radius: 18px; background: #fff; border: 1px solid #E9E2D8; box-shadow: 0 1px 2px rgba(31,25,21,.04), 0 12px 22px -18px rgba(74,64,56,.5); transition: transform .12s, border-color .12s; }
+.glo-menu-tile:active { transform: scale(.985); border-color: #C9962F; }
+.glo-menu-ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; flex: none; color: #fff; background: linear-gradient(180deg, #6A5D53, #4A4038 55%, #3B322C); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 0 #29221D; }
+.glo-menu-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.glo-menu-tx b { font: 800 17px/1.15 "Inter", system-ui, sans-serif; letter-spacing: -.01em; color: #1F1915; }
+.glo-menu-tx small { font: 500 13px/1.25 "Inter", system-ui, sans-serif; color: #6B6159; }
+.glo-menu-go { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #4A4038; background: #F6F2EC; }
+.glo-menu-ruo { margin: auto 0 0; padding-top: 14px; text-align: center; font: 600 11px/1.4 "Inter", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #8A7F74; }

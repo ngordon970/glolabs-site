@@ -128,3 +128,9 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
   - **Payment** rows: Pay by card (PREFERRED), Venmo, Cash App, PayPal, Zelle (SAVE 5%). The "Pay with X. Your order ships after..." sub-text is removed. The selected row opens its instructions (Venmo/Cash App/PayPal/Zelle: pay first, paste code, place order; Zelle also shows the 5% total). QR codes are not drawn in this demo; keep Lapis's.
   - **No "Review & place order" block.** Research-use checkbox and email opt-in are **pre-checked**; the "Tick the box above" line is removed. One gold button: **"Place order · $total"** (Zelle total when Zelle is picked).
 - Placeholder: the Zelle 5% discount is modeled as 5% off the order total.
+
+## Round 11: mobile menu
+
+- Mobile menu (hamburger) is now a full-height panel under the header. Order: **Catalog** (big gold "Shop all compounds" hero card with a vial), **COAs** (Lab reports by batch), **Affiliates**, **Contact**, **Account**. "Home" is dropped (the logo goes home). Each row is a white tile with a brown icon, a one-line subtitle and an arrow. The research-use-only line sits at the bottom.
+- Markup: `<nav aria-label="Mobile" class="glo-menu">` on all pages. CSS is section 17 of `custom.css`. The open/close (X icon, Esc, closes on link tap, locks page scroll) is a small block at the end of `glo-cart.js`; in Lapis this belongs to the existing menu toggle.
+- The "COAs" label is only in the mobile menu. The desktop nav still says "Lab Results".

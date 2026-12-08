@@ -137,5 +137,25 @@
   document.body.appendChild(overlay); document.body.appendChild(drawer);
   window.addEventListener('storage', function (e) { if (e.key === K) { cart = load(); render(); listeners.forEach(function (f) { f(); }); } });
   window.GloCart = { calc: calc, open: open, close: close, on: function (f) { listeners.push(f); }, remove: remove, setQty: setQty, add: add, money: m, product: function (s) { return P[s]; }, FREE_AT: FREE_AT, SHIP: SHIP };
+
+  /* ---------- mobile menu: open/close for the full-screen panel (the Lapis toggle script isn't in this snapshot) ---------- */
+  (function () {
+    var X = '<line x1="6" x2="18" y1="6" y2="18"></line><line x1="6" x2="18" y1="18" y2="6"></line>';
+    var BARS = '<line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line>';
+    var btn = document.querySelector('button[aria-label="Toggle menu"]'); if (!btn) return;
+    var panel = document.getElementById(btn.getAttribute('aria-controls')) || (document.querySelector('nav.glo-menu') || {}).parentNode; if (!panel) return;
+    var hdr = btn.closest('header'), svg = btn.querySelector('svg');
+    function size() { panel.style.height = Math.max(240, window.innerHeight - hdr.getBoundingClientRect().bottom) + 'px'; }
+    function setOpen(o) {
+      panel.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if (svg) svg.innerHTML = o ? X : BARS;
+      document.documentElement.classList.toggle('glo-menu-open', o);
+      if (o) { window.scrollTo(0, 0); size(); }
+    }
+    btn.addEventListener('click', function () { setOpen(panel.hidden); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1024) setOpen(false); else if (!panel.hidden) size(); });
+  })();
   render();
 })();
