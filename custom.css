@@ -416,7 +416,7 @@
 
 /* hero: "no code needed" line under the countdown */
 #lapis-main .glo-deal-note {
-  display: block; margin: 0; padding: 2px 4px 0; max-width: 250px; text-wrap: balance;
+  display: block; margin: 0; padding: 2px 4px 0; max-width: 300px; text-wrap: balance;
   font: 600 12.5px/1.35 "Inter", system-ui, sans-serif; color: rgba(255,255,255,.92); text-align: center;
 }
 #lapis-main .glo-deal-note svg { display: inline-block; vertical-align: -2px; margin-right: 6px; color: var(--glo-gold-soft); }
