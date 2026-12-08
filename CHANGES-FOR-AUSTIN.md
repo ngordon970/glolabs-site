@@ -134,3 +134,7 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 - Mobile menu (hamburger) is now a full-height panel under the header. Order: **Catalog** (big gold "Shop all compounds" hero card with a vial), **COAs** (Lab reports by batch), **Affiliates**, **Contact**, **Account**. "Home" is dropped (the logo goes home). Each row is a white tile with a brown icon, a one-line subtitle and an arrow. The research-use-only line sits at the bottom.
 - Markup: `<nav aria-label="Mobile" class="glo-menu">` on all pages. CSS is section 17 of `custom.css`. The open/close (X icon, Esc, closes on link tap, locks page scroll) is a small block at the end of `glo-cart.js`; in Lapis this belongs to the existing menu toggle.
 - The "COAs" label is only in the mobile menu. The desktop nav still says "Lab Results".
+
+## Round 12: payment logos
+
+- Checkout payment rows now use brand marks (Venmo, Cash App, PayPal, Zelle tiles; Visa, Mastercard, Amex, Apple Pay, Google Pay in the card row) instead of letter tiles. These are inline-SVG approximations drawn for the design preview. In Lapis, keep the official logo files already used on the live checkout.

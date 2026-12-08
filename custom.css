@@ -730,7 +730,7 @@ html.glo-gate-open { overflow: hidden; }
 .co-m label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 16px; cursor: pointer; }
 .co-m input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .co-m-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--c); color: #fff; font: 800 19px/1 "Inter", system-ui, sans-serif; box-shadow: inset 0 -2px 0 rgba(0,0,0,.18), 0 4px 8px -4px rgba(31,25,21,.5); }
-.co-m-ic i { font-style: italic; font-family: Georgia, serif; font-size: 20px; }
+.co-m-ic svg { display: block; width: 26px; height: 26px; }
 .co-m-name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font: 700 16px/1.2 "Inter", system-ui, sans-serif; color: #1F1915; }
 .co-pill { display: inline-block; padding: 4px 9px; border-radius: 999px; font: 800 10px/1 "Inter", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: #4A4038; }
 .co-pill-gold { color: #2E2210; background: linear-gradient(180deg, #F6DD98, #E0B24C 55%, #C9962F); }
@@ -757,7 +757,7 @@ html.glo-gate-open { overflow: hidden; }
 .co-cardbox-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: #EAF5EE; color: #1E7A4A; flex: none; }
 .co-cardbox b { display: block; font: 800 15px/1.3 "Inter", system-ui, sans-serif; } .co-cardbox small { display: block; margin-top: 3px; font: 500 13px/1.45 "Inter", system-ui, sans-serif; color: #6B6159; }
 .co-brands { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.co-brands li { padding: 5px 10px; border-radius: 8px; background: #fff; border: 1px solid #E3DACB; font: 700 11.5px/1 "Inter", system-ui, sans-serif; color: #4A4038; }
+.co-brands li { display: grid; place-items: center; min-height: 30px; padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid #E3DACB; font: 700 11.5px/1 "Inter", system-ui, sans-serif; color: #4A4038; }
 
 /* acknowledgements + place order */
 .co-final { display: grid; gap: 12px; }
