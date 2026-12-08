@@ -116,3 +116,15 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 - **Free gift**: Glo H2O (BAC) is added automatically as a complimentary gift to every non-empty cart, 1 per order, not removable, shown struck-through and FREE. It is outside the BOGO pairing. The 50% upsell idea was dropped.
 - **Checkout page** (`/checkout`, still a design stand-in) now reads the same cart: 2 steps (Details, Payment), a summary with the gift row, shipping protection and the savings strip, and an "Edit cart" link that opens the drawer. `/cart` still redirects to `/checkout`; if Lapis has no `/cart` page, nothing else is needed.
 - **Assumptions to confirm / replace with real data**: per-size prices are not in the snapshot, so the demo uses the card's displayed price for every size; $9.95 flat shipping under $150 is a placeholder; Glo H2O's $13.99 comes from the catalog.
+
+## Round 10: banner, "18" removed, cart promo, one-page checkout
+
+- **Top banner:** the "No code needed. Applies automatically at checkout." line is gone. It is now just the gold "Unlimited BOGO" tag plus "Pick any two. The cheaper one is free." (31 pages; `.glo-ann-sub` CSS removed).
+- **No "18" anywhere:** the home button reads "Browse all compounds →". On `/catalog` the count next to the sort dropdown now reads "Every lot lab-tested", and shows "N results" only while the shopper is searching.
+- **Cart drawer:** the promo code field is open by default (no "Have a promo code?" link).
+- **Checkout is now one page** (the live Lapis one is already single-page; the old 2-step stand-in is gone). Order:
+  1. Order summary, **collapsed on mobile** (tap to open: items, "Edit cart", promo field, subtotal, BOGO savings, shipping, free protection, total, green "You're saving" strip). Always open in the right column on desktop.
+  2. Contact details, 3. Shipping address (same fields as before, now in separate cards), 4. Payment.
+  - **Payment** rows: Pay by card (PREFERRED), Venmo, Cash App, PayPal, Zelle (SAVE 5%). The "Pay with X. Your order ships after..." sub-text is removed. The selected row opens its instructions (Venmo/Cash App/PayPal/Zelle: pay first, paste code, place order; Zelle also shows the 5% total). QR codes are not drawn in this demo; keep Lapis's.
+  - **No "Review & place order" block.** Research-use checkbox and email opt-in are **pre-checked**; the "Tick the box above" line is removed. One gold button: **"Place order · $total"** (Zelle total when Zelle is picked).
+- Placeholder: the Zelle 5% discount is modeled as 5% off the order total.

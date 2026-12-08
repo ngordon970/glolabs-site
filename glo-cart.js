@@ -48,7 +48,7 @@
     '<ul class="gc-items" data-gc="items"></ul>' +
     '<div class="gc-empty" data-gc="empty" hidden><p>Your cart is empty.</p><a class="glo-btn glo-btn-gold" href="/catalog">Browse compounds <span aria-hidden="true">→</span></a></div></div>' +
     '<footer class="gc-foot" data-gc="foot">' +
-    '<button type="button" class="gc-promo-toggle" data-gc="promo-toggle">Have a promo code?</button><form class="gc-promo" data-gc="promo" hidden><input type="text" placeholder="Promo code" aria-label="Promo code" autocomplete="off"><button type="submit">Apply</button></form><p class="gc-promo-note" data-gc="promo-note" hidden></p>' +
+    '<form class="gc-promo" data-gc="promo"><input type="text" placeholder="Promo code" aria-label="Promo code" autocomplete="off"><button type="submit">Apply</button></form><p class="gc-promo-note" data-gc="promo-note" hidden></p>' +
     '<dl class="gc-totals"><div><dt>Subtotal</dt><dd data-gc="sub"></dd></div><div class="gc-bogo" data-gc="bogo-row"><dt>BOGO savings</dt><dd data-gc="bogo"></dd></div>' +
     '<div><dt>Shipping</dt><dd data-gc="ship"></dd></div><div><dt>Shipping protection</dt><dd class="gc-ok">Free</dd></div>' +
     '<div class="gc-total"><dt>Total</dt><dd data-gc="total"></dd></div></dl>' +
@@ -109,7 +109,6 @@
     var f = [].slice.call(drawer.querySelectorAll('a[href],button:not([disabled]),input')).filter(function (x) { return x.offsetParent; }), a = f[0], z = f[f.length - 1];
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
-  q('promo-toggle').addEventListener('click', function () { q('promo-toggle').hidden = true; q('promo').hidden = false; q('promo').querySelector('input').focus(); });
   q('promo').addEventListener('submit', function (e) { e.preventDefault(); var n = q('promo-note'); n.textContent = 'Promo codes are applied at checkout. BOGO needs no code.'; n.hidden = false; });
 
   /* ---------- hooks into the existing pages ---------- */
