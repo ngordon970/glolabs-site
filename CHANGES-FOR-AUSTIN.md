@@ -44,6 +44,8 @@ Legal/terms pages and every research-use-only / FDA disclaimer are unchanged. Wo
   For a fixed end date add `data-end="2026-12-25T23:59:59"` to the `.glo-deal` element.
 - **Benefits strip** (`id="glo-benefits"`) replaces the "Simple benefits" list. Four icon items.
 - Snow is pure CSS (`::before` / `::after` on `.lf-section-hero`), no script.
+- **Floating vials** (hero): three transparent vial images in `assets/vials/` (`glo-vial-glp3.webp`, `glo-vial-ghk.webp`, `glo-vial-bpc.webp`), brown vial in the middle. Each bobs up and down on its own tempo (5-7 seconds, out of phase) with a slow sway, tilted -13° / 0° / +12°, with a warm gold glow behind. Pure CSS (see `.glo-vials`, `@keyframes glo-bob`), switched off for "reduce motion". Markup: `<div class="glo-vials">` at the start of the hero container in `store/index.html`. In Lapis, upload the three images to media and point the `<img src>` at them.
+  Phone: vials above the headline. Desktop: vials left, text right.
 
 ## 4. Buttons, cards, product page
 - **Buttons**: subtle 3D look (gradient, bottom edge, soft drop shadow, pressed state). Dark brown for primary, gold for "Buy now" and the hero button, cream for outline.
