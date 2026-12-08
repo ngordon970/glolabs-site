@@ -1,17 +1,15 @@
 /* ==========================================================================
-   Glo Labs – design overrides ("clean + warm" refresh)
+   Glo Labs – design overrides ("clean + warm + wintry" refresh)
    --------------------------------------------------------------------------
    Everything is prefixed with #lapis-main so it beats the Lapis theme rules
-   AND the existing inline "Custom CSS" block without needing more !important
-   wars. In Lapis, paste this whole file into the Custom CSS box (after the
-   existing rules) – see CHANGES-FOR-AUSTIN.md.
-   Sections: 1 Palette · 2 Type · 3 Announcement bar · 4 Header · 5 Buttons
-             6 Hero + countdown · 7 Benefits · 8 Product cards · 9 Product page
-             10 Misc polish
+   AND the existing inline "Custom CSS" block. In Lapis, paste this whole file
+   into the Custom CSS box (after the existing rules) – see CHANGES-FOR-AUSTIN.md.
+   Sections: 1 Palette · 2 Type · 3 Announcement bar · 4 Header · 5 Buttons (3D)
+             6 Hero + snow + countdown · 7 Benefits · 8 Product cards + BOGO sticker
+             9 Product page · 10 Misc
    ========================================================================== */
 
 /* ---------- 1. PALETTE ---------------------------------------------------
-   One warm family instead of brown + cool blue-grey.
    brand brown #4A4038 · glo gold #B8862B · deep gold #8A6420 · cream #F6F2EC
    ink #1F1915 · muted #6B6159 · line #E9E2D8 · verified green #1E7A4A     */
 #lapis-main {
@@ -30,7 +28,6 @@
   --border: 36 28% 88% !important;
   --input: 36 28% 88% !important;
   --theme-accent: 40 61% 44% !important;
-  /* product-card / PDP image wells: one neutral tone instead of 4 pastels */
   --aionsci-well-lavender: 36 33% 94% !important;
   --aionsci-well-rose: 36 33% 94% !important;
   --aionsci-well-mint: 36 33% 94% !important;
@@ -44,19 +41,18 @@
   --aionsci-grad-to: 26 14% 25% !important;
   --brand-gradient: linear-gradient(120deg, #4A4038 0%, #B8862B 100%) !important;
   --glo-ink: #1F1915;
-  --glo-brand-brown: #4A4038;
+  --glo-brown: #4A4038;
+  --glo-brown-deep: #2F2823;
   --glo-gold: #B8862B;
   --glo-gold-deep: #8A6420;
-  --glo-gold-soft: #E9C77B;
+  --glo-gold-soft: #F0D590;
   --glo-cream: #F6F2EC;
   --glo-line: #E9E2D8;
   --glo-muted: #6B6159;
   --glo-green: #1E7A4A;
   --glo-shadow: 0 1px 2px rgba(31,25,21,.05), 0 8px 24px -8px rgba(31,25,21,.10);
-  /* one font family for UI; Geist stays for big headings */
   --font-accent: "Inter", system-ui, sans-serif !important;
 }
-/* page background: very light warm tone on mobile so white cards separate */
 #lapis-main .theme-aionsci { background: #FBF9F5 !important; }
 @media (min-width: 1024px) { #lapis-main .theme-aionsci { background: #fff !important; } }
 
@@ -69,9 +65,8 @@
 
 /* ---------- 3. ANNOUNCEMENT BAR ----------------------------------------- */
 #lapis-main .glo-announce {
-  background: var(--glo-brand-brown); color: #fff; text-align: center;
-  font: 600 12px/1.3 "Inter", system-ui, sans-serif; letter-spacing: .02em;
-  padding: 9px 16px;
+  background: var(--glo-brown-deep); color: #fff; text-align: center;
+  font: 600 12px/1.3 "Inter", system-ui, sans-serif; letter-spacing: .02em; padding: 9px 16px;
 }
 #lapis-main .glo-announce span { color: var(--glo-gold-soft); padding: 0 6px; }
 #lapis-main .glo-announce em { font-style: normal; }
@@ -86,154 +81,181 @@
 #lapis-main header nav a { font-weight: 600 !important; letter-spacing: 0 !important; color: var(--glo-ink); }
 #lapis-main header nav a:hover { color: var(--glo-gold-deep); }
 
-/* ---------- 5. BUTTONS --------------------------------------------------- */
+/* ---------- 5. BUTTONS: subtle 3D (gradient + bottom edge + soft drop shadow) */
 #lapis-main .aionsci-btn,
-#lapis-main .aionsci-btn-primary {
-  background: var(--glo-brand-brown) !important; background-image: none !important; color: #fff !important;
-  border: 0 !important; border-radius: 999px !important; font-weight: 700 !important;
-  box-shadow: 0 6px 16px -6px rgba(74,64,56,.45) !important;
-  transition: background .15s, transform .15s, box-shadow .15s;
+#lapis-main .aionsci-btn-primary,
+#lapis-main .glo-btn-dark,
+#lapis-main section[aria-label="Completes The Set"] button {
+  background: linear-gradient(180deg, #6A5D53 0%, #4A4038 52%, #3B322C 100%) !important;
+  color: #fff !important; border: 1px solid #2F2823 !important; border-radius: 999px !important; font-weight: 700 !important;
+  text-shadow: 0 1px 0 rgba(0,0,0,.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.20), 0 2px 0 #29221D, 0 10px 18px -8px rgba(47,40,35,.60) !important;
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
 }
-#lapis-main .aionsci-btn:hover:not(:disabled) { background: #362E28 !important; transform: translateY(-1px); }
+#lapis-main .aionsci-btn:hover:not(:disabled), #lapis-main .glo-btn-dark:hover { filter: brightness(1.08); transform: translateY(-1px); }
+#lapis-main .aionsci-btn:active:not(:disabled), #lapis-main .glo-btn:active {
+  transform: translateY(2px); filter: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.2), 0 0 0 #29221D, 0 3px 6px -3px rgba(47,40,35,.5) !important;
+}
 #lapis-main .aionsci-btn-outline {
-  background: #fff !important; color: var(--glo-brand-brown) !important; font-weight: 700 !important;
-  border: 1.5px solid #D8CDBD !important; border-radius: 999px !important; box-shadow: none !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F6F1E9 100%) !important; color: var(--glo-brown) !important; font-weight: 700 !important;
+  border: 1.5px solid #D8CDBD !important; border-radius: 999px !important;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 #E3D9C9, 0 8px 14px -8px rgba(74,64,56,.40) !important;
 }
-#lapis-main .aionsci-btn-outline:hover { border-color: var(--glo-brand-brown) !important; }
+#lapis-main .aionsci-btn-outline:hover { border-color: var(--glo-brown) !important; }
+/* gold button (hero primary, "Buy now") */
+#lapis-main .glo-btn-gold, #lapis-main .aionsci-pdp-buynow {
+  background: linear-gradient(180deg, #F6DD98 0%, #E0B24C 52%, #C9962F 100%) !important; color: #2E2210 !important;
+  border: 1px solid #A97A1F !important; text-shadow: 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.60), inset 0 -2px 0 rgba(120,80,10,.22), 0 2px 0 #96691A, 0 10px 18px -8px rgba(150,105,26,.65) !important;
+}
+#lapis-main .glo-btn-gold:hover, #lapis-main .aionsci-pdp-buynow:hover { filter: brightness(1.05); transform: translateY(-1px); }
 #lapis-main .aionsci-btn:focus-visible, #lapis-main .aionsci-btn-outline:focus-visible,
-#lapis-main .glo-btn:focus-visible { outline: 3px solid var(--glo-gold) !important; outline-offset: 2px; }
+#lapis-main .glo-btn:focus-visible { outline: 3px solid var(--glo-gold) !important; outline-offset: 3px; }
 
-/* ---------- 6. HERO + COUNTDOWN ----------------------------------------- */
+/* ---------- 6. HERO (dark brown, snow, countdown) ------------------------ */
 #lapis-main .lf-section-hero {
-  background: linear-gradient(180deg, #F6F2EC 0%, #FBF9F5 100%);
-  padding-top: 0 !important;
+  position: relative; isolation: isolate; overflow: hidden; padding: 0 !important;
+  background: radial-gradient(120% 90% at 50% -10%, #6D5F54 0%, #4A4038 42%, #2E2723 100%) !important;
 }
-#lapis-main .lf-section-hero > div { padding-top: 28px !important; padding-bottom: 28px !important; row-gap: 8px; }
+#lapis-main .lf-section-hero > div {
+  position: relative; z-index: 2; display: flex !important; flex-direction: column; align-items: center; text-align: center;
+  max-width: 860px !important; margin: 0 auto; padding: 40px 20px 52px !important; gap: 0 !important;
+}
+#lapis-main .lf-section-hero > div > div { display: flex; flex-direction: column; align-items: center; width: 100%; }
+#lapis-main .glo-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; margin-bottom: 18px; border-radius: 999px;
+  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); color: var(--glo-gold-soft);
+  font: 700 11px/1 "Inter", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+}
 #lapis-main .lf-section-hero .lf-hero-headline {
-  font-size: clamp(34px, 9.6vw, 46px) !important; line-height: 1.04 !important;
-  font-weight: 800 !important; letter-spacing: -0.03em !important; color: var(--glo-ink) !important;
+  font-size: clamp(34px, 9.6vw, 46px) !important; line-height: 1.04 !important; font-weight: 800 !important;
+  letter-spacing: -0.03em !important; color: #fff !important; max-width: 14ch; text-wrap: balance;
 }
 #lapis-main .lf-section-hero .lf-hero-headline::after {
-  width: 48px !important; height: 4px !important; margin-top: 14px !important;
-  background: linear-gradient(90deg, #B8862B, #E9C77B) !important;
+  width: 48px !important; height: 4px !important; margin: 16px auto 0 !important;
+  background: linear-gradient(90deg, #E9C77B, #B8862B) !important;
 }
-#lapis-main .lf-section-hero p { color: var(--glo-muted) !important; }
-#lapis-main .lf-section-hero p.lg\:block { color: var(--glo-muted) !important; font-weight: 500 !important; }
-/* old 3-tile list in hero is replaced by the benefits strip below it */
+#lapis-main .lf-section-hero p { color: rgba(255,255,255,.80) !important; max-width: 34em; margin-top: 16px !important; }
+#lapis-main .lf-section-hero p.lg\:block { font-weight: 500 !important; }
 #lapis-main .lf-section-hero ul { display: none !important; }
-/* text first on mobile (CTA above the fold), image second */
-#lapis-main .lf-section-hero .lf-hero-media { order: 2 !important; max-width: 340px; margin-top: 4px; }
-@media (min-width: 640px) { #lapis-main .lf-section-hero .lf-hero-media { max-width: 420px; } }
 @media (min-width: 1024px) {
-  #lapis-main .lf-section-hero { background: linear-gradient(100deg, #F6F2EC 0%, #FBF9F5 55%, #fff 100%); }
-  #lapis-main .lf-section-hero > div { padding-top: 64px !important; padding-bottom: 64px !important; align-items: center !important; }
-  #lapis-main .lf-section-hero .lf-hero-headline { font-size: clamp(52px, 4.4vw, 68px) !important; }
-  #lapis-main .lf-section-hero .lf-hero-media { order: 0 !important; max-width: none; }
-  #lapis-main .lf-section-hero .lf-hero-media img { max-width: 78% !important; margin: 0 auto !important; display: block !important; }
+  #lapis-main .lf-section-hero > div { padding: 72px 24px 80px !important; }
+  #lapis-main .lf-section-hero .lf-hero-headline { font-size: clamp(52px, 4.6vw, 68px) !important; max-width: 16ch; }
+  #lapis-main .lf-section-hero p.lg\:block { font-size: 20px !important; line-height: 1.55 !important; }
 }
 
-/* countdown card */
+/* countdown card (glass on the dark hero) */
 #lapis-main .glo-deal {
-  display: inline-flex; flex-direction: column; gap: 10px; margin-top: 20px;
-  padding: 14px 16px 16px; border-radius: 18px; background: #fff;
-  border: 1px solid var(--glo-line); box-shadow: var(--glo-shadow);
+  display: inline-flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 26px;
+  padding: 14px 18px 16px; border-radius: 20px; background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.20); backdrop-filter: blur(6px);
 }
 #lapis-main .glo-deal-label {
   display: flex; align-items: center; gap: 8px;
-  font: 700 12px/1 "Inter", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--glo-gold-deep);
+  font: 700 11.5px/1 "Inter", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--glo-gold-soft);
 }
-#lapis-main .glo-deal-label i { width: 8px; height: 8px; border-radius: 50%; background: #D64545; box-shadow: 0 0 0 0 rgba(214,69,69,.5); animation: glo-pulse 1.8s infinite; }
-@keyframes glo-pulse { 70% { box-shadow: 0 0 0 8px rgba(214,69,69,0); } 100% { box-shadow: 0 0 0 0 rgba(214,69,69,0); } }
+#lapis-main .glo-deal-label i { width: 8px; height: 8px; border-radius: 50%; background: #FF6B6B; animation: glo-pulse 1.8s infinite; }
+@keyframes glo-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,107,107,.6); } 70%,100% { box-shadow: 0 0 0 8px rgba(255,107,107,0); } }
 @media (prefers-reduced-motion: reduce) { #lapis-main .glo-deal-label i { animation: none; } }
 #lapis-main .glo-timer { display: flex; gap: 8px; }
 #lapis-main .glo-timer > div {
-  min-width: 64px; padding: 9px 8px 8px; border-radius: 12px; text-align: center;
-  background: var(--glo-brand-brown); color: #fff;
+  min-width: 66px; padding: 9px 8px 8px; border-radius: 12px; text-align: center;
+  background: linear-gradient(180deg, #fff 0%, #F1EAE0 100%); color: var(--glo-brown);
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.08), 0 6px 12px -6px rgba(0,0,0,.45);
 }
-#lapis-main .glo-timer b { display: block; font: 800 26px/1 "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-#lapis-main .glo-timer small { display: block; margin-top: 5px; font: 600 9.5px/1 "Inter", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--glo-gold-soft); }
+#lapis-main .glo-timer b { display: block; font: 800 27px/1 "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+#lapis-main .glo-timer small { display: block; margin-top: 5px; font: 700 9.5px/1 "Inter", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--glo-gold-deep); }
 
-/* hero CTA buttons (Ascend-style pills) */
-#lapis-main .glo-cta { display: flex; gap: 10px; margin-top: 22px; max-width: 460px; }
+/* hero buttons */
+#lapis-main .glo-cta { display: flex; gap: 10px; margin-top: 24px; width: 100%; max-width: 460px; }
 #lapis-main .glo-btn {
-  flex: 1 1 0; min-height: 54px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex: 1 1 0; min-height: 54px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border-radius: 999px; font: 700 15px/1 "Inter", system-ui, sans-serif; text-decoration: none; white-space: nowrap;
-  transition: background .15s, transform .15s, border-color .15s;
+  transition: transform .12s, filter .12s, background .15s, border-color .15s;
 }
-#lapis-main .glo-btn-primary { background: var(--glo-brand-brown); color: #fff; box-shadow: 0 8px 20px -8px rgba(74,64,56,.55); }
-#lapis-main .glo-btn-primary:hover { background: #362E28; transform: translateY(-1px); }
-#lapis-main .glo-btn-outline { background: #fff; color: var(--glo-brand-brown); border: 1.5px solid #D8CDBD; }
-#lapis-main .glo-btn-outline:hover { border-color: var(--glo-brand-brown); }
-@media (min-width: 1024px) { #lapis-main .glo-btn { flex: 0 1 auto; min-width: 190px; min-height: 58px; font-size: 16px; } }
+#lapis-main .glo-btn-outline { background: rgba(255,255,255,.08); color: #fff; border: 1.5px solid rgba(255,255,255,.45); box-shadow: 0 8px 16px -10px rgba(0,0,0,.6); }
+#lapis-main .glo-btn-outline:hover { background: rgba(255,255,255,.16); border-color: #fff; }
+@media (min-width: 1024px) { #lapis-main .glo-btn { flex: 0 1 auto; min-width: 210px; min-height: 58px; font-size: 16px; } #lapis-main .glo-cta { justify-content: center; max-width: none; } }
+
+/* snowfall (CSS only). Layers are translated by 1200px, and every tile height divides 1200, so the loop is seamless. */
+#lapis-main .lf-section-hero::before, #lapis-main .lf-section-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -1200px; bottom: 0; z-index: 1; pointer-events: none;
+  background-repeat: repeat; will-change: transform;
+}
+#lapis-main .lf-section-hero::before { background-image: radial-gradient(circle at 154px 171px,rgba(255,255,255,0.55) 0,rgba(255,255,255,0.55) 1.3px,rgba(255,255,255,0) 2.9px),radial-gradient(circle at 285px 151px,rgba(255,255,255,0.55) 0,rgba(255,255,255,0.55) 1.5px,rgba(255,255,255,0) 3.1px),radial-gradient(circle at 161px 348px,rgba(255,255,255,0.55) 0,rgba(255,255,255,0.55) 1.2px,rgba(255,255,255,0) 2.8px),radial-gradient(circle at 150px 166px,rgba(255,255,255,0.55) 0,rgba(255,255,255,0.55) 1.6px,rgba(255,255,255,0) 3.2px),radial-gradient(circle at 305px 149px,rgba(255,255,255,0.55) 0,rgba(255,255,255,0.55) 1.4px,rgba(255,255,255,0) 3.0px),radial-gradient(circle at 380px 193px,rgba(255,255,255,0.55) 0,rgba(255,255,255,0.55) 1.3px,rgba(255,255,255,0) 2.9px),radial-gradient(circle at 239px 143px,rgba(255,255,255,0.55) 0,rgba(255,255,255,0.55) 1.5px,rgba(255,255,255,0) 3.1px),radial-gradient(circle at 98px 300px,rgba(255,255,255,0.55) 0,rgba(255,255,255,0.55) 1.2px,rgba(255,255,255,0) 2.8px); background-size: 331px 240px, 397px 300px, 263px 400px, 443px 600px, 359px 240px, 487px 300px, 307px 400px, 419px 600px; animation: glo-snow 46s linear infinite; opacity: .9; }
+#lapis-main .lf-section-hero::after  { background-image: radial-gradient(circle at 217px 72px,rgba(255,255,255,0.85) 0,rgba(255,255,255,0.85) 2.6px,rgba(255,255,255,0) 4.2px),radial-gradient(circle at 119px 323px,rgba(255,255,255,0.85) 0,rgba(255,255,255,0.85) 3.0px,rgba(255,255,255,0) 4.6px),radial-gradient(circle at 377px 93px,rgba(255,255,255,0.85) 0,rgba(255,255,255,0.85) 2.4px,rgba(255,255,255,0) 4.0px),radial-gradient(circle at 373px 129px,rgba(255,255,255,0.85) 0,rgba(255,255,255,0.85) 2.8px,rgba(255,255,255,0) 4.4px),radial-gradient(circle at 547px 203px,rgba(255,255,255,0.85) 0,rgba(255,255,255,0.85) 3.2px,rgba(255,255,255,0) 4.8px),radial-gradient(circle at 373px 128px,rgba(255,255,255,0.85) 0,rgba(255,255,255,0.85) 2.5px,rgba(255,255,255,0) 4.1px); background-size: 521px 300px, 613px 400px, 449px 600px, 577px 240px, 701px 300px, 487px 400px; animation: glo-snow 24s linear infinite, glo-sway 7s ease-in-out infinite alternate; }
+@keyframes glo-snow { to { transform: translateY(1200px); } }
+@keyframes glo-sway { from { translate: -14px 0; } to { translate: 14px 0; } }
+@media (prefers-reduced-motion: reduce) { #lapis-main .lf-section-hero::before, #lapis-main .lf-section-hero::after { display: none; } }
 
 /* ---------- 7. BENEFITS STRIP ------------------------------------------- */
 #lapis-main .glo-benefits { background: #fff; border-bottom: 1px solid var(--glo-line); }
-#lapis-main .glo-benefits ul {
-  list-style: none; margin: 0 auto; padding: 0; max-width: 1240px;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-#lapis-main .glo-benefits li {
-  display: flex; align-items: center; gap: 12px; padding: 18px 16px;
-  border-bottom: 1px solid var(--glo-line); border-right: 1px solid var(--glo-line);
-}
+#lapis-main .glo-benefits ul { list-style: none; margin: 0 auto; padding: 0; max-width: 1240px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#lapis-main .glo-benefits li { display: flex; align-items: center; gap: 12px; padding: 18px 16px; border-bottom: 1px solid var(--glo-line); border-right: 1px solid var(--glo-line); }
 #lapis-main .glo-benefits li:nth-child(2n) { border-right: 0; }
 #lapis-main .glo-benefits li:nth-last-child(-n+2) { border-bottom: 0; }
 #lapis-main .glo-benefits .ico {
   flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
-  background: var(--glo-brand-brown); color: var(--glo-gold-soft);
+  background: linear-gradient(180deg, #6A5D53, #4A4038); color: var(--glo-gold-soft);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 2px 0 #29221D, 0 8px 12px -6px rgba(47,40,35,.5);
 }
 #lapis-main .glo-benefits .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #lapis-main .glo-benefits b { display: block; font: 800 13px/1.2 "Inter", system-ui, sans-serif; letter-spacing: .02em; text-transform: uppercase; color: var(--glo-ink); }
 #lapis-main .glo-benefits span.sub { display: block; margin-top: 3px; font: 400 12.5px/1.3 "Inter", system-ui, sans-serif; color: var(--glo-muted); }
 @media (min-width: 1024px) {
   #lapis-main .glo-benefits ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #lapis-main .glo-benefits li { padding: 28px 28px; border-bottom: 0; border-right: 1px solid var(--glo-line); }
-  #lapis-main .glo-benefits li:nth-child(2n) { border-right: 1px solid var(--glo-line); }
+  #lapis-main .glo-benefits li { padding: 28px; border-bottom: 0; border-right: 1px solid var(--glo-line); }
   #lapis-main .glo-benefits li:last-child { border-right: 0; }
   #lapis-main .glo-benefits .ico { width: 52px; height: 52px; }
   #lapis-main .glo-benefits b { font-size: 14px; }
   #lapis-main .glo-benefits span.sub { font-size: 14px; }
 }
 
-/* ---------- 8. PRODUCT CARDS (home carousel, catalog, "completes the set") */
+/* ---------- 8. PRODUCT CARDS + BOGO STICKER ----------------------------- */
 #lapis-main .lf-card {
   border: 1px solid var(--glo-line) !important; border-radius: 18px !important; background: #fff !important;
   box-shadow: var(--glo-shadow) !important; transition: transform .2s, box-shadow .2s;
 }
 @media (hover: hover) { #lapis-main .lf-card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(31,25,21,.06), 0 16px 32px -12px rgba(31,25,21,.18) !important; } }
-#lapis-main .lf-card .lf-card-media { background: var(--glo-cream) !important; }
-/* purity chip: same style everywhere */
+#lapis-main .lf-card .lf-card-media { background: var(--glo-cream) !important; position: relative; }
+/* purity chip moves to the top-left so the BOGO sticker owns the top-right */
 #lapis-main .lf-card .lf-card-media > span {
+  left: 10px !important; right: auto !important; top: 10px !important;
   background: rgba(255,255,255,.94) !important; color: var(--glo-green) !important;
-  border: 1px solid rgba(30,122,74,.18) !important; font: 700 11.5px/1 "Inter", system-ui, sans-serif !important;
-  padding: 6px 9px !important; top: 10px !important; right: 10px !important;
+  border: 1px solid rgba(30,122,74,.18) !important; font: 700 11.5px/1 "Inter", system-ui, sans-serif !important; padding: 6px 9px !important;
+}
+/* BOGO sticker. To limit it to certain products later, scope the selector (e.g. by card link href). */
+#lapis-main .lf-card .lf-card-media::after,
+#lapis-main section[aria-label="Completes The Set"] a.aspect-square::after {
+  content: "BOGO"; position: absolute; top: 6px; right: 6px; z-index: 11; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; transform: rotate(10deg);
+  font: 900 10.5px/1 "Inter", system-ui, sans-serif; letter-spacing: .02em; color: #3A2A12;
+  background: radial-gradient(circle at 32% 25%, #FBE7B0 0%, #E3B652 55%, #C9962F 100%);
+  outline: 1.5px dashed rgba(58,42,18,.45); outline-offset: -5px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 2px #C9962F, 0 6px 10px -3px rgba(0,0,0,.35);
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  #lapis-main .lf-card .lf-card-media::after { width: 58px; height: 58px; font-size: 14px; top: 12px; right: 12px; }
 }
 #lapis-main .lf-card > div:last-child { padding: 14px 14px 16px !important; }
 @media (min-width: 1024px) { #lapis-main .lf-card > div:last-child { padding: 18px 18px 20px !important; } }
 #lapis-main .lf-card .lf-card-title { font: 700 15px/1.25 "Inter", system-ui, sans-serif !important; letter-spacing: -.01em; color: var(--glo-ink); }
 @media (min-width: 1024px) { #lapis-main .lf-card .lf-card-title { font-size: 17px !important; } }
-/* sizes: show on every breakpoint (was hidden by old custom CSS) */
 #lapis-main .lf-card [role="group"] { display: flex !important; flex-wrap: wrap; margin-top: 8px !important; gap: 5px !important; }
 #lapis-main .lf-card button.lf-size-pill {
   display: inline-flex !important; font: 600 10.5px/1 "Inter", system-ui, sans-serif !important; padding: 6px 7px !important;
   min-height: 0 !important; border-radius: 999px !important; border: 1.5px solid var(--glo-line) !important;
-  background: #fff !important; color: var(--glo-ink) !important; box-shadow: none !important;
+  background: #fff !important; color: var(--glo-ink) !important; box-shadow: none !important; text-shadow: none;
 }
-#lapis-main .lf-card button.lf-size-pill[aria-pressed="true"] { border-color: var(--glo-brand-brown) !important; background: var(--glo-brand-brown) !important; color: #fff !important; }
-/* price: pinned to the bottom block so rows line up */
+#lapis-main .lf-card button.lf-size-pill[aria-pressed="true"] { border-color: var(--glo-brown) !important; background: var(--glo-brown) !important; color: #fff !important; }
 #lapis-main .lf-card > div:last-child > p { margin-top: auto !important; padding-top: 10px; }
 #lapis-main .lf-card > div:last-child > p span { color: var(--glo-ink) !important; font: 800 18px/1 "Inter", system-ui, sans-serif !important; letter-spacing: -.02em; }
 #lapis-main .lf-card > div:last-child > div:last-child { padding-top: 10px !important; margin-top: 0 !important; }
-/* Add button: full width, compact */
-#lapis-main .lf-card .aionsci-btn { min-height: 44px !important; height: 44px !important; font-size: 14px !important; padding: 0 14px !important; box-shadow: none !important; }
+#lapis-main .lf-card .aionsci-btn { min-height: 44px !important; height: 44px !important; font-size: 14px !important; padding: 0 14px !important; }
 #lapis-main .lf-card a.aionsci-btn-outline { height: 44px !important; min-height: 44px !important; font-size: 14px !important; }
-
-/* featured carousel on mobile: slightly narrower cards so the next one peeks */
-@media (max-width: 1023px) {
-  #lapis-main .lf-section-featured > div:nth-child(2) > div { width: 216px !important; }
-}
-/* catalog grid gaps */
+@media (max-width: 1023px) { #lapis-main .lf-section-featured > div:nth-child(2) > div { width: 216px !important; } }
 #lapis-main .lf-page-catalog .grid { gap: 12px !important; }
 @media (min-width: 1024px) { #lapis-main .lf-page-catalog .grid { gap: 22px !important; } }
 #lapis-main .lf-page-catalog h1 { font-weight: 800 !important; color: var(--glo-ink) !important; }
@@ -241,54 +263,76 @@
 /* ---------- 9. PRODUCT PAGE --------------------------------------------- */
 #lapis-main .lf-page-product h1 { color: var(--glo-ink) !important; }
 #lapis-main .lf-product-media { border-radius: 20px !important; border: 1px solid var(--glo-line); background: var(--glo-cream) !important; }
-#lapis-main .lf-size-pill { border-radius: 14px !important; border: 1.5px solid var(--glo-line) !important; background: #fff !important; color: var(--glo-ink) !important; font-weight: 700 !important; }
-#lapis-main .lf-size-pill[aria-pressed="true"], #lapis-main .lf-size-pill-active { background: var(--glo-brand-brown) !important; border-color: var(--glo-brand-brown) !important; color: #fff !important; box-shadow: none !important; }
-#lapis-main .lf-product-price { color: var(--glo-ink) !important; }
-#lapis-main .aionsci-pdp-qty { background: #fff !important; border: 1.5px solid var(--glo-line) !important; color: var(--glo-ink) !important; }
-#lapis-main .aionsci-pdp-atc, #lapis-main .aionsci-pdp-buynow { min-height: 56px; width: 100%; font-size: 16px !important; }
-/* purity pill under the price */
-#lapis-main .lf-page-product p.rounded-full { background: #E8F3EC !important; color: var(--glo-green) !important; font-weight: 700 !important; }
-/* trust box ("Third-Party Tested") – one tidy row instead of a floating card */
-#lapis-main .aionsci-pdp-rise.aionsci-pdp-rise-late > ul {
-  max-width: none !important; width: 100% !important; padding: 14px 16px !important;
-  background: #fff !important; border: 1px solid var(--glo-line) !important; border-radius: 14px !important;
+
+/* 9a. buy box. Order: eyebrow, title, price, size, [qty | add to cart], buy now.
+   The qty row is dissolved (display: contents) so its children can be re-ordered. */
+#lapis-main .aionsci-pdp-rise-late { display: flex !important; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+#lapis-main .aionsci-pdp-rise-late > * { flex: 0 0 100%; order: 30; min-width: 0; max-width: 100%; }
+#lapis-main .aionsci-pdp-rise-late > p:first-child { order: 1; margin-top: 0 !important; }
+#lapis-main .aionsci-pdp-rise-late > h1 { order: 2; margin-top: 6px !important; }
+#lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) { display: contents !important; }
+#lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > span:first-child { display: none; }          /* "Qty" label */
+#lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > span:last-child { order: 3; flex: 0 0 100%; margin: 14px 0 0 !important; display: flex; align-items: baseline; gap: 8px; }
+#lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > span:last-child > span:first-child { font: 600 12px/1 "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--glo-muted); margin: 0 !important; }
+#lapis-main .lf-product-price { color: var(--glo-ink) !important; font-size: 40px !important; letter-spacing: -.03em; }
+#lapis-main .aionsci-pdp-rise-late > h1 + p { order: 4; flex: 0 0 100%; margin: 22px 0 8px !important; font: 700 12px/1 "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--glo-muted); }
+#lapis-main .aionsci-pdp-rise-late > h1 + p + div { order: 5; margin: 0 0 18px !important; }
+#lapis-main .aionsci-pdp-rise-late > div:has(a.aionsci-pdp-coa):not(:has(.lf-size-pill)) { display: none !important; }
+#lapis-main .aionsci-pdp-rise-late > div:has(.lf-size-pill) a.aionsci-pdp-coa { display: none !important; }
+/* qty stepper becomes one pill, sitting beside "Add to cart" */
+#lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > div {
+  order: 6; flex: 0 0 auto; gap: 2px !important; padding: 4px; border-radius: 999px; background: #fff;
+  border: 1.5px solid var(--glo-line); box-shadow: inset 0 1px 0 #fff, 0 2px 0 #E3D9C9; height: 56px; align-items: center;
 }
-#lapis-main .aionsci-pdp-rise.aionsci-pdp-rise-late > ul li { font-weight: 700 !important; color: var(--glo-ink); }
-/* BUG FIX: the old custom CSS hid li:nth-child(1,2,4) of EVERY <ul> in this column,
-   which also hid the first two certificate-of-analysis cards. Show them again. */
-#lapis-main .lf-pdp-coa-cards ul { max-width: none !important; width: auto !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; }
-#lapis-main .lf-pdp-coa-cards ul > li { display: flex !important; font-weight: 400 !important; }
+#lapis-main .aionsci-pdp-qty { width: 42px !important; height: 42px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--glo-ink) !important; }
+#lapis-main .aionsci-pdp-qty:hover:not(:disabled) { background: var(--glo-cream) !important; }
+#lapis-main .aionsci-pdp-rise-late > div:has(.aionsci-pdp-qty) > div > span { width: 26px; font-size: 17px; font-weight: 700; color: var(--glo-ink); }
+#lapis-main .aionsci-pdp-atc { order: 7; flex: 1 1 0 !important; min-width: 0; margin: 0 !important; min-height: 56px; font-size: 16px !important; }
+#lapis-main .aionsci-pdp-buynow { order: 8; flex: 0 0 100% !important; width: 100% !important; margin: 12px 0 0 !important; min-height: 54px; font-size: 16px !important; }
+#lapis-main .aionsci-pdp-buynow svg { display: none !important; }       /* no lightning bolt */
+/* size pills */
+#lapis-main .lf-size-pill { border-radius: 14px !important; border: 1.5px solid var(--glo-line) !important; background: #fff !important; color: var(--glo-ink) !important; font-weight: 700 !important; min-height: 50px; box-shadow: inset 0 1px 0 #fff, 0 2px 0 #E3D9C9 !important; }
+#lapis-main .lf-size-pill[aria-pressed="true"], #lapis-main .lf-size-pill-active {
+  background: linear-gradient(180deg, #6A5D53 0%, #4A4038 55%, #3B322C 100%) !important; border-color: #2F2823 !important; color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 2px 0 #29221D, 0 8px 14px -8px rgba(47,40,35,.6) !important;
+}
+/* removed on request: purity pill under the price, the "Third-Party Tested" box, the "Research use only" tile */
+#lapis-main .aionsci-pdp-rise-late > p.rounded-full,
+#lapis-main .aionsci-pdp-rise-late > ul,
+#lapis-main .aionsci-pdp-rise > div.hidden > ul { display: none !important; }
+
+/* 9b. certificate cards. (Old custom CSS hid their data rows and two of three cards.) */
 #lapis-main .lf-pdp-coa-cards h2 { font-weight: 800 !important; color: var(--glo-ink); }
-#lapis-main .lf-pdp-coa-cards li { border-color: var(--glo-line) !important; box-shadow: var(--glo-shadow); border-radius: 16px !important; }
-#lapis-main .lf-pdp-coa-cards li > div:first-child { background: var(--glo-cream) !important; }
+#lapis-main .lf-pdp-coa-cards ul { background: none !important; border: 0 !important; border-radius: 0 !important; width: auto !important; max-width: none !important; }
+@media (min-width: 640px) { #lapis-main .lf-pdp-coa-cards ul { padding: 0 !important; } }
+#lapis-main .lf-pdp-coa-cards ul > li { display: flex !important; font-weight: 400 !important; background: #fff !important; border: 1px solid var(--glo-line) !important; border-radius: 18px !important; box-shadow: var(--glo-shadow); overflow: hidden; }
+#lapis-main .lf-pdp-coa-cards li > div:first-child { background: var(--glo-cream) !important; border-bottom: 1px solid var(--glo-line) !important; padding: 16px 18px 14px !important; }
 #lapis-main .lf-pdp-coa-cards li .bg-emerald-700 { background: var(--glo-green) !important; }
+#lapis-main .lf-pdp-coa-cards dl { display: block !important; margin: 0; padding: 4px 18px 0 !important; }
+#lapis-main .lf-pdp-coa-cards dl > div { padding: 10px 0 !important; font-size: 13.5px !important; border-color: var(--glo-line) !important; }
+#lapis-main .lf-pdp-coa-cards dl > div:nth-child(4),
+#lapis-main .lf-pdp-coa-cards dl > div:nth-child(7) { display: none !important; }                  /* appearance, verification code */
+#lapis-main .lf-pdp-coa-cards dl > div:first-child { padding: 12px 0 !important; }
+#lapis-main .lf-pdp-coa-cards dl > div:first-child dd { font-size: 26px !important; font-weight: 800 !important; letter-spacing: -.02em; color: var(--glo-green) !important; }
+#lapis-main .lf-pdp-coa-cards li > div:last-child { padding: 14px 18px 18px !important; }
+#lapis-main .lf-pdp-coa-cards a.aionsci-btn { min-height: 48px; }
 
-/* ---------- 10. MISC POLISH --------------------------------------------- */
-#lapis-main details, #lapis-main .aionsci-card { border-color: var(--glo-line); }
-#lapis-main footer { background: #fff; }
-#lapis-main a:focus-visible, #lapis-main button:focus-visible { outline-color: var(--glo-gold); }
-
-/* PDP (mobile): the 2x2 trust grid is cut down to just the compliance tile by the old
-   custom CSS – render that tile as a clean full-width row instead of a floating box */
-#lapis-main .aionsci-pdp-rise-late > ul[class*="auto-rows-fr"] {
-  display: grid !important; grid-template-columns: 1fr !important; max-width: none !important; width: 100% !important;
-  padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; margin-top: 12px;
-}
-#lapis-main .aionsci-pdp-rise-late > ul[class*="auto-rows-fr"] > li { flex-direction: row !important; align-items: center; padding: 12px 14px !important; border-radius: 14px !important; border-color: var(--glo-line) !important; }
-/* research-use-only disclaimer panel: warm tint instead of cool blue (stays fully visible) */
-#lapis-main .lf-page-product div[data-lf-ruo].rounded-xl { background: var(--glo-cream) !important; border-color: var(--glo-line) !important; }
-
-/* "Completes the set": swipeable row on mobile, 3-up on larger screens, same card look */
+/* 9c. "More from Glo Labs": swipeable on mobile, 3-up on larger screens */
 #lapis-main section[aria-label="Completes The Set"] h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
-#lapis-main section[aria-label="Completes The Set"] > div {
-  display: flex !important; gap: 12px !important; overflow-x: auto; scroll-snap-type: x mandatory;
-  margin: 20px -20px 0; padding: 4px 20px 12px;
-}
+#lapis-main section[aria-label="Completes The Set"] > div { display: flex !important; gap: 12px !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin: 20px -20px 0; padding: 4px 20px 12px; }
 #lapis-main section[aria-label="Completes The Set"] > div > div { flex: 0 0 64%; scroll-snap-align: start; border: 1px solid var(--glo-line) !important; border-radius: 18px !important; box-shadow: var(--glo-shadow); }
-#lapis-main section[aria-label="Completes The Set"] a.aspect-square { padding: 0 !important; background: var(--glo-cream) !important; }
+#lapis-main section[aria-label="Completes The Set"] a.aspect-square { position: relative; padding: 0 !important; background: var(--glo-cream) !important; }
 #lapis-main section[aria-label="Completes The Set"] a.aspect-square img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
-#lapis-main section[aria-label="Completes The Set"] button { background: var(--glo-brand-brown) !important; color: #fff !important; border: 0 !important; padding: 8px 18px !important; font-size: 13px !important; }
+#lapis-main section[aria-label="Completes The Set"] button { padding: 8px 18px !important; font-size: 13px !important; }
 @media (min-width: 640px) {
   #lapis-main section[aria-label="Completes The Set"] > div { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; overflow: visible; margin: 20px 0 0; padding: 0; }
   #lapis-main section[aria-label="Completes The Set"] > div > div { flex: none; }
 }
+
+/* 9d. research-use-only disclaimer now sits at the very bottom of the page (below "More from Glo Labs") */
+#lapis-main .glo-ruo-bottom [data-lf-ruo] { margin-top: 0 !important; background: var(--glo-cream) !important; border-color: var(--glo-line) !important; }
+
+/* ---------- 10. MISC ----------------------------------------------------- */
+#lapis-main details, #lapis-main .aionsci-card { border-color: var(--glo-line); }
+#lapis-main footer { background: #fff; }
+#lapis-main a:focus-visible, #lapis-main button:focus-visible { outline-color: var(--glo-gold); }

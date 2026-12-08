@@ -1,50 +1,68 @@
 # Glo Labs refresh: changes for Austin
 
-Preview locally: `python3 -m http.server 8000` then open http://localhost:8000/store/
-Everything visual lives in **`custom.css`** (paste the whole file into Lapis Custom CSS, below the existing rules).
+Preview locally: `python -m http.server 8000`, then open http://localhost:8000/store/
+All visual changes live in **`custom.css`**. Paste the whole file into the Lapis Custom CSS box, below the existing rules.
 Every rule is prefixed `#lapis-main`, so it overrides the old inline Custom CSS without editing it.
 
 ## 1. Colours (Lapis "Colours and sizes" panel)
-The old palette mixed a warm brown with a cool blue-grey (`#f1f5fa`) and a pale tan accent that is too faint on white.
-New values (brand brown/tan are unchanged, taken from the label artwork):
-
 | Setting | Old | New |
 |---|---|---|
 | Primary | `#473e37` | `#4A4038` (exact logo/label brown) |
-| Accent / Signature | `#b8a389` | `#B8862B` ("glo gold", already used in the headline underline) |
+| Accent / Signature | `#b8a389` | `#B8862B` (glo gold) |
 | Secondary / Muted | `#f1f5fa` | `#F6F2EC` (warm cream) |
 | Background / Card | `#ffffff` | `#FFFFFF` |
 | Text | `#2a231e` | `#1F1915` |
 | Border | `#e1e5ec` | `#E9E2D8` |
 
-Extra colours used in the CSS: deep gold `#8A6420` (small gold text), verified-green `#1E7A4A` (purity chips / PASS).
-In Typography, set the **Accent font** to Inter (it is Exo 2 today; the CSS already forces this).
+Also used: deep gold `#8A6420`, verified green `#1E7A4A`. Set the **Accent font** to Inter (it is Exo 2 today).
 
-## 2. New / changed content (needs HTML in Lapis)
-- **Top announcement bar** (new, first thing in the page): "Free shipping on orders over $150 • 2-day air shipping • Third-party tested".
-- **Home hero**: countdown card + two pill buttons now sit inside the hero text column (below the subtitle).
-  The separate "Shop the Collection button" block is no longer needed (delete it). Buttons: "Shop the sale →" -> /catalog, "View COAs" -> /lab-results.
-- **Benefits strip** replaces the "Simple benefits" list block. Four items, each with an icon, a title and a one-line subtitle:
-  Third-party tested / Lot-specific COA on every batch · 2-day air shipping / Fast, tracked delivery · Free shipping over $150 / Clear rates at checkout · Real support / Questions answered by our team.
-  Exact markup: search `id="glo-benefits"` in `store/index.html`.
-- **Countdown script**: the `<script data-glo="countdown">` at the end of `store/index.html`. It counts to the next local midnight and resets daily.
-  To end on a fixed date instead, add `data-end="2026-12-25T23:59:59"` to the `.glo-deal` element.
-  (The snapshot had scripts stripped, so this one is new; Lapis needs a custom HTML/embed spot for it.)
+## 2. Copy changes (edit in Lapis)
+Legal/terms pages and every research-use-only / FDA disclaimer are unchanged. Wording only changed where noted.
 
-## 3. CSS-only changes (no HTML needed)
-- Header/nav, buttons (solid brand-brown pill + outlined pill), one font family for UI.
-- Product cards (home carousel, catalog, "Completes the set"): consistent purity chip, size pills now visible, price pinned to the bottom so rows line up, calmer shadow, neutral image well.
-- Product page: cleaner size/qty/price/CTA stack, trust row, certificate cards, disclaimer panel.
+| Where | Old | New |
+|---|---|---|
+| Home H1 | Premium Research Peptides (Verified for Purity) | Research peptides you can verify |
+| Home sub | USA sourced. Third-party tested. Precision quality. | USA-sourced compounds, independently tested, with a lot-specific certificate of analysis you can read before you order. |
+| Hero chip (new) | n/a | Winter sale · Buy one, get one |
+| Hero buttons | Shop the Sale / View COAs | Shop the BOGO sale / See lab results |
+| Countdown label | n/a | BOGO sale ends in |
+| Featured heading + sub | Featured Compounds / Available across multiple strengths. | Featured compounds / Choose your strength. Every lot has a published COA. |
+| Home "about" block | The Future Doesn't Wait. Neither Does Research. | Documentation first. Everything else second. (+ new paragraph, see `store/index.html`) |
+| Home FAQ heading | FAQs / Common questions | Questions, answered / Quick answers about testing, shipping and orders. |
+| FAQ answers (purity, shipping, storage, order problems) | see old text | tightened; shipping answer now mentions free over $150 and 2-day air |
+| Catalog H1 + sub | All Products / Browse research-grade compounds, each batch verified... | Shop all compounds / Every compound is independently tested, with its certificate of analysis published by lot. |
+| Product page | Every test report for X. / Completes The Set | Independent test results for X, by lot. / More from Glo Labs |
+| Footer tagline | Specialized peptides advancing the edge of scientific research. | Research peptides, verified lot by lot. |
+| Newsletter | Get updates on new compounds, restocks and research notes. / Sign up | New compounds, restocks and lab updates, straight to your inbox. / Subscribe |
+| About, Contact, Lab Results, FAQ page | various | rewritten; diff `about/`, `contact/`, `lab-results/`, `faq/` for exact text |
 
-## 4. Bug found in the existing Custom CSS
-`.aionsci-pdp-rise.aionsci-pdp-rise-late ul li:nth-child(1|2|4) { display:none }` hides items in **every** `<ul>` in the product column,
-including the Certificate-of-Analysis cards. On mobile only the last COA (e.g. "RT 30") was showing; RT 10 and RT 20 were hidden.
-`custom.css` section 9 restores them. Better fix: delete or scope that old rule.
+## 3. Home page
+- **Top announcement bar** (new): Free shipping on orders over $150 • 2-day air shipping • Third-party tested.
+- **Hero**: BOGO image removed. Dark brand-brown hero with CSS snowfall (hero only; hidden for "reduce motion").
+  Contains chip, headline, sub, countdown card, and two pill buttons. The old "Shop the Collection button" block is no longer needed.
+- **Countdown**: `<script data-glo="countdown">` at the end of `store/index.html`. Counts to the next local midnight and resets daily.
+  For a fixed end date add `data-end="2026-12-25T23:59:59"` to the `.glo-deal` element.
+- **Benefits strip** (`id="glo-benefits"`) replaces the "Simple benefits" list. Four icon items.
+- Snow is pure CSS (`::before` / `::after` on `.lf-section-hero`), no script.
 
-## 5. Things to check before publishing
-- **Shipping claims**: the banner and benefits say "2-day air shipping"; the product page still says "2-3 Day Delivery Time (Average)". Make these agree.
-- **Countdown wording**: it says "Christmas BOGO ends in" and resets at midnight every day. If the offer actually runs longer, a timer that resets daily
-  can be treated as misleading urgency. Either tie it to the real end date (`data-end`) or reword (e.g. "Today's deal").
-- Research-use-only / compliance elements (`data-lf-ruo`, `data-lf-compliance`) are untouched apart from colour.
-- Not in the snapshot, so not restyled: cart drawer, checkout, search, login.
-- Product photos have mixed backdrops (cream, blue, grey). A consistent cream backdrop would look more polished than any CSS fix.
+## 4. Buttons, cards, product page
+- **Buttons**: subtle 3D look (gradient, bottom edge, soft drop shadow, pressed state). Dark brown for primary, gold for "Buy now" and the hero button, cream for outline.
+- **BOGO sticker**: gold stamp, top-right of every product card (catalog, home carousel, "More from Glo Labs"). It is CSS-only (`::after`).
+  If only some products qualify, scope it, e.g. `.lf-card:has(a[href*="glp-3rt"]) .lf-card-media::after`.
+  The purity chip moved to the top-left.
+- **Product page buy box** (CSS only): price under the title, then size pills, then `[ - 1 + ] [ Add to cart ]` on one row, then a gold "Buy now" without the lightning bolt.
+  Removed: purity pill under the price, the "Third-Party Tested" box, and the "Research use only" tile.
+- **Certificate cards**: now show purity (large), identity, net content, lot, laboratory, and a View certificate button.
+- **Disclaimer moved**: the "Research Use Only. This product is sold strictly for in-vitro laboratory research..." panel now sits at the very bottom of each product page, below "More from Glo Labs".
+  This is an HTML change (`<div class="glo-ruo-bottom">` before the footer in `catalog/*/index.html`); CSS alone cannot move it across containers, so in Lapis it needs a template/layout change. It stays fully visible, and the same text is also in the page footer.
+
+## 5. Bug found in the existing Custom CSS
+`.aionsci-pdp-rise.aionsci-pdp-rise-late ul li:nth-child(1|2|4) { display:none }` and `... dl { display:none }` hide items in every list in the product column,
+including two of the three certificates and the data rows inside the certificate cards. `custom.css` section 9b restores them. Better fix: delete or scope those old rules.
+
+## 6. Check before publishing
+- **Shipping claims**: banner/benefits/FAQ say "2-day air shipping"; the product page still shows "2-3 Day Delivery Time (Average)" in the hidden trust list. Make them agree.
+- **Countdown wording**: "BOGO sale ends in" resets at midnight every day. If the offer really runs longer, tie it to the real end date (`data-end`) or reword (e.g. "Today's deal"); a timer that resets daily can be treated as misleading urgency.
+- **BOGO**: the sticker shows on every product. Confirm the offer applies store-wide, otherwise scope it.
+- Not in the snapshot, so not restyled: cart drawer, checkout, search, login. FAQ accordions don't open in the snapshot (no scripts).
+- Product photos have mixed backdrops (cream, blue, grey). Shooting all on the cream backdrop (like the new Glo H2O photo) would look more polished than any CSS fix.
