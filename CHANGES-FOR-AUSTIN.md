@@ -68,3 +68,12 @@ including two of the three certificates and the data rows inside the certificate
 - **BOGO**: the sticker shows on every product. Confirm the offer applies store-wide, otherwise scope it.
 - Not in the snapshot, so not restyled: cart drawer, checkout, search, login. FAQ accordions don't open in the snapshot (no scripts).
 - Product photos have mixed backdrops (cream, blue, grey). Shooting all on the cream backdrop (like the new Glo H2O photo) would look more polished than any CSS fix.
+
+## Round 3: grid, cards, catalog tools, BOGO callouts
+
+- **Announcement bar (all pages)**: now "BOGO sale: buy one, get one. No code needed. Applies automatically at checkout."
+- **BOGO callouts** (`.glo-bogo`): gold strip above the home grid, under the catalog title, and under the Buy now button on product pages. Hero countdown card also says "No code needed. Applies automatically at checkout." Confirm the wording matches the real offer mechanics.
+- **Home "Featured compounds"**: carousel and dots replaced by a 2-column grid (`.glo-grid`), first 10 products = 5 rows on mobile (desktop shows 9 at 3 columns, 8 at 4 columns), then a "Browse all 18 compounds" button.
+- **Product cards (home + catalog)**: every card now has a size pill, including single-size products (taken from each product page). Title, size pills and price are centered.
+- **Catalog**: H1 "Research compounds"; subtitle and "All" chip removed; taller search bar with shadow and focus ring; sort dropdown (Featured default, price low to high, high to low, A-Z) plus a live "18 compounds" count. Sort and search are inline JS (`data-glo="catalog-tools"`). In Lapis this needs real implementation: sort by lowest variant price, name, and original order. Cards carry `data-i`, `data-price`, `data-name` for this.
+- **Home "About" (desktop)**: logo + "Research Peptides" lockup removed; replaced by a heading, copy, a "Read the lab results" button and three proof-point cards.

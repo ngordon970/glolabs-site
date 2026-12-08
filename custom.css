@@ -66,12 +66,16 @@
 /* ---------- 3. ANNOUNCEMENT BAR ----------------------------------------- */
 #lapis-main .glo-announce {
   background: var(--glo-brown-deep); color: #fff; text-align: center;
-  font: 600 12px/1.3 "Inter", system-ui, sans-serif; letter-spacing: .02em; padding: 9px 16px;
+  font: 600 12px/1.35 "Inter", system-ui, sans-serif; letter-spacing: .01em; padding: 9px 14px;
 }
-#lapis-main .glo-announce span { color: var(--glo-gold-soft); padding: 0 6px; }
-#lapis-main .glo-announce em { font-style: normal; }
-@media (max-width: 520px) { #lapis-main .glo-announce .glo-x { display: none; } }
-@media (min-width: 1024px) { #lapis-main .glo-announce { font-size: 13px; padding: 10px 16px; } }
+#lapis-main .glo-announce strong { display: block; color: var(--glo-gold-soft); font-weight: 800; letter-spacing: .02em; }
+#lapis-main .glo-announce em { display: block; font-style: normal; color: rgba(255,255,255,.88); font-weight: 500; }
+#lapis-main .glo-announce span { display: none; }
+@media (min-width: 768px) {
+  #lapis-main .glo-announce { font-size: 13px; padding: 10px 16px; }
+  #lapis-main .glo-announce strong, #lapis-main .glo-announce em { display: inline; }
+  #lapis-main .glo-announce span { display: inline; color: var(--glo-gold-soft); padding: 0 10px; }
+}
 
 /* ---------- 4. HEADER ---------------------------------------------------- */
 #lapis-main header.sticky {
@@ -291,7 +295,6 @@
 #lapis-main .lf-card > div:last-child > div:last-child { padding-top: 10px !important; margin-top: 0 !important; }
 #lapis-main .lf-card .aionsci-btn { min-height: 44px !important; height: 44px !important; font-size: 14px !important; padding: 0 14px !important; }
 #lapis-main .lf-card a.aionsci-btn-outline { height: 44px !important; min-height: 44px !important; font-size: 14px !important; }
-@media (max-width: 1023px) { #lapis-main .lf-section-featured > div:nth-child(2) > div { width: 216px !important; } }
 #lapis-main .lf-page-catalog .grid { gap: 12px !important; }
 @media (min-width: 1024px) { #lapis-main .lf-page-catalog .grid { gap: 22px !important; } }
 #lapis-main .lf-page-catalog h1 { font-weight: 800 !important; color: var(--glo-ink) !important; }
@@ -372,3 +375,125 @@
 #lapis-main details, #lapis-main .aionsci-card { border-color: var(--glo-line); }
 #lapis-main footer { background: #fff; }
 #lapis-main a:focus-visible, #lapis-main button:focus-visible { outline-color: var(--glo-gold); }
+
+
+/* ---------- 11. ROUND 3: product grid, cards, catalog tools, BOGO callouts ---------- */
+
+/* shared dark button (used by "Browse all compounds" and the about section) */
+#lapis-main .glo-btn-dark {
+  background: linear-gradient(180deg, #6A5D53 0%, #4A4038 52%, #3B322C 100%) !important; color: #fff !important; border: 1px solid #2E2723 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.20), 0 2px 0 #29221D, 0 10px 18px -8px rgba(41,34,29,.7) !important;
+}
+#lapis-main .glo-btn-dark:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+/* BOGO callout (home grid + catalog) */
+#lapis-main .glo-bogo {
+  display: flex; align-items: center; gap: 12px; margin: 18px 0 0; padding: 10px 16px 10px 10px; border-radius: 16px;
+  background: linear-gradient(180deg, #FFF8E4 0%, #FBEFCB 100%); border: 1px solid #E8D299;
+  box-shadow: 0 8px 18px -12px rgba(150,105,26,.55);
+}
+#lapis-main .glo-bogo p { margin: 0; font: 500 13.5px/1.35 "Inter", system-ui, sans-serif; color: #4A3A18; text-align: left; }
+#lapis-main .glo-bogo p b { font-weight: 800; color: #2E2210; }
+#lapis-main .glo-bogo-badge {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; transform: rotate(-8deg);
+  font: 900 10.5px/1 "Inter", system-ui, sans-serif; letter-spacing: .02em; color: #3A2A12;
+  background: radial-gradient(circle at 32% 25%, #FBE7B0 0%, #E3B652 55%, #C9962F 100%);
+  outline: 1.5px dashed rgba(58,42,18,.45); outline-offset: -5px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 2px #C9962F, 0 5px 9px -3px rgba(0,0,0,.35);
+}
+@media (min-width: 768px) {
+  #lapis-main .glo-bogo { justify-content: center; width: max-content; max-width: 100%; margin-inline: auto; padding-right: 22px; }
+  #lapis-main .glo-bogo p { font-size: 15px; }
+  #lapis-main .lf-page-catalog .glo-bogo { margin-inline: 0; }
+}
+
+/* hero: "no code needed" line under the countdown */
+#lapis-main .glo-deal-note {
+  display: block; margin: 0; padding: 2px 4px 0; max-width: 250px; text-wrap: balance;
+  font: 600 12.5px/1.35 "Inter", system-ui, sans-serif; color: rgba(255,255,255,.92); text-align: center;
+}
+#lapis-main .glo-deal-note svg { display: inline-block; vertical-align: -2px; margin-right: 6px; color: var(--glo-gold-soft); }
+
+/* home featured grid: 2 columns x 5 rows on mobile (10 products), 3 or 4 columns on desktop */
+#lapis-main .glo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+#lapis-main .glo-grid > .glo-cell { min-width: 0; display: flex; }
+#lapis-main .glo-grid > .glo-cell > .lf-card { width: 100%; }
+@media (min-width: 1024px) {
+  #lapis-main .glo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
+  #lapis-main .glo-grid > .glo-cell:nth-child(n+10) { display: none; }
+}
+@media (min-width: 1280px) {
+  #lapis-main .glo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #lapis-main .glo-grid > .glo-cell:nth-child(n+9) { display: none; }
+}
+#lapis-main .lf-section-featured a.lg\:hidden { display: none !important; }   /* mobile "View all" link: replaced by the button below the grid */
+#lapis-main .lf-section-featured .mt-1.flex { display: block; }
+#lapis-main .glo-more { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+#lapis-main .glo-more .glo-btn { width: 100%; max-width: 420px; flex: none; }
+#lapis-main .glo-more p { margin: 0; max-width: 34ch; font: 500 13px/1.45 "Inter", system-ui, sans-serif; color: var(--glo-muted); }
+
+/* product cards: everything centered (title, sizes, price) */
+#lapis-main .lf-card > div:last-child { text-align: center; }
+#lapis-main .lf-card .lf-card-title { text-align: center; }
+#lapis-main .lf-card [role="group"] { justify-content: center !important; min-height: 29px; align-content: flex-start; }
+#lapis-main .lf-card > div:last-child > p { justify-content: center !important; }
+#lapis-main .lf-card > div:last-child > p span { text-align: center; }
+
+/* catalog header + tools */
+#lapis-main .lf-page-catalog h1 { margin-top: 18px !important; font-size: 34px !important; line-height: 1.1 !important; }
+@media (min-width: 1024px) { #lapis-main .lf-page-catalog h1 { font-size: 52px !important; } }
+#lapis-main .glo-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin-top: 16px; }
+#lapis-main .glo-search {
+  flex: 1 1 100%; display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 22px; border-radius: 999px;
+  background: #fff; border: 1.5px solid #DDD2C2;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(31,25,21,.06), 0 12px 26px -12px rgba(74,64,56,.38);
+  transition: border-color .15s, box-shadow .15s; cursor: text;
+}
+#lapis-main .glo-search:focus-within { border-color: var(--glo-brown); box-shadow: 0 0 0 4px rgba(184,134,43,.22), 0 12px 26px -12px rgba(74,64,56,.38); }
+#lapis-main .glo-search svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--glo-gold-deep); }
+#lapis-main .glo-search input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent;
+  font: 500 16px/1 "Inter", system-ui, sans-serif; color: var(--glo-ink);
+}
+#lapis-main .glo-search input::placeholder { color: #8A7F74; }
+#lapis-main .glo-sort { flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#lapis-main .glo-count { font: 600 13.5px/1 "Inter", system-ui, sans-serif; color: var(--glo-muted); }
+#lapis-main .glo-select select {
+  appearance: none; -webkit-appearance: none; height: 46px; padding: 0 44px 0 20px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--glo-brown); background-color: #fff; color: var(--glo-ink);
+  font: 600 14.5px/1 "Inter", system-ui, sans-serif;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234A4038' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 18px center;
+  box-shadow: 0 6px 14px -8px rgba(74,64,56,.45);
+}
+#lapis-main .glo-select select:focus-visible { outline: 3px solid var(--glo-gold); outline-offset: 2px; }
+#lapis-main .lf-catalog-grid { margin-top: 22px !important; }
+#lapis-main .lf-catalog-grid > [hidden] { display: none !important; }
+@media (min-width: 768px) {
+  #lapis-main .glo-search { flex: 1 1 420px; max-width: 640px; }
+  #lapis-main .glo-sort { flex: 0 0 auto; margin-left: auto; gap: 18px; }
+}
+
+/* about section (desktop): why Glo Labs, three proof points */
+#lapis-main .glo-about { padding-top: 96px; padding-bottom: 80px; gap: 72px !important; align-items: center; }
+#lapis-main .glo-kicker { margin: 0 0 14px; font: 800 12px/1 "Inter", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--glo-gold-deep); }
+#lapis-main .glo-about h2 { margin: 0; font-size: clamp(38px, 3.4vw, 52px); line-height: 1.08; font-weight: 800; }
+#lapis-main .glo-about .aionsci-rule { margin-top: 22px; width: 80px; height: 3px; }
+#lapis-main .glo-about-copy { margin: 22px 0 0; max-width: 560px; font: 400 17px/1.7 "Inter", system-ui, sans-serif; color: #4D443D; }
+#lapis-main .glo-about-cta { margin-top: 30px; display: inline-flex; width: auto; padding: 0 26px; flex: none; }
+#lapis-main .glo-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+#lapis-main .glo-steps li {
+  display: flex; align-items: flex-start; gap: 20px; padding: 22px 26px; border-radius: 20px; background: #FBF9F5;
+  border: 1px solid var(--glo-line); box-shadow: 0 1px 2px rgba(31,25,21,.04), 0 14px 28px -20px rgba(74,64,56,.35);
+}
+#lapis-main .glo-steps b {
+  flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+  font: 800 16px/1 "Inter", system-ui, sans-serif; color: #fff; letter-spacing: .02em;
+  background: linear-gradient(180deg, #6A5D53 0%, #4A4038 55%, #3B322C 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 2px 0 #29221D;
+}
+#lapis-main .glo-steps h3 { margin: 2px 0 6px; font: 800 19px/1.25 "Inter", system-ui, sans-serif; letter-spacing: -.01em; color: var(--glo-ink); }
+#lapis-main .glo-steps p { margin: 0; font: 400 15px/1.6 "Inter", system-ui, sans-serif; color: #5C534B; }
+
+/* BOGO reminder under the product-page buttons */
+#lapis-main .aionsci-pdp-rise-late > .glo-bogo-pdp { order: 9; flex: 0 0 100%; margin: 14px 0 0; width: auto; }
+@media (min-width: 768px) { #lapis-main .aionsci-pdp-rise-late > .glo-bogo-pdp { margin-inline: 0; width: 100%; justify-content: flex-start; } }
