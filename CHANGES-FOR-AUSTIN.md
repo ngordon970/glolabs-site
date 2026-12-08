@@ -125,9 +125,8 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 - **Checkout is now one page** (the live Lapis one is already single-page; the old 2-step stand-in is gone). Order:
   1. Order summary, **collapsed on mobile** (tap to open: items, "Edit cart", promo field, subtotal, BOGO savings, shipping, free protection, total, green "You're saving" strip). Always open in the right column on desktop.
   2. Contact details, 3. Shipping address (same fields as before, now in separate cards), 4. Payment.
-  - **Payment** rows: Pay by card (PREFERRED), Venmo, Cash App, PayPal, Zelle (SAVE 5%). The "Pay with X. Your order ships after..." sub-text is removed. The selected row opens its instructions (Venmo/Cash App/PayPal/Zelle: pay first, paste code, place order; Zelle also shows the 5% total). QR codes are not drawn in this demo; keep Lapis's.
+  - **Payment** rows: Pay by card (PREFERRED), Venmo, Cash App, PayPal, Zelle. The "Pay with X. Your order ships after..." sub-text is removed. The selected row opens its instructions (Venmo/Cash App/PayPal/Zelle: pay first, paste code, place order). QR codes are not drawn in this demo; keep Lapis's.
   - **No "Review & place order" block.** Research-use checkbox and email opt-in are **pre-checked**; the "Tick the box above" line is removed. One gold button: **"Place order · $total"** (Zelle total when Zelle is picked).
-- Placeholder: the Zelle 5% discount is modeled as 5% off the order total.
 
 ## Round 11: mobile menu
 
@@ -138,3 +137,5 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 ## Round 12: payment logos
 
 - Checkout payment rows now use brand marks (Venmo, Cash App, PayPal, Zelle tiles; Visa, Mastercard, Amex, Apple Pay, Google Pay in the card row) instead of letter tiles. These are inline-SVG approximations drawn for the design preview. In Lapis, keep the official logo files already used on the live checkout.
+
+- Zelle "Save 5%" badge and the Zelle discount math were removed on request.
