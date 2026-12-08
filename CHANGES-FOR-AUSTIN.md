@@ -87,3 +87,10 @@ including two of the three certificates and the data rows inside the certificate
 ## Round 5: unlimited BOGO wording
 
 BOGO copy now says it is unlimited and free: announcement bar ("Unlimited BOGO: buy one, get one free. No limit. No code needed. Applies automatically at checkout."), hero chip ("Winter sale · Unlimited BOGO"), the countdown note ("Buy as many as you like, get one free for each..."), and the gold callouts on home, catalog and product pages ("Unlimited buy one, get one free. No cap on free vials..."). The checkout/discount logic in Lapis must actually be uncapped for this copy to be accurate.
+
+## Round 6: researcher verification pop-up (first visit only)
+
+- Full-screen "Researcher verification" gate modeled on the Refined one: Glo logo (light version at `assets/glo-logo-light.png`), two required checkboxes (21+, qualified researcher for in-vitro use), gold "Enter Glo Labs" button disabled until both are ticked, FDA/RUO fine print, and an "Exit" link.
+- Appears once per browser. Remembered in `localStorage` (`glo-researcher-verified`) with a 1-year cookie fallback. It is skipped on `/legal/*` so the Terms link can be read. Visit any page with `?verify=reset` to see it again.
+- Markup (`#glo-gate`) and script (`data-glo="gate-script"`) sit at the end of `<body>` on every page; styles are section 13 of `custom.css`. In Lapis this needs to go in as a site-wide custom HTML / footer script block.
+- This is a client-side acknowledgement only, not real age verification. Whether it satisfies your legal requirements is a question for your counsel.

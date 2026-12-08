@@ -576,3 +576,55 @@
   header.sticky button[aria-label="Toggle menu"] { width: 48px !important; height: 48px !important; }
   header.sticky .ml-auto { gap: 8px !important; }
 }
+
+
+/* ---------- 13. RESEARCHER VERIFICATION GATE (first visit only; remembered in localStorage + cookie) ---------- */
+html.glo-gate-open { overflow: hidden; }
+.glo-gate[hidden] { display: none !important; }
+.glo-gate {
+  position: fixed; inset: 0; z-index: 2147483000; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: flex; align-items: flex-start; justify-content: center; padding: 28px 22px 36px;
+  background: radial-gradient(120% 90% at 50% -10%, #5A4D44 0%, #3A312B 45%, #231D1A 100%); color: #F6F2EC;
+  font-family: "Inter", system-ui, sans-serif;
+}
+.glo-gate-inner { width: 100%; max-width: 560px; margin: auto 0; }
+.glo-gate-logo { display: block; height: 34px; width: auto; margin: 0 0 30px; }
+.glo-gate h2 { margin: 0; font: 800 clamp(36px, 10vw, 52px)/1.04 "Inter", system-ui, sans-serif; letter-spacing: -.03em; color: #fff; }
+.glo-gate h2 span { color: #E0B24C; }
+.glo-gate-lead { margin: 22px 0 26px; font: 400 17px/1.6 "Inter", system-ui, sans-serif; color: rgba(246,242,236,.82); }
+.glo-gate-lead a { color: #F0D590; text-decoration: underline; text-underline-offset: 3px; }
+.glo-gate-check { position: relative; display: flex; align-items: flex-start; gap: 14px; margin: 0 0 12px; padding: 18px 18px; border-radius: 18px; cursor: pointer;
+  background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.14); font: 500 16px/1.45 "Inter", system-ui, sans-serif; color: #fff;
+  transition: background .15s, border-color .15s; }
+.glo-gate-check:hover { background: rgba(255,255,255,.10); }
+.glo-gate-check b { font-weight: 800; }
+.glo-gate-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.glo-gate-check i { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 1px; border-radius: 6px; border: 2px solid rgba(255,255,255,.55); background: transparent; display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.glo-gate-check i::after { content: ""; width: 6px; height: 11px; border: solid #2E2210; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px,-1px); opacity: 0; }
+.glo-gate-check:has(input:checked) { border-color: #E0B24C; background: rgba(224,178,76,.12); }
+.glo-gate-check input:checked + i { background: #E0B24C; border-color: #E0B24C; }
+.glo-gate-check input:checked + i::after { opacity: 1; }
+.glo-gate-check input:focus-visible + i { outline: 3px solid #F0D590; outline-offset: 3px; }
+.glo-gate-enter {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 58px; margin-top: 12px; padding: 0 28px; border-radius: 999px; cursor: pointer;
+  font: 800 16px/1 "Inter", system-ui, sans-serif; color: #2E2210; border: 1px solid #A97A1F;
+  background: linear-gradient(180deg, #F6DD98 0%, #E0B24C 52%, #C9962F 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(120,80,10,.22), 0 2px 0 #96691A, 0 12px 20px -10px rgba(0,0,0,.6);
+  transition: transform .12s, filter .12s, opacity .15s;
+}
+.glo-gate-enter:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
+.glo-gate-enter:disabled { cursor: not-allowed; filter: grayscale(.75); opacity: .38; box-shadow: none; }
+.glo-gate-enter:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.glo-gate-fine { margin: 24px 0 0; font: 400 13px/1.6 "Inter", system-ui, sans-serif; color: rgba(246,242,236,.62); }
+.glo-gate-exit { margin: 22px 0 0; font: 500 15px/1.4 "Inter", system-ui, sans-serif; color: rgba(246,242,236,.82); }
+.glo-gate-exit a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 768px) {
+  .glo-gate { padding: 32px 40px; }
+  .glo-gate-inner { margin: auto; padding: 36px 44px 32px; border-radius: 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  .glo-gate-enter { width: auto; min-width: 240px; min-height: 54px; }
+  .glo-gate h2 { font-size: 44px; }
+  .glo-gate-lead { margin: 16px 0 20px; font-size: 16px; }
+  .glo-gate-check { padding: 14px 16px; margin-bottom: 10px; font-size: 15.5px; }
+  .glo-gate-fine { margin-top: 18px; font-size: 12.5px; }
+  .glo-gate-exit { margin-top: 16px; }
+}

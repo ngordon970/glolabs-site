@@ -74,4 +74,29 @@ ul.list-none li:last-child:nth-child(n+4) > span:first-child { display: inline-b
   }
   tick(); setInterval(tick, 1000);
 })();
-</script></body></html>
+</script><div id="glo-gate" class="glo-gate" data-glo="gate" role="dialog" aria-modal="true" aria-labelledby="glo-gate-title" hidden>
+<div class="glo-gate-inner">
+<img class="glo-gate-logo" src="/assets/glo-logo-light.png" alt="Glo Labs" width="539" height="163">
+<h2 id="glo-gate-title">Researcher verification<span>.</span></h2>
+<p class="glo-gate-lead">Glo Labs supplies research compounds strictly for in-vitro laboratory and research use. They are not for human or veterinary consumption. By entering, you confirm you are at least 21 and agree to our <a href="/legal/terms" target="_blank" rel="noopener">terms &amp; conditions</a>.</p>
+<label class="glo-gate-check"><input type="checkbox" data-gate-check><i aria-hidden="true"></i><span>I am at least <b>21 years of age</b>.</span></label>
+<label class="glo-gate-check"><input type="checkbox" data-gate-check><i aria-hidden="true"></i><span>I confirm I am a <b>qualified researcher</b> purchasing for <b>in vitro / laboratory research</b> only. Not for human or veterinary use.</span></label>
+<button type="button" class="glo-gate-enter" data-gate-enter disabled>Enter Glo Labs <span aria-hidden="true">→</span></button>
+<p class="glo-gate-fine">By proceeding you affirm the statements above are true. Products are not for human or veterinary use, not for use in diagnostic procedures, and have not been evaluated by the U.S. Food and Drug Administration.</p>
+<p class="glo-gate-exit">Not a researcher? <a href="https://www.google.com/">Exit</a></p>
+</div></div>
+<script data-glo="gate-script">(function(){
+var K='glo-researcher-verified',el=document.getElementById('glo-gate');if(!el)return;
+if(/^\/legal(\/|$)/.test(location.pathname))return;
+function seen(){try{if(localStorage.getItem(K))return true}catch(e){}return /(?:^|; )glo-researcher-verified=1/.test(document.cookie)}
+function mark(){try{localStorage.setItem(K,'1')}catch(e){}document.cookie=K+'=1; max-age=31536000; path=/; SameSite=Lax'}
+if(/[?&]verify=reset/.test(location.search)){try{localStorage.removeItem(K)}catch(e){}document.cookie=K+'=; max-age=0; path=/'}
+if(seen())return;
+var root=document.documentElement,boxes=[].slice.call(el.querySelectorAll('[data-gate-check]')),btn=el.querySelector('[data-gate-enter]');
+el.hidden=false;root.classList.add('glo-gate-open');
+setTimeout(function(){boxes[0].focus()},50);
+function upd(){btn.disabled=!boxes.every(function(b){return b.checked})}
+boxes.forEach(function(b){b.addEventListener('change',upd)});
+btn.addEventListener('click',function(){if(btn.disabled)return;mark();el.hidden=true;root.classList.remove('glo-gate-open')});
+el.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].slice.call(el.querySelectorAll('input,button:not([disabled]),a')),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+})();</script></body></html>
