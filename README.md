@@ -10,7 +10,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## What this is / isn't
 - It is a visual + content snapshot: HTML (scripts removed), compiled CSS, fonts, product images, COA files.
-- It is NOT the Lapis source. Cart, checkout, login, search and live product/price data do not work here.
+- It is NOT the Lapis source. Login, search and live product/price data do not work here. `/checkout` (and `/cart`) is a design stand-in, not the real checkout.
 - The real site is a Next.js app whose styles are compiled into `_next/static/immutable/chunks/*.css`
   (minified, hashed names). Edit those or add overrides in `custom.css` (see below).
 
