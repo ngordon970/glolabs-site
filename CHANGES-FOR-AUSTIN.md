@@ -139,3 +139,9 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 - Checkout payment rows now use brand marks (Venmo, Cash App, PayPal, Zelle tiles; Visa, Mastercard, Amex, Apple Pay, Google Pay in the card row) instead of letter tiles. Venmo, Cash App, PayPal and Zelle use the real logo images supplied by Noah (resized to 160px in `assets/pay/`). The card brands (Visa, Mastercard, Amex, Apple Pay, Google Pay) are still inline-SVG approximations; in Lapis, keep the official files already used on the live checkout.
 
 - Zelle "Save 5%" badge and the Zelle discount math were removed on request.
+
+## Round 13: product page payment badges + FAQ
+
+- **"We accept" badges** under Buy now (all 18 product pages): Visa, Mastercard, Amex, Apple Pay, Google Pay (inline SVG approximations) and Venmo, Cash App, PayPal, Zelle (real logos in `assets/pay/`). Markup is `div.glo-accept` (plain divs/spans, not a `ul`, because Lapis's custom CSS styles `.aionsci-pdp-rise-late ul` and hides `li:nth-child(1)`).
+- **FAQ ("Questions, answered")** right under the lab certificate cards, on mobile and desktop (two copies, one per breakpoint, like the COA cards). 7 native `<details>` rows, no JS: purity, shipping speed, how BOGO works, payment options, what's included (free Glo H₂O + shipping protection), damaged/lost, what "Research Use Only" means. On products with no certificates yet (Glo H₂O, Ipamorelin, Selank, Semax) it fills the empty slot where the cards would be.
+- Copy to confirm before it goes live: "2-3 days on average", "free 2-day air over $150", "tracking by email once it ships", and the payment-with-code wording. CSS is section 18 of `custom.css`.
