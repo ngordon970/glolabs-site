@@ -163,3 +163,5 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 ## Round 16: size pills
 
 - Size pills are now flat so they don't look like buttons: selected = solid dark grey (`#2B2825`, no gradient or shadow), unselected = transparent with a thin outline. Applies on the product page and on catalog/home cards (section 20 of `custom.css`). Cache-bust is `?v=20261210c`.
+
+> Dev-ready write-up of Rounds 13-16 (badges, benefits, categories, FAQ, full-width photo, size pills) with markup, selectors, copy and a QA checklist: see `DEV-HANDOFF-PRODUCT-PAGE.md`.
