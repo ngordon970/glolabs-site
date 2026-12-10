@@ -1026,3 +1026,12 @@ nav.glo-menu { display: flex; flex-direction: column; gap: 10px; min-height: 100
   #lapis-main .lf-page-product .aionsci-pdp-rise > .lf-product-media { width: calc(100% + 48px); margin: -24px -24px 0; }
 }
 @media (min-width: 640px) { #lapis-main .glo-chips { scroll-padding-inline: 24px; } }
+
+/* ---------- 20. SIZE PILLS: flat so they never read as buttons. Selected = plain dark grey, unselected = transparent outline ---------- */
+#lapis-main .lf-size-pill, #lapis-main .lf-card button.lf-size-pill {
+  background: transparent !important; color: #1F1915 !important; border: 1.5px solid #CBBFAD !important; box-shadow: none !important;
+}
+#lapis-main .lf-size-pill:hover { border-color: #2B2825 !important; }
+#lapis-main .lf-size-pill[aria-pressed="true"], #lapis-main .lf-size-pill-active, #lapis-main .lf-card button.lf-size-pill[aria-pressed="true"] {
+  background: #2B2825 !important; color: #fff !important; border-color: #2B2825 !important; box-shadow: none !important;
+}

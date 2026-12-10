@@ -158,4 +158,8 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 - **Catalog category chips** under the search bar: All, Metabolic, Tissue Research, Growth, Longevity, Aesthetic, Cognitive & Sleep, Blends & Bundles, Lab Essentials. Horizontal swipe row on mobile (bleeds to the screen edges), wrapped row on desktop. They filter the grid together with search and sort (`data-cat` on each card wrapper; inline script `data-glo="catalog-tools"`). Needs a real category field and filter in Lapis.
 - **Category label on product cards** (catalog and home featured grid): small gold caps text between the price and the Add button (`p.glo-card-cat`).
 - **Product page photo is full width on mobile/tablet**: no side padding, no rounded corners, flush under the header (`.lf-product-media`, section 19 of `custom.css`).
-- Cache-bust version is now `?v=20261210b` on `custom.css` and `glo-cart.js` links.
+- Cache-bust version is now `?v=20261210c` on `custom.css` and `glo-cart.js` links.
+
+## Round 16: size pills
+
+- Size pills are now flat so they don't look like buttons: selected = solid dark grey (`#2B2825`, no gradient or shadow), unselected = transparent with a thin outline. Applies on the product page and on catalog/home cards (section 20 of `custom.css`). Cache-bust is `?v=20261210c`.
