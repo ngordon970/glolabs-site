@@ -152,3 +152,10 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 - **Category pill** above the product name, replacing the hidden "Research Compound" line (`p.glo-cat`). Categories: Metabolic (GLP-3 RT); Tissue Research (BPC-157, KPV); Growth (Ipamorelin, Tesamorelin); Aesthetic (GHK-Cu, Melanotan 1, Melanotan II); Longevity (Glutathione, MOTS-C, NAD+); Cognitive & Sleep (Selank, Semax); Blends & Bundles (CJC + Ipa, GLOW, KLOW, Wolverine); Lab Essentials (Glo H₂O). In Lapis this should be a product field/tag.
 - **FAQ** restyled as cards (rounded, gold outline + brown minus button when open).
 - **Cache busting:** every page now links `/custom.css?v=20261210` and `/glo-cart.js?v=20261210`. Browsers were showing old CSS after a `git pull`, which made new sections look unstyled. Bump the number whenever either file changes.
+
+## Round 15: category chips, card category label, full-width product photo
+
+- **Catalog category chips** under the search bar: All, Metabolic, Tissue Research, Growth, Longevity, Aesthetic, Cognitive & Sleep, Blends & Bundles, Lab Essentials. Horizontal swipe row on mobile (bleeds to the screen edges), wrapped row on desktop. They filter the grid together with search and sort (`data-cat` on each card wrapper; inline script `data-glo="catalog-tools"`). Needs a real category field and filter in Lapis.
+- **Category label on product cards** (catalog and home featured grid): small gold caps text between the price and the Add button (`p.glo-card-cat`).
+- **Product page photo is full width on mobile/tablet**: no side padding, no rounded corners, flush under the header (`.lf-product-media`, section 19 of `custom.css`).
+- Cache-bust version is now `?v=20261210b` on `custom.css` and `glo-cart.js` links.
