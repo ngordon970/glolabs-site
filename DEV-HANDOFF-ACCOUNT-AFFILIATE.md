@@ -69,7 +69,7 @@ The default tab is **Affiliate** for approved affiliates and **Orders** for ever
 ### Affiliate: customer (not applied)
 - A dark brown card titled **"Become a Glo Labs Affiliate"**:
   - A short invitation.
-  - Three facts: the new and returning rates, which read from `CONFIG.defaultRates` and aren't hardcoded, and "Bi-weekly payouts".
+  - Three facts: the new and returning rates, which read from `CONFIG.defaultRates` and aren't hardcoded, and "2× payouts a month".
   - A gold **Become an Affiliate** button.
 - The button opens the application form in place. The fields are full name, email, phone, TikTok/Instagram username, preferred affiliate code and preferred payout method. Name, email and phone are pre-filled from the profile.
 - The form also has a research-use agreement checkbox.
