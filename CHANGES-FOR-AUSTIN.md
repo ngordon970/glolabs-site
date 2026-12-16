@@ -165,3 +165,21 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 - Size pills are now flat so they don't look like buttons: selected = solid dark grey (`#2B2825`, no gradient or shadow), unselected = transparent with a thin outline. Applies on the product page and on catalog/home cards (section 20 of `custom.css`). Cache-bust is `?v=20261210c`.
 
 > Dev-ready write-up of Rounds 13-16 (badges, benefits, categories, FAQ, full-width photo, size pills) with markup, selectors, copy and a QA checklist: see `DEV-HANDOFF-PRODUCT-PAGE.md`.
+
+## Round 17: customer account + integrated affiliate dashboard
+
+- **New `/account` page**:
+  - Tabs on mobile, sidebar on desktop: **Orders · Profile · Affiliate**.
+  - **Profile:** personal info with edit, change password, shipping/billing addresses, payment note, settings toggles, sign out.
+  - **Orders:** expandable rows with fulfilment status and tracking.
+- **Affiliate tab states:**
+  - Customers see a **"Become a Glo Labs Affiliate"** card and an in-page application form.
+  - Pending applicants see a status timeline and can't re-apply.
+  - Rejected applicants see a short notice.
+  - Approved affiliates see the dashboard: Overview (rates strip, 6 stat cards, performance), Links & codes (copy, QR download, product link generator), Earnings (commission history with Pending/Approved/Paid/Reversed, payout method, payout history), Resources (collapsed: materials, guidelines, briefs, content submission, product request).
+  - Head affiliates also get **Team** (recruitment link, team stats, per-affiliate breakdown, no rate controls).
+- Front end only, on demo data, with a "Design preview" switcher (`/account/?as=customer|pending|rejected|affiliate|head`). Auth, data, approvals, emails and commission logic belong in the Lapis backend.
+- `/affiliate` page: the public application form is replaced by a pointer to `/account#affiliate`.
+- CSS is section 21 of `custom.css`; the QR library is `assets/js/qrcode.min.js` (MIT). Cache-bust is now `?v=20261216a`.
+
+> Full spec for the backend, admin, permissions, migration, API shapes, QA and open questions: see `DEV-HANDOFF-ACCOUNT-AFFILIATE.md`.
