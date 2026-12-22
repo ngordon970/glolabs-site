@@ -220,3 +220,8 @@ The unlimited BOGO is ending. It gave away half of every large order. The new of
 - **Checkout:** the same totals and savings wording.
 - **Account page:** the open brief is updated.
 - Class names still say `bogo` (`.glo-bogo`, `.gc-bogo`) so nothing else breaks; only the copy and the logic changed. Cache-bust is now `?v=20261222a`.
+
+## Round 19: hero countdown removed
+
+- Removed the "Sale ends in" countdown box (`div.glo-deal`) and its inline `<script data-glo="countdown">` from the home hero (`index.html` and `store/index.html`). The hero is now: eyebrow ("Winter sale · Buy 2, Get 1 Free") → headline → subtext → buttons.
+- The old `.glo-deal` / `.glo-timer` / `.glo-deal-note` rules in `custom.css` are now unused and safe to delete.
