@@ -84,7 +84,7 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
   var CONFIG = {
     site: 'https://glolabs.us',
     // Starting rates for NEWLY approved standard affiliates only (admin-editable).
-    defaultRates: { newPct: 40, returningPct: 20 },
+    defaultRates: { newPct: 40, returningPct: 15 },
     // Payout methods offered to affiliates (admin-editable list).
     payoutMethods: [
       { id: 'venmo', name: 'Venmo', ph: '@username' },
@@ -117,23 +117,23 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
       type: type,
       code: 'ALEX',
       discountPct: 10,
-      rates: head ? { newPct: 40, returningPct: 25 } : { newPct: 40, returningPct: 20 },
-      stats: { sales: 4862.40, salesMonth: 612.75, earned: 1418.62, pending: 96.40, approved: 142.10, paid: 1180.12 },
+      rates: head ? { newPct: 40, returningPct: 25 } : { newPct: 40, returningPct: 15 },
+      stats: { sales: 4862.40, salesMonth: 612.75, earned: 1398.09, pending: 90.40, approved: 127.57, paid: 1180.12 },
       perf: {
         d30: { clicks: 1284, orders: 21, revenue: 1428.60, newSales: 918.40, retSales: 510.20 },
         all: { clicks: 9822, orders: 88, revenue: 4862.40, newSales: 3120.50, retSales: 1741.90 }
       },
       commissions: [
         { order: 'GL-10479', date: '2026-12-08', base: 118.98, cust: 'new', pct: 40, amt: 47.59, status: 'pending' },
-        { order: 'GL-10466', date: '2026-12-06', base: 120.00, cust: 'returning', pct: 20, amt: 24.00, status: 'pending' },
+        { order: 'GL-10466', date: '2026-12-06', base: 120.00, cust: 'returning', pct: 15, amt: 18.00, status: 'pending' },
         { order: 'GL-10451', date: '2026-12-04', base: 62.03, cust: 'new', pct: 40, amt: 24.81, status: 'pending' },
         { order: 'GL-10430', date: '2026-12-01', base: 59.99, cust: 'new', pct: 40, amt: 24.00, status: 'approved' },
         { order: 'GL-10418', date: '2026-11-29', base: 149.98, cust: 'new', pct: 40, amt: 59.99, status: 'approved' },
-        { order: 'GL-10402', date: '2026-11-26', base: 116.40, cust: 'returning', pct: 20, amt: 23.28, status: 'approved' },
-        { order: 'GL-10395', date: '2026-11-24', base: 174.15, cust: 'returning', pct: 20, amt: 34.83, status: 'approved' },
+        { order: 'GL-10402', date: '2026-11-26', base: 116.40, cust: 'returning', pct: 15, amt: 17.46, status: 'approved' },
+        { order: 'GL-10395', date: '2026-11-24', base: 174.15, cust: 'returning', pct: 15, amt: 26.12, status: 'approved' },
         { order: 'GL-10371', date: '2026-11-20', base: 64.99, cust: 'new', pct: 40, amt: 26.00, status: 'reversed', note: 'Order refunded' },
         { order: 'GL-10344', date: '2026-11-15', base: 89.98, cust: 'new', pct: 40, amt: 35.99, status: 'paid' },
-        { order: 'GL-10322', date: '2026-11-12', base: 129.98, cust: 'returning', pct: 20, amt: 26.00, status: 'paid' }
+        { order: 'GL-10322', date: '2026-11-12', base: 129.98, cust: 'returning', pct: 15, amt: 19.50, status: 'paid' }
       ],
       payout: { method: 'venmo', handle: '@alex-morgan' },
       payouts: [

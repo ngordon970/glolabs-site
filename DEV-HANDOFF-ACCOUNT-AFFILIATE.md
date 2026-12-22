@@ -129,7 +129,7 @@ The demo objects in the script mirror these shapes. Field names are suggestions;
 //                               "total": 113.98, "track": "…", "items": [["BPC-157","10MG",2], …] }]
 
 // GET /api/affiliate/config  (admin-controlled, never hardcoded in the front end)
-{ "defaultRates": { "newPct": 40, "returningPct": 20 },
+{ "defaultRates": { "newPct": 40, "returningPct": 15 },
   "payoutMethods": [{ "id": "venmo", "name": "Venmo", "ph": "@username" }, …],
   "payoutSchedule": "every two weeks" }
 
@@ -139,9 +139,9 @@ The demo objects in the script mirror these shapes. Field names are suggestions;
 
 // GET /api/affiliate/dashboard   (only when affiliateStatus = active)
 { "type": "standard|head", "code": "ALEX", "discountPct": 10,
-  "rates": { "newPct": 40, "returningPct": 20 },          // this affiliate's CURRENT rates, incl. admin overrides
+  "rates": { "newPct": 40, "returningPct": 15 },          // this affiliate's CURRENT rates, incl. admin overrides
   "links": { "referral": "https://glolabs.us/?ref=ALEX", "recruit": "…" },   // recruit only for head
-  "stats": { "sales": 4862.40, "salesMonth": 612.75, "earned": 1418.62, "pending": 96.40, "approved": 142.10, "paid": 1180.12 },
+  "stats": { "sales": 4862.40, "salesMonth": 612.75, "earned": 1398.09, "pending": 90.40, "approved": 127.57, "paid": 1180.12 },
   "perf":  { "d30": { "clicks": 1284, "orders": 21, "revenue": 1428.60, "newSales": 918.40, "retSales": 510.20 }, "all": { … } },
   "commissions": [{ "order": "GL-10479", "date": "…", "base": 118.98, "cust": "new|returning", "pct": 40, "amt": 47.59,
                     "status": "pending|approved|paid|reversed", "note": "Order refunded" }],   // paginate
@@ -162,7 +162,7 @@ The demo objects in the script mirror these shapes. Field names are suggestions;
 ## 3. Commission rules (backend)
 
 ### 3.1 Starting rates
-- **Standard affiliates:** 40% on first-time customers and 20% on returning customers.
+- **Standard affiliates:** 40% on first-time customers and 15% on returning customers (changed from the PDF's 20% at Noah's request).
 - **Head affiliates:** their designated head structure. **Noah still has to confirm these numbers.** The demo shows 40% / 25%.
 - These are **defaults stored in admin settings**, applied only when an affiliate is **newly approved**. No hardcoded numbers anywhere: the front end reads `config.defaultRates` and `dashboard.rates`.
 
@@ -273,7 +273,7 @@ Server-side checks are needed for all of these, not just hidden buttons:
 ## 7. Migration and rollout
 
 - Keep all existing affiliate accounts, codes, links, head/sub relationships, sales and commission history, and payout records.
-- **Do not reset existing rates.** Current affiliates keep their structure unless an admin changes it. The 40/20 default applies only to affiliates approved after launch.
+- **Do not reset existing rates.** Current affiliates keep their structure unless an admin changes it. The 40/15 default applies only to affiliates approved after launch.
 - Keep the Lapis affiliate portal running until the new account dashboard has been tested.
 - Test matrix before switching off Lapis: a regular customer, a pending applicant, a rejected applicant, a standard affiliate, a head affiliate with sub-affiliates, and an admin. Check each against the states in section 0.
 - When live:
@@ -320,7 +320,7 @@ Server-side checks are needed for all of these, not just hidden buttons:
 
 1. **Head affiliate starting rates.** The demo shows 40% new / 25% returning. What is the real structure?
 2. **Customer discount** on affiliate codes. The demo shows 10%.
-3. The public `/affiliate` page still says **"20-35%"** and shows Bronze/Silver/Gold/Platinum **levels**. Do the levels stay alongside the new 40/20 starting rates, or does that copy change to 40/20?
+3. The public `/affiliate` page still says **"20-35%"** and shows Bronze/Silver/Gold/Platinum **levels**. Do the levels stay alongside the new 40/15 starting rates, or does that copy change to 40/15?
 4. **Hold window** before a commission moves from Pending to Approved (for example 14 days)?
 5. **Payout methods** to offer (the demo has Venmo, Cash App, PayPal, Zelle) and the payout schedule (the demo says every two weeks).
 6. Can **rejected** applicants re-apply after a while?

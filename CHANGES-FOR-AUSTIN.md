@@ -225,3 +225,8 @@ The unlimited BOGO is ending. It gave away half of every large order. The new of
 
 - Removed the "Sale ends in" countdown box (`div.glo-deal`) and its inline `<script data-glo="countdown">` from the home hero (`index.html` and `store/index.html`). The hero is now: eyebrow ("Winter sale · Buy 2, Get 1 Free") → headline → subtext → buttons.
 - The old `.glo-deal` / `.glo-timer` / `.glo-deal-note` rules in `custom.css` are now unused and safe to delete.
+
+## Round 20: standard returning-customer rate is 15%
+
+- Default starting rates for newly approved standard affiliates are now **40% new / 15% returning** (was 20% in the PDF). On `/account`, the invite card and the dashboard rates strip both read the value from `CONFIG.defaultRates`, and the demo commission rows and totals are recalculated to match. `DEV-HANDOFF-ACCOUNT-AFFILIATE.md` is updated.
+- In the admin this is just the default-rate setting. Existing affiliates keep their current rates (no retroactive change).
