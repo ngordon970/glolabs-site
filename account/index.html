@@ -93,7 +93,9 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
       { id: 'zelle', name: 'Zelle', ph: 'Email or phone number' }
     ],
     // Smallest payout an affiliate can request (admin-editable). Requests are reviewed by Glo Labs before money is sent.
-    minPayout: 25
+    minPayout: 25,
+    // Days after an order before its commission moves from Pending to Available (admin-editable).
+    holdDays: 3
   };
 
   var PRODUCTS = window.__GLO_PRODUCTS || [];
@@ -356,7 +358,7 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
       stat('Total sales', money0(s.sales), 'All time') +
       stat('Sales this month', money0(s.salesMonth), MONTHS[11] + ' 2026') +
       stat('Commission earned', money(s.earned), 'All time') +
-      stat('Pending', money(s.pending), 'In return window', 'is-pending') +
+      stat('Pending', money(s.pending), 'Available in ' + CONFIG.holdDays + ' days', 'is-pending') +
       stat('Available', money(s.available), 'Ready to withdraw', 'is-approved') +
       stat('Paid out', money(s.paid), paidCount(a) + ' payouts', 'is-paid') + '</div>';
     var welcome = st.joined && st.justJoined ? '<section class="ac-welcome"><span class="ac-status-ic">' + I.check + '</span><div><h2>You\'re in. ' + esc(a.code) + ' is live.</h2>' +
@@ -415,7 +417,7 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
 
     return payoutCard(a) + '<div class="ac-trio"><div class="is-pending"><span>Pending</span><b>' + money(s.pending) + '</b></div><div class="is-approved"><span>Available</span><b>' + money(s.available) + '</b></div><div class="is-paid"><span>Paid</span><b>' + money(s.paid) + '</b></div></div>' +
       card(head('Commission history') + '<div class="ac-chips" role="group" aria-label="Filter by status">' + chips + '</div><ul class="ac-cms">' + list + '</ul>' +
-        '<details class="ac-explain"><summary>How commissions work ' + I.chev + '</summary><div><p><b>Pending:</b> order placed, inside the return window. <b>Available:</b> confirmed. Request it whenever you like. <b>Paid:</b> Glo Labs approved your request and sent it. <b>Reversed:</b> the order was refunded, cancelled or charged back.</p>' +
+        '<details class="ac-explain"><summary>How commissions work ' + I.chev + '</summary><div><p><b>Pending:</b> order placed. It becomes available ' + CONFIG.holdDays + ' days later, once the order is confirmed. <b>Available:</b> confirmed. Request it whenever you like. <b>Paid:</b> Glo Labs approved your request and sent it. <b>Reversed:</b> the order was refunded, cancelled or charged back.</p>' +
         '<p>Commission is calculated on product revenue after discounts. Shipping and tax aren\'t included. Rate changes apply to new orders only.</p></div></details>') +
       card(head('Payout method') + payout + '<p class="ac-fine">Payouts are sent here after Glo Labs approves your request.</p>', 'ac-half') +
       card(head('Payouts', '<span class="ac-count">' + money(s.paid) + ' paid</span>') + payouts, 'ac-half');

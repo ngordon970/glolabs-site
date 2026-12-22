@@ -13,6 +13,9 @@ There is one account page on glolabs.us. It holds orders, profile **and** the af
 | Payouts | Paid on a schedule (every two weeks) | **The affiliate requests a payout whenever they want.** Glo Labs approves the request and sends the money. Nothing is paid automatically |
 | Head affiliates / teams | Team tab, recruit links, differential | **Removed for now.** No Team tab, no head badge, no recruit links |
 | Returning-customer rate | 20% | **15%** (new customers stay at 40%) |
+| Levels / tiers (Bronze → Platinum, 20–35%) | Public on `/affiliate` | **Removed.** Everyone starts at 40/15. Glo Labs may raise a strong affiliate's rate privately, as a per-affiliate admin override. Nothing public about it |
+| Hold window | Not set | **3 days**, then the commission becomes Available |
+| Minimum payout | Not set | **$25** |
 
 Noah's goal: get as many people as possible holding a code. Signing up must be frictionless.
 
@@ -52,7 +55,10 @@ Files touched:
   - **Section 21** holds all `.ac-*` classes, plus the tail rules for `.glo-apply-acct`.
   - **Section 23** (new) holds the payout request card, the welcome banner and the new status pills.
   - It reuses the checkout's floating-label inputs (`.co-field`, `.co-fields`).
-- `affiliate/index.html`: the public affiliate page. Every "Apply" button now says **Get your code** and points to `/account#affiliate`, and the copy now says instant signup and payouts on request.
+- `affiliate/index.html`: the public affiliate page.
+  - Every "Apply" button now says **Get your code** and points to `/account#affiliate`.
+  - The copy now says instant signup and payouts on request.
+  - **The Levels and Bonuses block is removed.** It's replaced by two cards: "40% on a new customer's first order" and "15% on every order they place after that". The "Levels and bonuses" benefit card is now "Payouts on request".
 
 ---
 
@@ -164,7 +170,7 @@ All endpoints are **scoped to the signed-in customer**. Never take a customer or
 // GET /api/affiliate/config  (admin settings, never hardcoded)
 { "defaultRates": { "newPct": 40, "returningPct": 15 },
   "payoutMethods": [{ "id": "venmo", "name": "Venmo", "ph": "@username" }, …],
-  "minPayout": 25 }
+  "minPayout": 25, "holdDays": 3 }
 
 // GET  /api/affiliate/code-available?code=ALEX → { "available": true }
 // POST /api/affiliate/join  { code, name, phone, social?, payoutMethod?, payoutHandle?, agreed: true }
@@ -252,14 +258,15 @@ The affiliate **asks**. Glo Labs **approves and sends**. Nothing is paid automat
 
 - **Rates:**
   - **40% on new customers, 15% on returning customers** (the returning rate was 20% in the PDF). These are **defaults in admin settings**, copied onto each affiliate when they sign up.
-  - Admins can override any affiliate's rates. The dashboard always shows the affiliate's current rates.
+  - Admins can override any affiliate's rates. **This is how performance bumps work now:** there are no public tiers, and Glo Labs raises a rate privately when an affiliate earns it. The dashboard always shows that affiliate's own current rates, and nobody else sees them.
+  - Retire any automatic level/tier logic (Bronze/Silver/Gold/Platinum and the 20–35% ladder). Existing affiliates keep whatever rate they have now.
 - **Base:**
   - Eligible product revenue after discounts, excluding shipping and tax.
   - Free items earn nothing: the BOGO free unit and the free Glo H₂O gift.
   - "New vs returning" means: is this the customer's first paid order?
 - **Not retroactive.** Each commission row stores the rate and amount used at the time.
 - **Lifecycle:**
-  - Commission: Pending → Available (after the return/hold window) → Paid (only through a paid payout request). It goes to Reversed on a refund or chargeback.
+  - Commission: Pending → Available (**3 days** after the order, an admin setting) → Paid (only through a paid payout request). It goes to Reversed on a refund or chargeback.
   - Partial refund: recalculate the commission on the eligible revenue that remains.
 - **Attribution:**
   - Keep every existing link format and code working.
@@ -277,14 +284,14 @@ Noah: "We're going to remove head affiliates completely for now."
   - Stop assigning new affiliates to heads. Ignore `?recruit=`.
   - **Don't delete the existing head/sub data.** Keep it in the database so it can come back later.
   - Existing head affiliates simply see the standard dashboard with their own personal commissions.
-- **Open question for Noah:** should current heads keep earning the differential on their existing team's sales until further notice, or does that stop now? Until he answers, leave it running as it is today.
+- Noah confirmed there are **no head affiliates today**, so nothing needs migrating. Just hide the feature.
 
 ---
 
 ## 7. Admin: what must keep working or be added
 
 - **New:** Payout requests queue (section 4).
-- **New:** Default rates and minimum payout as settings, not code.
+- **New:** Default rates (40/15), minimum payout ($25) and hold window (3 days) as settings, not code.
 - **No longer needed:** the applications approve/reject queue. Keep it if it's harmless; nothing feeds it now.
 - Per-affiliate rate overrides; suspend and reactivate; rename a code; the code blocklist.
 - Payout methods list (feeds `config.payoutMethods`).
@@ -342,7 +349,7 @@ Permissions:
 - [ ] Signing up twice from the same account returns 409. Two accounts can't take the same code (case-insensitive).
 - [ ] Self-referral: the affiliate buying with their own code gets no commission (once Noah confirms).
 - [ ] Payout request:
-  - Disabled under $25.
+  - Disabled under $25. A new commission shows as Pending, then turns Available after 3 days.
   - Can't request more than Available.
   - Can't open a second request while one is under review.
   - Requires a payout method.
@@ -352,11 +359,14 @@ Permissions:
 - [ ] Copy buttons, QR scan and download, and product links all work on iOS Safari and Android Chrome.
 - [ ] A rate change in admin affects only new orders.
 
-## 11. Questions for Noah
+## 11. Decided by Noah (Dec 22)
+
+- Minimum payout: **$25**.
+- Hold window: **3 days** before a commission becomes Available.
+- Head affiliates: **none exist today**. Remove the feature; there's nothing to migrate.
+- Public tiers: **removed**. Rate increases are private, performance-based admin overrides.
+
+## 12. Still open
 
 1. **Self-referral:** block commission when an affiliate buys with their own code? (Recommended: yes. The 10% discount can still apply.)
-2. **Minimum payout:** $25 in the demo. OK?
-3. **Current head affiliates:** keep paying their differential on their existing team for now, or stop it?
-4. **Hold window** before a commission becomes Available (for example 14 days)?
-5. **Customer discount** on affiliate codes: 10% in the demo.
-6. The public `/affiliate` page still shows Bronze/Silver/Gold/Platinum **levels**. Do they stay, now that everyone starts at a flat 40/15?
+2. **Customer discount** on affiliate codes: 10% in the demo.
