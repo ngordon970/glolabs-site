@@ -83,7 +83,7 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
      =================================================================== */
   var CONFIG = {
     site: 'https://glolabs.us',
-    // Starting rates for NEWLY approved standard affiliates only (admin-editable).
+    // Starting rates for every NEW affiliate (admin-editable). Signup is instant: no application, no approval.
     defaultRates: { newPct: 40, returningPct: 15 },
     // Payout methods offered to affiliates (admin-editable list).
     payoutMethods: [
@@ -92,7 +92,8 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
       { id: 'paypal', name: 'PayPal', ph: 'PayPal email' },
       { id: 'zelle', name: 'Zelle', ph: 'Email or phone number' }
     ],
-    payoutSchedule: 'every two weeks'
+    // Smallest payout an affiliate can request (admin-editable). Requests are reviewed by Glo Labs before money is sent.
+    minPayout: 25
   };
 
   var PRODUCTS = window.__GLO_PRODUCTS || [];
@@ -111,14 +112,12 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
     { no: 'GL-10045', date: '2026-09-14', status: 'delivered', total: 74.94, items: [['NAD+', '500MG', 1], ['Glo H₂O (BAC)', '10ML', 1]] }
   ];
 
-  function affiliateData(type) {
-    var head = type === 'head';
+  function affiliateData() {
     return {
-      type: type,
       code: 'ALEX',
       discountPct: 10,
-      rates: head ? { newPct: 40, returningPct: 25 } : { newPct: 40, returningPct: 15 },
-      stats: { sales: 4862.40, salesMonth: 612.75, earned: 1398.09, pending: 90.40, approved: 127.57, paid: 1180.12 },
+      rates: { newPct: 40, returningPct: 15 },
+      stats: { sales: 4862.40, salesMonth: 612.75, earned: 1398.09, pending: 90.40, available: 127.57, requested: 0, paid: 1180.12 },
       perf: {
         d30: { clicks: 1284, orders: 21, revenue: 1428.60, newSales: 918.40, retSales: 510.20 },
         all: { clicks: 9822, orders: 88, revenue: 4862.40, newSales: 3120.50, retSales: 1741.90 }
@@ -136,51 +135,55 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
         { order: 'GL-10322', date: '2026-11-12', base: 129.98, cust: 'returning', pct: 15, amt: 19.50, status: 'paid' }
       ],
       payout: { method: 'venmo', handle: '@alex-morgan' },
+      // Payout requests. 'requested' = waiting for Glo Labs to review; 'paid' = approved and sent; 'declined' = not sent, money returns to available.
       payouts: [
-        { date: '2026-12-01', amt: 212.40, method: 'Venmo', ref: 'PO-2291' },
-        { date: '2026-11-15', amt: 318.75, method: 'Venmo', ref: 'PO-2207' },
-        { date: '2026-11-01', amt: 276.30, method: 'Venmo', ref: 'PO-2118' },
-        { date: '2026-10-15', amt: 190.42, method: 'PayPal', ref: 'PO-2034' },
-        { date: '2026-10-01', amt: 182.25, method: 'PayPal', ref: 'PO-1952' }
-      ],
-      team: head ? {
-        month: 1184.30,
-        members: [
-          { name: 'Jamie Lee', code: 'JAMIE', joined: '2026-08-02', status: 'active', clicks: 2140, orders: 34, sales: 2188.50, commissions: 612.40, yours: 109.40 },
-          { name: 'Priya Shah', code: 'PRIYA', joined: '2026-09-11', status: 'active', clicks: 1630, orders: 22, sales: 1402.80, commissions: 388.20, yours: 70.10 },
-          { name: 'Marcus Webb', code: 'MWEBB', joined: '2026-10-03', status: 'active', clicks: 904, orders: 11, sales: 716.90, commissions: 201.70, yours: 35.85 },
-          { name: 'Dana Ortiz', code: 'DANAO', joined: '2026-11-18', status: 'active', clicks: 212, orders: 3, sales: 164.97, commissions: 52.80, yours: 8.25 },
-          { name: 'Sam Patel', code: 'SAMP', joined: '2026-12-12', status: 'pending', clicks: 0, orders: 0, sales: 0, commissions: 0, yours: 0 }
-        ]
-      } : null
+        { date: '2026-12-01', amt: 212.40, method: 'Venmo', ref: 'PR-2291', status: 'paid' },
+        { date: '2026-11-15', amt: 318.75, method: 'Venmo', ref: 'PR-2207', status: 'paid' },
+        { date: '2026-11-01', amt: 276.30, method: 'Venmo', ref: 'PR-2118', status: 'paid' },
+        { date: '2026-10-15', amt: 190.42, method: 'PayPal', ref: 'PR-2034', status: 'paid' },
+        { date: '2026-10-01', amt: 182.25, method: 'PayPal', ref: 'PR-1952', status: 'paid' }
+      ]
     };
   }
 
   var BRIEFS = [
-    { t: 'Holiday BOGO', d: 'Short video showing how "pick any two, the cheaper one is free" works at checkout. 15 to 30 seconds.', due: 'Dec 22' },
+    { t: 'Unlimited BOGO, last call', d: 'Short video: the BOGO ends Friday at 11:59 PM PT. Show two vials going in the cart and the free one applying at checkout. 15 to 30 seconds.', due: 'Dec 24' },
     { t: 'Inside a COA', d: 'Walk through one certificate of analysis: lot number, purity, and where to find it on the site.', due: 'Jan 10' }
   ];
 
   /* ---------- state ---------- */
   var STATES = [
-    ['customer', 'Customer'], ['pending', 'Applied'], ['rejected', 'Not approved'], ['affiliate', 'Affiliate'], ['head', 'Head affiliate']
+    ['customer', 'Customer'], ['affiliate', 'Affiliate']
   ];
   var DEMO_KEY = 'glo-acct-demo';
   var qsAs = (location.search.match(/[?&]as=([a-z]+)/) || [])[1];
   var st = {
     who: validWho(qsAs) || validWho(read(DEMO_KEY)) || 'affiliate',
     tab: null, sub: 'overview', perf: 'd30', filter: 'all',
-    applying: false, editInfo: false, editPw: false, editAddr: false, editPayout: false,
-    app: null
+    applying: false, editInfo: false, editPw: false, editAddr: false, editPayout: false, requesting: false,
+    joined: null
   };
-  try { st.app = JSON.parse(read('glo-acct-app') || 'null'); } catch (e) { st.app = null; }
+  try { st.joined = JSON.parse(read('glo-acct-joined') || 'null'); } catch (e) { st.joined = null; }
 
   function validWho(v) { for (var i = 0; i < STATES.length; i++) if (STATES[i][0] === v) return v; return null; }
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function isAff() { return st.who === 'affiliate' || st.who === 'head'; }
-  function AFF() { return isAff() ? affCache[st.who] || (affCache[st.who] = affiliateData(st.who === 'head' ? 'head' : 'standard')) : null; }
-  var affCache = {};
+  function isAff() { return st.who === 'affiliate'; }
+  function AFF() {
+    if (!isAff()) return null;
+    if (!affCache) {
+      affCache = affiliateData();
+      if (st.joined) { // demo: someone who just signed up starts at zero with the code they picked
+        affCache.code = st.joined.code;
+        affCache.payout = st.joined.payout ? { method: st.joined.payout, handle: st.joined.handle || '' } : null;
+        affCache.stats = { sales: 0, salesMonth: 0, earned: 0, pending: 0, available: 0, requested: 0, paid: 0 };
+        affCache.perf = { d30: { clicks: 0, orders: 0, revenue: 0, newSales: 0, retSales: 0 }, all: { clicks: 0, orders: 0, revenue: 0, newSales: 0, retSales: 0 } };
+        affCache.commissions = []; affCache.payouts = [];
+      }
+    }
+    return affCache;
+  }
+  var affCache = null;
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -192,8 +195,7 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
   function dateShort(s) { var p = s.split('-'); return MONTHS[+p[1] - 1] + ' ' + (+p[2]); }
   function shortUrl(u) { return u.replace(/^https?:\/\//, ''); }
   function refLink(a) { return CONFIG.site + '/?ref=' + a.code; }
-  function recruitLink(a) { return CONFIG.site + '/account?recruit=' + a.code + '#affiliate'; }
-  function methodName(id) { for (var i = 0; i < CONFIG.payoutMethods.length; i++) if (CONFIG.payoutMethods[i].id === id) return CONFIG.payoutMethods[i].name; return id; }
+  function methodName(id) { if (!id) return 'Not set'; for (var i = 0; i < CONFIG.payoutMethods.length; i++) if (CONFIG.payoutMethods[i].id === id) return CONFIG.payoutMethods[i].name; return id; }
 
   var I = {
     copy: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
@@ -204,7 +206,6 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
     box: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>',
     user: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
     spark: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>',
-    star: '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>',
     lock: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
     out: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>',
     clock: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
@@ -223,7 +224,7 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
     return '<div class="ac-sel"><label for="' + id + '">' + esc(label) + '</label><select id="' + id + '" name="' + id + '"' + (extra || '') + '>' + o + '</select></div>';
   }
   function pill(status) {
-    var L = { pending: 'Pending', approved: 'Approved', paid: 'Paid', reversed: 'Reversed', processing: 'Processing', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled', active: 'Active' };
+    var L = { pending: 'Pending', available: 'Available', requested: 'Under review', declined: 'Declined', approved: 'Approved', paid: 'Paid', reversed: 'Reversed', processing: 'Processing', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled', active: 'Active' };
     return '<span class="ac-pill ac-pill-' + status + '">' + (L[status] || status) + '</span>';
   }
   function card(inner, cls) { return '<section class="ac-card' + (cls ? ' ' + cls : '') + '">' + inner + '</section>'; }
@@ -233,9 +234,7 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
   function renderShell() {
     var a = AFF();
     var badge = '';
-    if (a && a.type === 'head') badge = '<span class="ac-badge ac-badge-head">' + I.star + ' Head affiliate</span>';
-    else if (a) badge = '<span class="ac-badge">Affiliate</span>';
-    else if (st.who === 'pending') badge = '<span class="ac-badge ac-badge-muted">Application pending</span>';
+    if (a) badge = '<span class="ac-badge">Affiliate · ' + esc(a.code) + '</span>';
 
     var me = root.querySelector('[data-me]');
     me.innerHTML = '<span class="ac-av" aria-hidden="true">' + esc(ME.first[0] + ME.last[0]) + '</span><div class="ac-me-tx"><p class="ac-me-n">' +
@@ -310,60 +309,37 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
     if (st.applying) return renderApplyForm();
     var r = CONFIG.defaultRates;
     return '<section class="ac-invite"><p class="ac-eyebrow">Affiliate program</p><h2>Become a Glo Labs Affiliate</h2>' +
-      '<p class="ac-invite-p">Share Glo Labs with your audience and earn on every order you send our way. Your link, your code and your earnings live right here in your account.</p>' +
-      '<div class="ac-invite-stats"><div><b>' + r.newPct + '%</b><small>on new customers</small></div><div><b>' + r.returningPct + '%</b><small>on returning customers</small></div><div><b>2×</b><small>payouts a month</small></div></div>' +
-      '<button type="button" class="glo-btn glo-btn-gold ac-cta" data-apply>Become an Affiliate</button>' +
-      '<p class="ac-fine">Takes about a minute. Same login, no separate portal.</p></section>';
+      '<p class="ac-invite-p">Pick your own code and start sharing right away. No application and no waiting. Earn on every order you send our way and request a payout whenever you want.</p>' +
+      '<div class="ac-invite-stats"><div><b>' + r.newPct + '%</b><small>on new customers</small></div><div><b>' + r.returningPct + '%</b><small>on returning customers</small></div><div><b>Instant</b><small>your code, no approval</small></div></div>' +
+      '<button type="button" class="glo-btn glo-btn-gold ac-cta" data-apply>Get my affiliate code</button>' +
+      '<p class="ac-fine">Takes about 30 seconds. Same login, no separate portal.</p></section>';
   }
   function renderApplyForm() {
     var pm = CONFIG.payoutMethods.map(function (m) { return [m.id, m.name]; });
-    return card(head('Affiliate application', '<button type="button" class="ac-link" data-cancel-apply>Cancel</button>') +
-      '<p class="ac-sub">We review every application and email you when it\'s decided.</p>' +
-      '<form class="ac-form" data-form="apply" novalidate><div class="co-fields">' +
-      field('ap-name', 'Full name', ME.first + ' ' + ME.last, 'text', ' required autocomplete="name"') +
-      field('ap-email', 'Email', ME.email, 'email', ' required autocomplete="email"') +
-      field('ap-phone', 'Phone number', ME.phone, 'tel', ' required autocomplete="tel"') +
-      field('ap-social', 'TikTok or Instagram username', '', 'text', ' required autocapitalize="off"') + '</div>' +
-      '<div class="co-fields">' + field('ap-code', 'Preferred affiliate code', '', 'text', ' required maxlength="15" autocapitalize="characters" spellcheck="false"') + '</div>' +
+    return card(head('Get your affiliate code', '<button type="button" class="ac-link" data-cancel-apply>Cancel</button>') +
+      '<p class="ac-sub">Your code works the moment you tap the button. No approval needed.</p>' +
+      '<form class="ac-form" data-form="apply" novalidate><div class="co-fields">' + field('ap-code', 'Pick your code', '', 'text', ' required maxlength="15" autocapitalize="characters" spellcheck="false"') + '</div>' +
       '<p class="ac-hint" data-code-hint>3 to 15 letters or numbers. Customers type this at checkout.</p>' +
-      selectField('ap-payout', 'Preferred payout method', pm, '', ' required') +
+      '<div class="co-fields">' +
+      field('ap-name', 'Full name', ME.first + ' ' + ME.last, 'text', ' required autocomplete="name"') +
+      field('ap-phone', 'Phone number', ME.phone, 'tel', ' required autocomplete="tel"') +
+      field('ap-social', 'TikTok or Instagram (optional)', '', 'text', ' autocapitalize="off"') + '</div>' +
+      selectField('ap-payout', 'Payout method (you can add this later)', pm, '', '') +
       '<label class="ac-check"><input type="checkbox" data-ap-agree><i aria-hidden="true"></i><span>I\'ll promote Glo Labs products for <b>laboratory research use only</b> and follow the content guidelines.</span></label>' +
       '<p class="ac-err" data-ap-err hidden></p>' +
-      '<button class="glo-btn glo-btn-gold ac-cta" type="submit">Submit application</button></form>');
-  }
-  function renderPending() {
-    var a = st.app || { submitted: '2026-12-14', code: 'ALEX', social: '@alexm.lab', payout: 'venmo' };
-    return '<section class="ac-status">' +
-      '<span class="ac-status-ic">' + I.clock + '</span><h2>Application received</h2>' +
-      '<p>Thanks, ' + esc(ME.first) + '. We\'re reviewing your application and will email <b>' + esc(ME.email) + '</b> as soon as it\'s decided. Most are reviewed within a couple of days.</p>' +
-      '<ol class="ac-steps"><li class="done"><i>' + I.check + '</i><span>Submitted<small>' + date(a.submitted) + '</small></span></li>' +
-      '<li class="now"><i></i><span>In review<small>Glo Labs team</small></span></li>' +
-      '<li><i></i><span>Dashboard unlocks<small>Right here in your account</small></span></li></ol>' +
-      '<dl class="ac-dl ac-dl-tight"><div><dt>Requested code</dt><dd>' + esc(a.code) + '</dd></div><div><dt>Social</dt><dd>' + esc(a.social) + '</dd></div><div><dt>Payout method</dt><dd>' + esc(methodName(a.payout)) + '</dd></div></dl>' +
-      '<p class="ac-fine">You\'ve already applied, so there\'s nothing more to do. Questions? <a href="/contact">Contact us</a>.</p></section>';
-  }
-  function renderRejected() {
-    return '<section class="ac-status ac-status-no"><h2>Application not approved</h2>' +
-      '<p>Thanks for your interest in the Glo Labs affiliate program. We weren\'t able to approve your application this time, so affiliate tools aren\'t available on this account.</p>' +
-      '<p class="ac-fine">Your orders and account aren\'t affected. Questions? <a href="/contact">Contact us</a>.</p></section>';
+      '<button class="glo-btn glo-btn-gold ac-cta" type="submit">Create my code</button></form>');
   }
 
   /* ---------- AFFILIATE: dashboard ---------- */
   function renderAffiliate() {
-    if (!isAff()) {
-      if (st.who === 'pending') return renderPending();
-      if (st.who === 'rejected') return renderRejected();
-      return renderInvite();
-    }
+    if (!isAff()) return renderInvite();
     var a = AFF();
-    var subs = [['overview', 'Overview'], ['links', 'Links & codes'], ['earnings', 'Earnings']];
-    if (a.type === 'head') subs.push(['team', 'Team']);
-    subs.push(['resources', 'Resources']);
+    var subs = [['overview', 'Overview'], ['links', 'Links & codes'], ['earnings', 'Earnings'], ['resources', 'Resources']];
     if (!subs.some(function (s) { return s[0] === st.sub; })) st.sub = 'overview';
     var nav = '<nav class="ac-subnav" aria-label="Affiliate dashboard">' + subs.map(function (s) {
       return '<button type="button" data-sub="' + s[0] + '" aria-current="' + (st.sub === s[0]) + '">' + s[1] + '</button>';
     }).join('') + '</nav>';
-    var body = { overview: affOverview, links: affLinks, earnings: affEarnings, team: affTeam, resources: affResources }[st.sub](a);
+    var body = { overview: affOverview, links: affLinks, earnings: affEarnings, resources: affResources }[st.sub](a);
     return nav + '<div class="ac-subbody">' + body + '</div>';
   }
 
@@ -375,16 +351,17 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
     var s = a.stats;
     var rates = '<section class="ac-rates"><div class="ac-rates-h"><span>Your commission rates</span><small>Set by Glo Labs</small></div><div class="ac-rates-g">' +
       '<div><b>' + a.rates.newPct + '%</b><small>New customers</small></div><div><b>' + a.rates.returningPct + '%</b><small>Returning customers</small></div>' +
-      '<div><b>' + a.discountPct + '%</b><small>Customer discount</small></div></div>' +
-      (a.type === 'head' ? '<p class="ac-rates-f">' + I.star + ' Plus your team differential on sales from your affiliates.</p>' : '') + '</section>';
+      '<div><b>' + a.discountPct + '%</b><small>Customer discount</small></div></div></section>';
     var stats = '<div class="ac-stats">' +
       stat('Total sales', money0(s.sales), 'All time') +
       stat('Sales this month', money0(s.salesMonth), MONTHS[11] + ' 2026') +
       stat('Commission earned', money(s.earned), 'All time') +
-      stat('Pending', money(s.pending), 'Awaiting approval', 'is-pending') +
-      stat('Approved', money(s.approved), 'In next payout', 'is-approved') +
-      stat('Paid out', money(s.paid), a.payouts.length + ' payouts', 'is-paid') + '</div>';
-    return rates + stats + perfCard(a) +
+      stat('Pending', money(s.pending), 'In return window', 'is-pending') +
+      stat('Available', money(s.available), 'Ready to withdraw', 'is-approved') +
+      stat('Paid out', money(s.paid), paidCount(a) + ' payouts', 'is-paid') + '</div>';
+    var welcome = st.joined && st.justJoined ? '<section class="ac-welcome"><span class="ac-status-ic">' + I.check + '</span><div><h2>You\'re in. ' + esc(a.code) + ' is live.</h2>' +
+      '<p>Share your code or link below. Customers get ' + a.discountPct + '% off and you earn on every order.</p></div></section>' : '';
+    return welcome + rates + payoutCard(a) + stats + perfCard(a) +
       card(head('Share') + copyRow('Referral link', refLink(a), shortUrl(refLink(a))) + copyRow('Discount code', a.code) +
         '<button type="button" class="ac-more" data-sub="links">QR code and product links ' + I.arrow + '</button>', 'ac-card-tight');
   }
@@ -415,57 +392,64 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
     var s = a.stats;
     var f = st.filter;
     var rows = a.commissions.filter(function (c) { return f === 'all' || c.status === f; });
-    var chips = [['all', 'All'], ['pending', 'Pending'], ['approved', 'Approved'], ['paid', 'Paid'], ['reversed', 'Reversed']].map(function (c) {
+    var chips = [['all', 'All'], ['pending', 'Pending'], ['approved', 'Available'], ['paid', 'Paid'], ['reversed', 'Reversed']].map(function (c) {
       return '<button type="button" data-filter="' + c[0] + '" aria-pressed="' + (f === c[0]) + '">' + c[1] + '</button>';
     }).join('');
     var list = rows.length ? rows.map(function (c) {
       return '<li class="ac-cm ac-cm-' + c.status + '"><div class="ac-cm-l"><b>#' + c.order + '</b><small>' + dateShort(c.date) + ' · ' + (c.cust === 'new' ? 'New' : 'Returning') + ' customer · ' + c.pct + '% of ' + money(c.base) + '</small>' +
-        (c.note ? '<small class="ac-cm-note">' + esc(c.note) + '</small>' : '') + '</div><div class="ac-cm-r"><strong>' + money(c.amt) + '</strong>' + pill(c.status) + '</div></li>';
+        (c.note ? '<small class="ac-cm-note">' + esc(c.note) + '</small>' : '') + '</div><div class="ac-cm-r"><strong>' + money(c.amt) + '</strong>' + pill(c.status === 'approved' ? 'available' : c.status) + '</div></li>';
     }).join('') : '<li class="ac-empty">Nothing here yet.</li>';
 
     var pm = CONFIG.payoutMethods.map(function (m) { return [m.id, m.name]; });
     var phFor = function (id) { for (var i = 0; i < CONFIG.payoutMethods.length; i++) if (CONFIG.payoutMethods[i].id === id) return CONFIG.payoutMethods[i].ph; return 'Handle'; };
-    var payout = st.editPayout ?
-      '<form class="ac-form" data-form="payout">' + selectField('po-method', 'Payout method', pm, a.payout.method, ' data-po-method') +
-      '<div class="co-fields">' + field('po-handle', phFor(a.payout.method), a.payout.handle, 'text', ' required') + '</div>' +
-      '<div class="ac-form-acts"><button type="button" class="ac-btn ac-btn-ghost" data-toggle="editPayout">Cancel</button><button class="ac-btn ac-btn-dark" type="submit">Save</button></div></form>' :
+    var cur = a.payout || { method: '', handle: '' };
+    var payout = (st.editPayout || !a.payout) ?
+      '<form class="ac-form" data-form="payout">' + selectField('po-method', 'Payout method', pm, cur.method, ' data-po-method required') +
+      '<div class="co-fields">' + field('po-handle', cur.method ? phFor(cur.method) : 'Username, email or phone', cur.handle, 'text', ' required') + '</div>' +
+      '<div class="ac-form-acts">' + (a.payout ? '<button type="button" class="ac-btn ac-btn-ghost" data-toggle="editPayout">Cancel</button>' : '') + '<button class="ac-btn ac-btn-dark" type="submit">Save</button></div></form>' :
       '<div class="ac-row"><span class="ac-row-ic ac-row-ic-pay">' + payIcon(a.payout.method) + '</span><div><b>' + esc(methodName(a.payout.method)) + '</b><small>' + esc(a.payout.handle) + '</small></div><button type="button" class="ac-link" data-toggle="editPayout">Change</button></div>';
 
-    var payouts = '<ul class="ac-po">' + a.payouts.map(function (p) {
-      return '<li><div><b>' + money(p.amt) + '</b><small>' + date(p.date) + ' · ' + esc(p.method) + ' · ' + esc(p.ref) + '</small></div>' + pill('paid') + '</li>';
-    }).join('') + '</ul>';
+    var payouts = a.payouts.length ? '<ul class="ac-po">' + a.payouts.map(function (p) {
+      return '<li><div><b>' + money(p.amt) + '</b><small>' + date(p.date) + ' · ' + esc(p.method) + ' · ' + esc(p.ref) + '</small></div>' + pill(p.status) + '</li>';
+    }).join('') + '</ul>' : '<p class="ac-empty">No payouts yet. Once you have ' + money(CONFIG.minPayout) + ' available you can request one.</p>';
 
-    return '<div class="ac-trio"><div class="is-pending"><span>Pending</span><b>' + money(s.pending) + '</b></div><div class="is-approved"><span>Approved</span><b>' + money(s.approved) + '</b></div><div class="is-paid"><span>Paid</span><b>' + money(s.paid) + '</b></div></div>' +
+    return payoutCard(a) + '<div class="ac-trio"><div class="is-pending"><span>Pending</span><b>' + money(s.pending) + '</b></div><div class="is-approved"><span>Available</span><b>' + money(s.available) + '</b></div><div class="is-paid"><span>Paid</span><b>' + money(s.paid) + '</b></div></div>' +
       card(head('Commission history') + '<div class="ac-chips" role="group" aria-label="Filter by status">' + chips + '</div><ul class="ac-cms">' + list + '</ul>' +
-        '<details class="ac-explain"><summary>How commissions work ' + I.chev + '</summary><div><p><b>Pending:</b> order placed, inside the return window. <b>Approved:</b> confirmed and queued for the next payout. <b>Paid:</b> sent to you. <b>Reversed:</b> the order was refunded, cancelled or charged back.</p>' +
+        '<details class="ac-explain"><summary>How commissions work ' + I.chev + '</summary><div><p><b>Pending:</b> order placed, inside the return window. <b>Available:</b> confirmed. Request it whenever you like. <b>Paid:</b> Glo Labs approved your request and sent it. <b>Reversed:</b> the order was refunded, cancelled or charged back.</p>' +
         '<p>Commission is calculated on product revenue after discounts. Shipping and tax aren\'t included. Rate changes apply to new orders only.</p></div></details>') +
-      card(head('Payout method') + payout + '<p class="ac-fine">Glo Labs approves and sends payouts ' + CONFIG.payoutSchedule + '.</p>', 'ac-half') +
-      card(head('Payout history', '<span class="ac-count">' + money(s.paid) + ' total</span>') + payouts, 'ac-half');
+      card(head('Payout method') + payout + '<p class="ac-fine">Payouts are sent here after Glo Labs approves your request.</p>', 'ac-half') +
+      card(head('Payouts', '<span class="ac-count">' + money(s.paid) + ' paid</span>') + payouts, 'ac-half');
+  }
+  function paidCount(a) { return a.payouts.filter(function (p) { return p.status === 'paid'; }).length; }
+
+  /* Payout request: the affiliate asks, Glo Labs reviews and sends. Nothing is paid automatically. */
+  function payoutCard(a) {
+    var s = a.stats, open = a.payouts.filter(function (p) { return p.status === 'requested'; })[0];
+    var head2 = '<div class="ac-wd-top"><div><span>Available to withdraw</span><b>' + money(s.available) + '</b></div>';
+    if (open) {
+      return '<section class="ac-wd">' + head2 + pill('requested') + '</div>' +
+        '<p class="ac-wd-msg">' + I.clock + '<span>You requested <b>' + money(open.amt) + '</b> to ' + esc(open.method) + ' on ' + dateShort(open.date) + '. We\'ll review it and send it soon. You can request again once this one is done.</span></p></section>';
+    }
+    if (st.requesting) {
+      var max = s.available;
+      var method = a.payout ? '<div class="ac-row ac-row-sm"><span class="ac-row-ic ac-row-ic-pay">' + payIcon(a.payout.method) + '</span><div><b>' + esc(methodName(a.payout.method)) + '</b><small>' + esc(a.payout.handle) + '</small></div><button type="button" class="ac-link" data-go-payout>Change</button></div>' :
+        '<p class="ac-err">Add a payout method below first so we know where to send it.</p>';
+      return '<section class="ac-wd ac-wd-open">' + head2 + '</div>' +
+        '<form class="ac-form" data-form="withdraw" novalidate><div class="co-fields">' + field('wd-amt', 'Amount (USD)', max.toFixed(2), 'text', ' inputmode="decimal" required') + '</div>' +
+        '<p class="ac-hint">Minimum ' + money(CONFIG.minPayout) + ', up to ' + money(max) + '.</p>' + method +
+        '<p class="ac-err" data-wd-err hidden></p>' +
+        '<div class="ac-form-acts"><button type="button" class="ac-btn ac-btn-ghost" data-cancel-wd>Cancel</button><button class="ac-btn ac-btn-gold" type="submit"' + (a.payout ? '' : ' disabled') + '>Send request</button></div></form>' +
+        '<p class="ac-fine">Glo Labs reviews every request before sending it.</p></section>';
+    }
+    var ok = s.available >= CONFIG.minPayout;
+    return '<section class="ac-wd">' + head2 +
+      '<button type="button" class="ac-btn ac-btn-gold" data-request' + (ok ? '' : ' disabled') + '>Request payout</button></div>' +
+      '<p class="ac-fine">' + (ok ? 'Request any amount from ' + money(CONFIG.minPayout) + ' whenever you want. We review it and send it to your payout method.' :
+        'You can request a payout once you have ' + money(CONFIG.minPayout) + ' available.') + '</p></section>';
   }
   function payIcon(id) {
     var src = { venmo: 'venmo', cashapp: 'cashapp', paypal: 'paypal', zelle: 'zelle' }[id];
     return src ? '<img src="/assets/pay/' + src + '.png" alt="" width="36" height="36">' : '';
-  }
-
-  function affTeam(a) {
-    var t = a.team, m = t.members;
-    var active = m.filter(function (x) { return x.status === 'active'; });
-    var sales = m.reduce(function (s, x) { return s + x.sales; }, 0);
-    var yours = m.reduce(function (s, x) { return s + x.yours; }, 0);
-    var rows = m.map(function (x) {
-      var conv = x.clicks ? (x.orders / x.clicks * 100).toFixed(1) + '%' : '—';
-      return '<details class="ac-mem"><summary><span class="ac-av ac-av-s" aria-hidden="true">' + esc(x.name.split(' ').map(function (w) { return w[0]; }).join('')) + '</span>' +
-        '<div class="ac-mem-l"><b>' + esc(x.name) + '</b><small>' + esc(x.code) + ' · joined ' + dateShort(x.joined) + '</small></div>' +
-        '<div class="ac-mem-r">' + (x.status === 'pending' ? pill('pending') : '<strong>' + money0(x.sales) + '</strong><small>sales</small>') + '</div>' + I.chev + '</summary>' +
-        '<div class="ac-mem-b"><div><small>Clicks</small><b>' + num(x.clicks) + '</b></div><div><small>Orders</small><b>' + num(x.orders) + '</b></div><div><small>Conversion</small><b>' + conv + '</b></div>' +
-        '<div><small>Their commission</small><b>' + money(x.commissions) + '</b></div><div class="is-yours"><small>Your earnings</small><b>' + money(x.yours) + '</b></div></div></details>';
-    }).join('');
-    return '<section class="ac-teamhead"><p class="ac-eyebrow">' + I.star + ' Head affiliate</p>' + copyRow('Recruitment link', recruitLink(a), shortUrl(recruitLink(a))) +
-      '<p class="ac-fine">New affiliates who apply through this link join your team automatically.</p></section>' +
-      '<div class="ac-stats ac-stats-4">' + stat('Team members', String(m.length), active.length + ' active') + stat('Team sales', money0(sales), 'All time') +
-      stat('Team sales this month', money0(t.month), MONTHS[11] + ' 2026') + stat('Your team earnings', money(yours), 'Commission differential', 'is-approved') + '</div>' +
-      card(head('Your affiliates', '<span class="ac-count">' + m.length + '</span>') + '<div class="ac-mems">' + rows + '</div>' +
-        '<p class="ac-note ac-note-muted">' + I.lock + '<span>Commission rates for your team are set by Glo Labs.</span></p>');
   }
 
   function affResources() {
@@ -568,14 +552,17 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
     var b = e.target.closest('button, a');
     if (!b || !root.contains(b)) return;
     var d = b.dataset;
-    if (d.who) { st.who = d.who; write(DEMO_KEY, d.who); st.tab = null; st.sub = 'overview'; st.applying = false; render(); setHash(); window.scrollTo(0, 0); return; }
+    if (d.who) { if (d.who === 'customer') { st.joined = null; write('glo-acct-joined', 'null'); } affCache = null; st.who = d.who; write(DEMO_KEY, d.who); st.tab = null; st.sub = 'overview'; st.applying = false; st.requesting = false; st.justJoined = false; render(); setHash(); window.scrollTo(0, 0); return; }
     if (d.tab) { st.tab = d.tab; render(); setHash(); return; }
     if (d.go) { st.tab = d.go; render(); setHash(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (d.sub) { st.sub = d.sub; render(); setHash(); return; }
     if (d.perf) { st.perf = d.perf; render(); return; }
     if (d.filter) { st.filter = d.filter; render(); return; }
     if (d.toggle) { st[d.toggle] = !st[d.toggle]; render(); return; }
-    if ('apply' in d) { st.applying = true; render(); var f = root.querySelector('#ap-social'); if (f) f.focus(); return; }
+    if ('apply' in d) { st.applying = true; render(); var f = root.querySelector('#ap-code'); if (f) f.focus(); return; }
+    if ('request' in d) { st.requesting = true; render(); var w = root.querySelector('#wd-amt'); if (w) w.select(); return; }
+    if ('cancelWd' in d) { st.requesting = false; render(); return; }
+    if ('goPayout' in d) { st.requesting = false; st.editPayout = true; st.sub = 'earnings'; render(); setHash(); var pf = root.querySelector('[data-form="payout"]'); if (pf) pf.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     if ('cancelApply' in d) { st.applying = false; render(); return; }
     if (d.copy) { copyText(d.copy, b); return; }
     if ('qrDl' in d && qrCanvas) {
@@ -601,12 +588,13 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
     }
   });
 
+  var TAKEN = ['GLO', 'GLOLABS', 'ALEX', 'JAMIE', 'PRIYA', 'ADMIN', 'TEST'];
   root.addEventListener('input', function (e) {
     if (e.target.id !== 'ap-code') return;
     var v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
     if (v !== e.target.value) e.target.value = v;
     var hint = root.querySelector('[data-code-hint]');
-    var taken = ['GLO', 'GLOLABS', 'ALEX', 'JAMIE', 'PRIYA'].indexOf(v) > -1; // demo: real check is an API call
+    var taken = TAKEN.indexOf(v) > -1; // demo: real check is an API call
     hint.className = 'ac-hint' + (v.length >= 3 ? (taken ? ' bad' : ' ok') : '');
     hint.textContent = v.length < 3 ? '3 to 15 letters or numbers. Customers type this at checkout.' : taken ? v + ' is taken. Try another.' : v + ' is available. Your link: ' + shortUrl(CONFIG.site) + '/?ref=' + v;
   });
@@ -622,16 +610,31 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
       st.editPw = false; render(); toast('Password updated');
     }
     if (k === 'addr') { ME.ship = { name: v('ad-name'), line1: v('ad-1'), line2: v('ad-2'), city: v('ad-city'), state: v('ad-state'), zip: v('ad-zip') }; st.editAddr = false; render(); toast('Address saved'); }
-    if (k === 'payout') { var a = AFF(); a.payout = { method: v('po-method') || a.payout.method, handle: v('po-handle') || a.payout.handle }; st.editPayout = false; render(); toast('Payout method updated'); }
+    if (k === 'payout') {
+      var a = AFF();
+      if (!v('po-method') || !v('po-handle')) { toast('Choose a method and enter where to send it'); return; }
+      a.payout = { method: v('po-method'), handle: v('po-handle') }; st.editPayout = false; render(); toast('Payout method saved');
+    }
+    if (k === 'withdraw') {
+      var af = AFF(), we = f.querySelector('[data-wd-err]'), amt = Math.round(parseFloat(v('wd-amt').replace(/[$,]/g, '')) * 100) / 100;
+      if (!(amt >= CONFIG.minPayout)) { we.textContent = 'The minimum payout is ' + money(CONFIG.minPayout) + '.'; we.hidden = false; return; }
+      if (amt > af.stats.available) { we.textContent = 'You have ' + money(af.stats.available) + ' available.'; we.hidden = false; return; }
+      af.stats.available = Math.round((af.stats.available - amt) * 100) / 100; af.stats.requested = amt;
+      af.payouts.unshift({ date: '2026-12-22', amt: amt, method: methodName(af.payout.method), ref: 'PR-' + (2300 + af.payouts.length), status: 'requested' });
+      st.requesting = false; render(); toast('Payout request sent');
+    }
     if (k === 'apply') {
       var er = f.querySelector('[data-ap-err]'), code = v('ap-code');
-      var miss = ['ap-name', 'ap-email', 'ap-phone', 'ap-social', 'ap-code', 'ap-payout'].filter(function (id) { return !v(id); });
-      if (miss.length) { er.textContent = 'Please fill in every field.'; er.hidden = false; f.querySelector('#' + miss[0]).focus(); return; }
-      if (code.length < 3) { er.textContent = 'Your code needs at least 3 letters or numbers.'; er.hidden = false; return; }
+      if (code.length < 3) { er.textContent = 'Pick a code with at least 3 letters or numbers.'; er.hidden = false; f.querySelector('#ap-code').focus(); return; }
+      if (TAKEN.indexOf(code) > -1) { er.textContent = code + ' is taken. Try another.'; er.hidden = false; f.querySelector('#ap-code').focus(); return; }
+      var miss = ['ap-name', 'ap-phone'].filter(function (id) { return !v(id); });
+      if (miss.length) { er.textContent = 'Please add your name and phone number.'; er.hidden = false; f.querySelector('#' + miss[0]).focus(); return; }
       if (!f.querySelector('[data-ap-agree]').checked) { er.textContent = 'Please agree to the research-use guidelines.'; er.hidden = false; return; }
-      st.app = { submitted: '2026-12-16', code: code, social: v('ap-social'), payout: v('ap-payout') };
-      write('glo-acct-app', JSON.stringify(st.app));
-      st.who = 'pending'; write(DEMO_KEY, 'pending'); st.applying = false; render(); setHash(); window.scrollTo(0, 0);
+      // Real build: POST /api/affiliate/join -> creates the affiliate + discount code immediately and returns it.
+      st.joined = { code: code, social: v('ap-social'), payout: v('ap-payout') };
+      write('glo-acct-joined', JSON.stringify(st.joined));
+      affCache = null; st.who = 'affiliate'; write(DEMO_KEY, 'affiliate'); st.applying = false; st.justJoined = true; st.tab = 'affiliate'; st.sub = 'overview';
+      render(); setHash(); window.scrollTo(0, 0); toast('Your code ' + code + ' is live');
     }
     if (k === 'content') { f.reset(); toast('Submitted for review'); }
     if (k === 'request') { f.reset(); toast('Request sent'); }
@@ -644,7 +647,7 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
 })();
 
 </script>
-</main><footer class="aionsci-footer mt-24 max-lg:mt-0"><div class="aionsci-rule mx-[min(96px,5vw)] max-lg:hidden"></div><div class="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-6 lg:max-w-[1360px] lg:px-12 lg:pb-9 lg:pt-16 max-lg:py-0 max-lg:pb-8"><div class="rounded-[24px] border border-border/60 bg-card px-5 py-6 lg:hidden"><a class="flex w-fit" href="/store"><img alt="Glo Labs" class="h-auto w-auto max-h-[calc(36px*var(--logo-scale,1))] max-w-[min(100%,55vw,calc(184px*var(--logo-scale,1)))] object-contain max-lg:data-[wide]:max-w-[min(100%,55vw,calc(128px*var(--logo-scale,1)))] lg:h-[calc(36px*var(--logo-scale,1))] lg:max-h-[calc(48px*var(--logo-scale,1))] lg:max-w-[calc(280px*var(--logo-scale,1))] lg:max-xl:data-[wide]:h-[calc(31px*var(--logo-scale,1))] xl:h-[calc(37px*var(--logo-scale,1))] " src="/assets/media/705aff00-52521c92-d110-4506-a738-7615e40db0b8-1789328445205.png"></a><p class="mt-2.5 text-[13px] leading-[21px] text-muted-foreground">Research peptides, verified lot by lot.</p><nav aria-label="Footer" class="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-[14px] font-normal text-[#42536F]"><a class="transition-colors hover:text-primary" href="/lab-results">Lab Results</a><a class="transition-colors hover:text-primary" href="/faq">FAQ</a><a class="transition-colors hover:text-primary" href="/contact">Contact</a><a class="transition-colors hover:text-primary" href="/legal/terms">Terms</a><a class="transition-colors hover:text-primary" href="/legal/privacy">Privacy</a><a class="transition-colors hover:text-primary" href="/legal/refunds">Refunds</a></nav><div class="mt-[22px]"><div><p class="font-aionsci-display text-[15px] font-bold text-foreground lg:hidden">Newsletter</p><p class="aionsci-eyebrow font-aionsci-ui hidden !text-foreground lg:block">Newsletter</p><p class="mt-5 max-w-xs text-[15px] leading-6 text-foreground lg:max-w-[280px] lg:text-[13.5px] max-lg:mt-1.5 max-lg:text-[13px] max-lg:leading-[21px] max-lg:text-muted-foreground">New compounds, restocks and lab updates, straight to your inbox.</p><form class="mt-5 flex gap-2 lg:items-center max-lg:mt-3 max-lg:h-[52px] max-lg:items-center max-lg:gap-0 max-lg:rounded-full max-lg:border max-lg:border-border max-lg:bg-muted max-lg:p-1" novalidate=""><label for="aionsci-newsletter-email" class="sr-only">Enter your email</label><input id="aionsci-newsletter-email" required="" placeholder="Enter your email" maxlength="200" class="h-12 min-w-0 flex-1 rounded-full border border-border bg-muted px-5 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary max-lg:h-10 max-lg:border-0 max-lg:bg-transparent max-lg:px-4 lg:h-[45px] lg:rounded-[14px] lg:border-muted-foreground/80 lg:bg-[#FAFAFA] lg:px-4 lg:text-[13px]" type="email" value=""><button type="submit" class="aionsci-btn font-aionsci-ui h-12 shrink-0 px-6 text-[13px] !shadow-none disabled:opacity-60 max-lg:h-[42px] max-lg:!px-5 lg:h-[42px] lg:!rounded-[15px] lg:!px-5 lg:!text-[12px]">Subscribe</button></form></div></div><p data-lf-ruo="" class="mt-[22px] text-[11px] leading-[18px] text-muted-foreground">Research use only. Not for human consumption. © 2026 Glo Labs. All rights reserved.</p></div><div class="hidden lg:block"><div class="grid gap-8 lg:grid-cols-[350fr_233fr_234fr_303fr] xl:gap-12"><div><a class="inline-flex lg:ml-[19px] lg:mt-1" href="/store"><img alt="Glo Labs" class="h-auto w-auto max-h-[calc(36px*var(--logo-scale,1))] max-w-[min(100%,55vw,calc(184px*var(--logo-scale,1)))] object-contain max-lg:data-[wide]:max-w-[min(100%,55vw,calc(128px*var(--logo-scale,1)))] lg:h-[calc(36px*var(--logo-scale,1))] lg:max-h-[calc(48px*var(--logo-scale,1))] lg:max-w-[calc(280px*var(--logo-scale,1))] lg:max-xl:data-[wide]:h-[calc(31px*var(--logo-scale,1))] xl:h-[calc(37px*var(--logo-scale,1))] lg:!h-[calc(33px*var(--logo-scale,1))] xl:!h-[calc(41px*var(--logo-scale,1))] sm:!max-w-[calc(320px*var(--logo-scale,1))]" src="/assets/media/705aff00-52521c92-d110-4506-a738-7615e40db0b8-1789328445205.png"></a><p class="mt-[21px] max-w-xs text-[13.5px] leading-6 text-foreground">Research peptides, verified lot by lot.</p><p class="aionsci-eyebrow font-aionsci-ui mt-[27px] !text-foreground">Shipping &amp; support hours</p><p class="mt-[10px] text-[13px] text-foreground">Monday – Friday, 9AM – 5PM PST</p></div><div><p class="aionsci-eyebrow font-aionsci-ui !text-foreground">Support</p><ul class="mt-5 space-y-3 text-[13px] leading-5"><li><a class="text-foreground transition-colors hover:text-primary" href="/lab-results">Lab Results</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/faq">FAQ</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/contact">Contact</a></li></ul></div><div><p class="aionsci-eyebrow font-aionsci-ui !text-foreground">Company</p><ul class="mt-5 space-y-3 text-[13px] leading-5"><li><a class="text-foreground transition-colors hover:text-primary" href="/about">About</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/legal/terms">Terms of Service</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/legal/refunds">Refunds &amp; Returns</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/legal/privacy">Privacy</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/legal/research-use-only">Research Use Only</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/account">Account</a></li></ul></div><div><p class="font-aionsci-display text-[15px] font-bold text-foreground lg:hidden">Newsletter</p><p class="aionsci-eyebrow font-aionsci-ui hidden !text-foreground lg:block">Newsletter</p><p class="mt-5 max-w-xs text-[15px] leading-6 text-foreground lg:max-w-[280px] lg:text-[13.5px] max-lg:mt-1.5 max-lg:text-[13px] max-lg:leading-[21px] max-lg:text-muted-foreground">New compounds, restocks and lab updates, straight to your inbox.</p><form class="mt-5 flex gap-2 lg:items-center max-lg:mt-3 max-lg:h-[52px] max-lg:items-center max-lg:gap-0 max-lg:rounded-full max-lg:border max-lg:border-border max-lg:bg-muted max-lg:p-1" novalidate=""><label for="aionsci-newsletter-email" class="sr-only">Enter your email</label><input id="aionsci-newsletter-email" required="" placeholder="Enter your email" maxlength="200" class="h-12 min-w-0 flex-1 rounded-full border border-border bg-muted px-5 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary max-lg:h-10 max-lg:border-0 max-lg:bg-transparent max-lg:px-4 lg:h-[45px] lg:rounded-[14px] lg:border-muted-foreground/80 lg:bg-[#FAFAFA] lg:px-4 lg:text-[13px]" type="email" value=""><button type="submit" class="aionsci-btn font-aionsci-ui h-12 shrink-0 px-6 text-[13px] !shadow-none disabled:opacity-60 max-lg:h-[42px] max-lg:!px-5 lg:h-[42px] lg:!rounded-[15px] lg:!px-5 lg:!text-[12px]">Subscribe</button></form></div></div><div class="mt-24 border-t border-[#363636] pt-8 text-[11px] leading-5 text-muted-foreground"><p data-lf-ruo="">Disclaimer: These products are intended for laboratory research purposes only, and are not for human or animal consumption. The products are not intended to diagnose, treat, cure, or prevent any disease. The products should not be used as a food, drug, cosmetic, or other household use. By accessing this website or purchasing from this website, you agree that it is your sole responsibility to ensure compliance with applicable laws and regulations within your jurisdiction, and you understand and acknowledge that no information on this website should be construed as medical advice.</p><p class="mt-6 text-[12px]">© 2026 Glo Labs. All rights reserved.</p></div></div></div></footer></div></div></div><section aria-label="Follow us" class="theme-aionsci lf-store px-4 py-5 " style="--primary: 26 13% 25%; --primary-foreground: 0 0% 100%; --secondary: 213 47% 96%; --secondary-foreground: 26 13% 25%; --accent: 33 25% 63%; --background: 0 0% 100%; --foreground: 25 17% 14%; --card: 0 0% 100%; --border: 218 22% 90%; --muted: 213 47% 96%; --logo-scale: 2; --store-zoom: 1; --theme-accent: 33 25% 63%; --card-foreground: 25 17% 14%; --muted-foreground: 28 9% 39%; --accent-foreground: 25 17% 14%; --theme-accent-foreground: 25 17% 14%; --input: 218 22% 90%; --checkout-muted-ink: 27 4% 40%; --checkout-accent-ink: 26 13% 25%; --revive-gold: 33 25% 63%; --revive-gold-soft: 33 25% 93%; --revive-gold-deep: 33 45% 34%; --veridae-forest-deep: 26 13% 14%; --patriot-red-deep: 26 13% 14%; --patriot-red-bright: 26 13% 25%; --veridae-gold-soft: 33 25% 54%; --apex-navy: 25 17% 14%; --apex-navy-deep: 25 17% 14%; --apex-panel: 25 17% 14%; --aionsci-blue-deep: 26 13% 18%; --aionsci-violet: 26 13% 25%; --aionsci-plum: 26 10% 21%; --aionsci-grad-from: 26 30% 13%; --aionsci-grad-to: 26 13% 25%; --aionsci-announce-from: 33 29% 40%; --aionsci-announce-to: 26 13% 25%; --aionsci-well-mint: 26 8% 95%; --aionsci-teal: 33 25% 63%; --aionsci-teal-deep: 33 25% 43%; --aionsci-orange: 33 25% 63%; --aionsci-well-rose: 33 18% 94%; --aionsci-well-lavender: 213 47% 96%; --aionsci-well-grey: 0 0% 97%; --brand-gradient: linear-gradient(120deg, #473e37 0%, #b8a389 100%); --font-display: &quot;Geist&quot;, &quot;Inter&quot;, system-ui, sans-serif; --font-body: &quot;Inter&quot;, system-ui, sans-serif; --font-accent: &quot;Exo 2&quot;, &quot;Inter&quot;, system-ui, sans-serif; background: rgb(255, 255, 255); color: rgba(17, 17, 17, 0.72);"><div class="mx-auto flex max-w-3xl items-center justify-center gap-1.5"><a href="https://www.instagram.com/glolabs.us" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram" class="inline-flex h-10 w-10 items-center justify-center rounded-full opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a><a href="https://tiktok.com/@glolabsus" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)" title="TikTok" class="inline-flex h-10 w-10 items-center justify-center rounded-full opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg></a></div></section><section aria-label="FDA and legal disclaimer" data-lf-compliance="" class="theme-aionsci lf-store border-t px-4 py-8 " style="--primary: 26 13% 25%; --primary-foreground: 0 0% 100%; --secondary: 213 47% 96%; --secondary-foreground: 26 13% 25%; --accent: 33 25% 63%; --background: 0 0% 100%; --foreground: 25 17% 14%; --card: 0 0% 100%; --border: 218 22% 90%; --muted: 213 47% 96%; --logo-scale: 2; --store-zoom: 1; --theme-accent: 33 25% 63%; --card-foreground: 25 17% 14%; --muted-foreground: 28 9% 39%; --accent-foreground: 25 17% 14%; --theme-accent-foreground: 25 17% 14%; --input: 218 22% 90%; --checkout-muted-ink: 27 4% 40%; --checkout-accent-ink: 26 13% 25%; --revive-gold: 33 25% 63%; --revive-gold-soft: 33 25% 93%; --revive-gold-deep: 33 45% 34%; --veridae-forest-deep: 26 13% 14%; --patriot-red-deep: 26 13% 14%; --patriot-red-bright: 26 13% 25%; --veridae-gold-soft: 33 25% 54%; --apex-navy: 25 17% 14%; --apex-navy-deep: 25 17% 14%; --apex-panel: 25 17% 14%; --aionsci-blue-deep: 26 13% 18%; --aionsci-violet: 26 13% 25%; --aionsci-plum: 26 10% 21%; --aionsci-grad-from: 26 30% 13%; --aionsci-grad-to: 26 13% 25%; --aionsci-announce-from: 33 29% 40%; --aionsci-announce-to: 26 13% 25%; --aionsci-well-mint: 26 8% 95%; --aionsci-teal: 33 25% 63%; --aionsci-teal-deep: 33 25% 43%; --aionsci-orange: 33 25% 63%; --aionsci-well-rose: 33 18% 94%; --aionsci-well-lavender: 213 47% 96%; --aionsci-well-grey: 0 0% 97%; --brand-gradient: linear-gradient(120deg, #473e37 0%, #b8a389 100%); --font-display: &quot;Geist&quot;, &quot;Inter&quot;, system-ui, sans-serif; --font-body: &quot;Inter&quot;, system-ui, sans-serif; --font-accent: &quot;Exo 2&quot;, &quot;Inter&quot;, system-ui, sans-serif; background: rgb(255, 255, 255); color: rgba(17, 17, 17, 0.82); border-top-color: rgba(0, 0, 0, 0.12);"><div class="mx-auto max-w-3xl space-y-3 text-[11px] leading-relaxed"><h2 class="text-[10px] font-semibold uppercase tracking-[0.14em] " style="color: rgb(17, 17, 17);">FDA &amp; Legal Disclaimer</h2><p>The statements made within this website have not been evaluated by the US Food and Drug Administration. The products offered by Glo Labs are not intended to diagnose, treat, cure, or prevent any disease.</p><p>All products are sold for in-vitro research and laboratory development use only. They are not for human consumption or diagnostic use.</p><p>Regulatory classification details are provided in our <a class="underline underline-offset-2 transition-colors " href="/legal/terms" style="color: rgb(17, 17, 17);">Terms &amp; Conditions</a> to keep this page focused on product and support information.</p><p>The customer acknowledges the risks associated with handling these products and certifies that they have the proper equipment, facilities, and trained personnel to manage those risks. The customer knowingly accepts these risks and agrees to indemnify and hold Glo Labs harmless from any claims arising from the misuse or misapplication of these products outside of their intended, stated purpose.</p><p><button type="button" class="inline-flex min-h-[44px] items-center text-[13px] underline underline-offset-2 [@media(pointer:fine)]:min-h-6 " style="color: rgb(17, 17, 17);">Your privacy choices</button></p></div></section><link rel="stylesheet" href="/custom.css?v=20261216a" data-glo="css"><div id="glo-gate" class="glo-gate" data-glo="gate" role="dialog" aria-modal="true" aria-labelledby="glo-gate-title" hidden>
+</main><footer class="aionsci-footer mt-24 max-lg:mt-0"><div class="aionsci-rule mx-[min(96px,5vw)] max-lg:hidden"></div><div class="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-6 lg:max-w-[1360px] lg:px-12 lg:pb-9 lg:pt-16 max-lg:py-0 max-lg:pb-8"><div class="rounded-[24px] border border-border/60 bg-card px-5 py-6 lg:hidden"><a class="flex w-fit" href="/store"><img alt="Glo Labs" class="h-auto w-auto max-h-[calc(36px*var(--logo-scale,1))] max-w-[min(100%,55vw,calc(184px*var(--logo-scale,1)))] object-contain max-lg:data-[wide]:max-w-[min(100%,55vw,calc(128px*var(--logo-scale,1)))] lg:h-[calc(36px*var(--logo-scale,1))] lg:max-h-[calc(48px*var(--logo-scale,1))] lg:max-w-[calc(280px*var(--logo-scale,1))] lg:max-xl:data-[wide]:h-[calc(31px*var(--logo-scale,1))] xl:h-[calc(37px*var(--logo-scale,1))] " src="/assets/media/705aff00-52521c92-d110-4506-a738-7615e40db0b8-1789328445205.png"></a><p class="mt-2.5 text-[13px] leading-[21px] text-muted-foreground">Research peptides, verified lot by lot.</p><nav aria-label="Footer" class="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-[14px] font-normal text-[#42536F]"><a class="transition-colors hover:text-primary" href="/lab-results">Lab Results</a><a class="transition-colors hover:text-primary" href="/faq">FAQ</a><a class="transition-colors hover:text-primary" href="/contact">Contact</a><a class="transition-colors hover:text-primary" href="/legal/terms">Terms</a><a class="transition-colors hover:text-primary" href="/legal/privacy">Privacy</a><a class="transition-colors hover:text-primary" href="/legal/refunds">Refunds</a></nav><div class="mt-[22px]"><div><p class="font-aionsci-display text-[15px] font-bold text-foreground lg:hidden">Newsletter</p><p class="aionsci-eyebrow font-aionsci-ui hidden !text-foreground lg:block">Newsletter</p><p class="mt-5 max-w-xs text-[15px] leading-6 text-foreground lg:max-w-[280px] lg:text-[13.5px] max-lg:mt-1.5 max-lg:text-[13px] max-lg:leading-[21px] max-lg:text-muted-foreground">New compounds, restocks and lab updates, straight to your inbox.</p><form class="mt-5 flex gap-2 lg:items-center max-lg:mt-3 max-lg:h-[52px] max-lg:items-center max-lg:gap-0 max-lg:rounded-full max-lg:border max-lg:border-border max-lg:bg-muted max-lg:p-1" novalidate=""><label for="aionsci-newsletter-email" class="sr-only">Enter your email</label><input id="aionsci-newsletter-email" required="" placeholder="Enter your email" maxlength="200" class="h-12 min-w-0 flex-1 rounded-full border border-border bg-muted px-5 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary max-lg:h-10 max-lg:border-0 max-lg:bg-transparent max-lg:px-4 lg:h-[45px] lg:rounded-[14px] lg:border-muted-foreground/80 lg:bg-[#FAFAFA] lg:px-4 lg:text-[13px]" type="email" value=""><button type="submit" class="aionsci-btn font-aionsci-ui h-12 shrink-0 px-6 text-[13px] !shadow-none disabled:opacity-60 max-lg:h-[42px] max-lg:!px-5 lg:h-[42px] lg:!rounded-[15px] lg:!px-5 lg:!text-[12px]">Subscribe</button></form></div></div><p data-lf-ruo="" class="mt-[22px] text-[11px] leading-[18px] text-muted-foreground">Research use only. Not for human consumption. © 2026 Glo Labs. All rights reserved.</p></div><div class="hidden lg:block"><div class="grid gap-8 lg:grid-cols-[350fr_233fr_234fr_303fr] xl:gap-12"><div><a class="inline-flex lg:ml-[19px] lg:mt-1" href="/store"><img alt="Glo Labs" class="h-auto w-auto max-h-[calc(36px*var(--logo-scale,1))] max-w-[min(100%,55vw,calc(184px*var(--logo-scale,1)))] object-contain max-lg:data-[wide]:max-w-[min(100%,55vw,calc(128px*var(--logo-scale,1)))] lg:h-[calc(36px*var(--logo-scale,1))] lg:max-h-[calc(48px*var(--logo-scale,1))] lg:max-w-[calc(280px*var(--logo-scale,1))] lg:max-xl:data-[wide]:h-[calc(31px*var(--logo-scale,1))] xl:h-[calc(37px*var(--logo-scale,1))] lg:!h-[calc(33px*var(--logo-scale,1))] xl:!h-[calc(41px*var(--logo-scale,1))] sm:!max-w-[calc(320px*var(--logo-scale,1))]" src="/assets/media/705aff00-52521c92-d110-4506-a738-7615e40db0b8-1789328445205.png"></a><p class="mt-[21px] max-w-xs text-[13.5px] leading-6 text-foreground">Research peptides, verified lot by lot.</p><p class="aionsci-eyebrow font-aionsci-ui mt-[27px] !text-foreground">Shipping &amp; support hours</p><p class="mt-[10px] text-[13px] text-foreground">Monday – Friday, 9AM – 5PM PST</p></div><div><p class="aionsci-eyebrow font-aionsci-ui !text-foreground">Support</p><ul class="mt-5 space-y-3 text-[13px] leading-5"><li><a class="text-foreground transition-colors hover:text-primary" href="/lab-results">Lab Results</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/faq">FAQ</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/contact">Contact</a></li></ul></div><div><p class="aionsci-eyebrow font-aionsci-ui !text-foreground">Company</p><ul class="mt-5 space-y-3 text-[13px] leading-5"><li><a class="text-foreground transition-colors hover:text-primary" href="/about">About</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/legal/terms">Terms of Service</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/legal/refunds">Refunds &amp; Returns</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/legal/privacy">Privacy</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/legal/research-use-only">Research Use Only</a></li><li><a class="text-foreground transition-colors hover:text-primary" href="/account">Account</a></li></ul></div><div><p class="font-aionsci-display text-[15px] font-bold text-foreground lg:hidden">Newsletter</p><p class="aionsci-eyebrow font-aionsci-ui hidden !text-foreground lg:block">Newsletter</p><p class="mt-5 max-w-xs text-[15px] leading-6 text-foreground lg:max-w-[280px] lg:text-[13.5px] max-lg:mt-1.5 max-lg:text-[13px] max-lg:leading-[21px] max-lg:text-muted-foreground">New compounds, restocks and lab updates, straight to your inbox.</p><form class="mt-5 flex gap-2 lg:items-center max-lg:mt-3 max-lg:h-[52px] max-lg:items-center max-lg:gap-0 max-lg:rounded-full max-lg:border max-lg:border-border max-lg:bg-muted max-lg:p-1" novalidate=""><label for="aionsci-newsletter-email" class="sr-only">Enter your email</label><input id="aionsci-newsletter-email" required="" placeholder="Enter your email" maxlength="200" class="h-12 min-w-0 flex-1 rounded-full border border-border bg-muted px-5 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary max-lg:h-10 max-lg:border-0 max-lg:bg-transparent max-lg:px-4 lg:h-[45px] lg:rounded-[14px] lg:border-muted-foreground/80 lg:bg-[#FAFAFA] lg:px-4 lg:text-[13px]" type="email" value=""><button type="submit" class="aionsci-btn font-aionsci-ui h-12 shrink-0 px-6 text-[13px] !shadow-none disabled:opacity-60 max-lg:h-[42px] max-lg:!px-5 lg:h-[42px] lg:!rounded-[15px] lg:!px-5 lg:!text-[12px]">Subscribe</button></form></div></div><div class="mt-24 border-t border-[#363636] pt-8 text-[11px] leading-5 text-muted-foreground"><p data-lf-ruo="">Disclaimer: These products are intended for laboratory research purposes only, and are not for human or animal consumption. The products are not intended to diagnose, treat, cure, or prevent any disease. The products should not be used as a food, drug, cosmetic, or other household use. By accessing this website or purchasing from this website, you agree that it is your sole responsibility to ensure compliance with applicable laws and regulations within your jurisdiction, and you understand and acknowledge that no information on this website should be construed as medical advice.</p><p class="mt-6 text-[12px]">© 2026 Glo Labs. All rights reserved.</p></div></div></div></footer></div></div></div><section aria-label="Follow us" class="theme-aionsci lf-store px-4 py-5 " style="--primary: 26 13% 25%; --primary-foreground: 0 0% 100%; --secondary: 213 47% 96%; --secondary-foreground: 26 13% 25%; --accent: 33 25% 63%; --background: 0 0% 100%; --foreground: 25 17% 14%; --card: 0 0% 100%; --border: 218 22% 90%; --muted: 213 47% 96%; --logo-scale: 2; --store-zoom: 1; --theme-accent: 33 25% 63%; --card-foreground: 25 17% 14%; --muted-foreground: 28 9% 39%; --accent-foreground: 25 17% 14%; --theme-accent-foreground: 25 17% 14%; --input: 218 22% 90%; --checkout-muted-ink: 27 4% 40%; --checkout-accent-ink: 26 13% 25%; --revive-gold: 33 25% 63%; --revive-gold-soft: 33 25% 93%; --revive-gold-deep: 33 45% 34%; --veridae-forest-deep: 26 13% 14%; --patriot-red-deep: 26 13% 14%; --patriot-red-bright: 26 13% 25%; --veridae-gold-soft: 33 25% 54%; --apex-navy: 25 17% 14%; --apex-navy-deep: 25 17% 14%; --apex-panel: 25 17% 14%; --aionsci-blue-deep: 26 13% 18%; --aionsci-violet: 26 13% 25%; --aionsci-plum: 26 10% 21%; --aionsci-grad-from: 26 30% 13%; --aionsci-grad-to: 26 13% 25%; --aionsci-announce-from: 33 29% 40%; --aionsci-announce-to: 26 13% 25%; --aionsci-well-mint: 26 8% 95%; --aionsci-teal: 33 25% 63%; --aionsci-teal-deep: 33 25% 43%; --aionsci-orange: 33 25% 63%; --aionsci-well-rose: 33 18% 94%; --aionsci-well-lavender: 213 47% 96%; --aionsci-well-grey: 0 0% 97%; --brand-gradient: linear-gradient(120deg, #473e37 0%, #b8a389 100%); --font-display: &quot;Geist&quot;, &quot;Inter&quot;, system-ui, sans-serif; --font-body: &quot;Inter&quot;, system-ui, sans-serif; --font-accent: &quot;Exo 2&quot;, &quot;Inter&quot;, system-ui, sans-serif; background: rgb(255, 255, 255); color: rgba(17, 17, 17, 0.72);"><div class="mx-auto flex max-w-3xl items-center justify-center gap-1.5"><a href="https://www.instagram.com/glolabs.us" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram" class="inline-flex h-10 w-10 items-center justify-center rounded-full opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a><a href="https://tiktok.com/@glolabsus" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)" title="TikTok" class="inline-flex h-10 w-10 items-center justify-center rounded-full opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg></a></div></section><section aria-label="FDA and legal disclaimer" data-lf-compliance="" class="theme-aionsci lf-store border-t px-4 py-8 " style="--primary: 26 13% 25%; --primary-foreground: 0 0% 100%; --secondary: 213 47% 96%; --secondary-foreground: 26 13% 25%; --accent: 33 25% 63%; --background: 0 0% 100%; --foreground: 25 17% 14%; --card: 0 0% 100%; --border: 218 22% 90%; --muted: 213 47% 96%; --logo-scale: 2; --store-zoom: 1; --theme-accent: 33 25% 63%; --card-foreground: 25 17% 14%; --muted-foreground: 28 9% 39%; --accent-foreground: 25 17% 14%; --theme-accent-foreground: 25 17% 14%; --input: 218 22% 90%; --checkout-muted-ink: 27 4% 40%; --checkout-accent-ink: 26 13% 25%; --revive-gold: 33 25% 63%; --revive-gold-soft: 33 25% 93%; --revive-gold-deep: 33 45% 34%; --veridae-forest-deep: 26 13% 14%; --patriot-red-deep: 26 13% 14%; --patriot-red-bright: 26 13% 25%; --veridae-gold-soft: 33 25% 54%; --apex-navy: 25 17% 14%; --apex-navy-deep: 25 17% 14%; --apex-panel: 25 17% 14%; --aionsci-blue-deep: 26 13% 18%; --aionsci-violet: 26 13% 25%; --aionsci-plum: 26 10% 21%; --aionsci-grad-from: 26 30% 13%; --aionsci-grad-to: 26 13% 25%; --aionsci-announce-from: 33 29% 40%; --aionsci-announce-to: 26 13% 25%; --aionsci-well-mint: 26 8% 95%; --aionsci-teal: 33 25% 63%; --aionsci-teal-deep: 33 25% 43%; --aionsci-orange: 33 25% 63%; --aionsci-well-rose: 33 18% 94%; --aionsci-well-lavender: 213 47% 96%; --aionsci-well-grey: 0 0% 97%; --brand-gradient: linear-gradient(120deg, #473e37 0%, #b8a389 100%); --font-display: &quot;Geist&quot;, &quot;Inter&quot;, system-ui, sans-serif; --font-body: &quot;Inter&quot;, system-ui, sans-serif; --font-accent: &quot;Exo 2&quot;, &quot;Inter&quot;, system-ui, sans-serif; background: rgb(255, 255, 255); color: rgba(17, 17, 17, 0.82); border-top-color: rgba(0, 0, 0, 0.12);"><div class="mx-auto max-w-3xl space-y-3 text-[11px] leading-relaxed"><h2 class="text-[10px] font-semibold uppercase tracking-[0.14em] " style="color: rgb(17, 17, 17);">FDA &amp; Legal Disclaimer</h2><p>The statements made within this website have not been evaluated by the US Food and Drug Administration. The products offered by Glo Labs are not intended to diagnose, treat, cure, or prevent any disease.</p><p>All products are sold for in-vitro research and laboratory development use only. They are not for human consumption or diagnostic use.</p><p>Regulatory classification details are provided in our <a class="underline underline-offset-2 transition-colors " href="/legal/terms" style="color: rgb(17, 17, 17);">Terms &amp; Conditions</a> to keep this page focused on product and support information.</p><p>The customer acknowledges the risks associated with handling these products and certifies that they have the proper equipment, facilities, and trained personnel to manage those risks. The customer knowingly accepts these risks and agrees to indemnify and hold Glo Labs harmless from any claims arising from the misuse or misapplication of these products outside of their intended, stated purpose.</p><p><button type="button" class="inline-flex min-h-[44px] items-center text-[13px] underline underline-offset-2 [@media(pointer:fine)]:min-h-6 " style="color: rgb(17, 17, 17);">Your privacy choices</button></p></div></section><link rel="stylesheet" href="/custom.css?v=20261222b" data-glo="css"><div id="glo-gate" class="glo-gate" data-glo="gate" role="dialog" aria-modal="true" aria-labelledby="glo-gate-title" hidden>
 <div class="glo-gate-inner">
 <img class="glo-gate-logo" src="/assets/glo-logo-light.png" alt="Glo Labs" width="539" height="163">
 <h2 id="glo-gate-title">Researcher verification<span>.</span></h2>
@@ -669,4 +672,4 @@ function upd(){btn.disabled=!boxes.every(function(b){return b.checked})}
 boxes.forEach(function(b){b.addEventListener('change',upd)});
 btn.addEventListener('click',function(){if(btn.disabled)return;mark();el.hidden=true;root.classList.remove('glo-gate-open')});
 el.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].slice.call(el.querySelectorAll('input,button:not([disabled]),a')),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
-})();</script><script src="/glo-cart.js?v=20261216a" data-glo="cart"></script></body></html>
+})();</script><script src="/glo-cart.js?v=20261222b" data-glo="cart"></script></body></html>

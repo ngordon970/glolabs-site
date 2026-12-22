@@ -166,67 +166,13 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 
 > Dev-ready write-up of Rounds 13-16 (badges, benefits, categories, FAQ, full-width photo, size pills) with markup, selectors, copy and a QA checklist: see `DEV-HANDOFF-PRODUCT-PAGE.md`.
 
-## Round 17: customer account + integrated affiliate dashboard
+## Rounds 17–21: see `HANDOFF-AUSTIN-DEC-22.md` (start there)
 
-- **New `/account` page**:
-  - Tabs on mobile, sidebar on desktop: **Orders · Profile · Affiliate**.
-  - **Profile:** personal info with edit, change password, shipping/billing addresses, payment note, settings toggles, sign out.
-  - **Orders:** expandable rows with fulfilment status and tracking.
-- **Affiliate tab states:**
-  - Customers see a **"Become a Glo Labs Affiliate"** card and an in-page application form.
-  - Pending applicants see a status timeline and can't re-apply.
-  - Rejected applicants see a short notice.
-  - Approved affiliates see the dashboard: Overview (rates strip, 6 stat cards, performance), Links & codes (copy, QR download, product link generator), Earnings (commission history with Pending/Approved/Paid/Reversed, payout method, payout history), Resources (collapsed: materials, guidelines, briefs, content submission, product request).
-  - Head affiliates also get **Team** (recruitment link, team stats, per-affiliate breakdown, no rate controls).
-- Front end only, on demo data, with a "Design preview" switcher (`/account/?as=customer|pending|rejected|affiliate|head`). Auth, data, approvals, emails and commission logic belong in the Lapis backend.
-- `/affiliate` page: the public application form is replaced by a pointer to `/account#affiliate`.
-- CSS is section 21 of `custom.css`; the QR library is `assets/js/qrcode.min.js` (MIT). Cache-bust is now `?v=20261216a`.
+Everything after Round 16 is bundled into one handoff:
 
-> Full spec for the backend, admin, permissions, migration, API shapes, QA and open questions: see `DEV-HANDOFF-ACCOUNT-AFFILIATE.md`.
+1. **Unlimited BOGO countdown** to Fri Dec 25, 11:59 PM PT (home hero).
+2. **Affiliate program**: the `/account` page with the affiliate dashboard, **instant signup with no approval**, optional TikTok/Instagram, **payout requests** approved by Glo Labs, **head affiliates removed for now**, and rates of 40% new / 15% returning.
 
-## Round 18: Unlimited BOGO replaced by "Buy 2, Get 1 Free"
+The full backend and admin spec is in `DEV-HANDOFF-ACCOUNT-AFFILIATE.md`.
 
-The unlimited BOGO is ending. It gave away half of every large order. The new offer lifts order size and caps the giveaway.
-
-**The rule (cart/checkout logic):**
-- For every 3 compounds in the cart, 1 is free.
-- **At most 2 free per order.**
-- The free units are **always the cheapest units in the cart.**
-- Mix and match any products and sizes. No code needed; it applies automatically.
-- Promo/affiliate codes still stack on top, as they did with BOGO.
-- Still the same as before:
-  - The free Glo H₂O gift is added to every order and doesn't count toward the 3.
-  - Free shipping protection.
-  - Free 2-day shipping at $150, measured after the deal discount.
-
-| Compounds in cart | Free |
-|---|---|
-| 1–2 | 0 |
-| 3–5 | 1 (the cheapest) |
-| 6+ | 2 (the two cheapest) |
-
-`glo-cart.js` `calc()` is the reference implementation. It returns `deal` (the dollar discount), `freeN` and `need` (how many more units until the next free one). `MAX_FREE = 2` is a constant there; in Lapis it should be a setting.
-
-**What changed on the site:**
-- **Announcement bar (every page):** "BUY 2, GET 1 FREE · Add any 3 compounds. The cheapest one is free."
-- **Product-card sticker:** now reads "BUY 2 / GET 1" (CSS `content` in section 8 of `custom.css`).
-- **Callout on product pages, the home grid and the catalog:** "Buy 2, get 1 free. Mix and match." with the rules in one sentence.
-- **Home hero:** the eyebrow reads "Winter sale · Buy 2, Get 1 Free", the countdown says "Sale ends in", and the button says "Shop the sale".
-- **Product-page FAQ:** the question is now "How does Buy 2, Get 1 Free work?" with the new answer.
-- **Cart drawer:**
-  - A new progress strip under the free-shipping bar (section 22 of `custom.css`). It shows 3 dots and messages like "Add 1 more compound and the cheapest one is free", "1 free compound unlocked. Add 3 more for a second free one" and "Max unlocked: 2 free compounds".
-  - The line tag reads "Buy 2 Get 1 · free".
-  - The totals line "BOGO savings" is now "Buy 2, Get 1 Free".
-- **Checkout:** the same totals and savings wording.
-- **Account page:** the open brief is updated.
-- Class names still say `bogo` (`.glo-bogo`, `.gc-bogo`) so nothing else breaks; only the copy and the logic changed. Cache-bust is now `?v=20261222a`.
-
-## Round 19: hero countdown removed
-
-- Removed the "Sale ends in" countdown box (`div.glo-deal`) and its inline `<script data-glo="countdown">` from the home hero (`index.html` and `store/index.html`). The hero is now: eyebrow ("Winter sale · Buy 2, Get 1 Free") → headline → subtext → buttons.
-- The old `.glo-deal` / `.glo-timer` / `.glo-deal-note` rules in `custom.css` are now unused and safe to delete.
-
-## Round 20: standard returning-customer rate is 15%
-
-- Default starting rates for newly approved standard affiliates are now **40% new / 15% returning** (was 20% in the PDF). On `/account`, the invite card and the dashboard rates strip both read the value from `CONFIG.defaultRates`, and the demo commission rows and totals are recalculated to match. `DEV-HANDOFF-ACCOUNT-AFFILIATE.md` is updated.
-- In the admin this is just the default-rate setting. Existing affiliates keep their current rates (no retroactive change).
+> Not shipping: an earlier "Buy 2, Get 1 Free" draft and a "remove the countdown" change were reverted. The BOGO runs until Friday. The B2G1 draft is saved in git history (commit `cb17edf`) in case Noah wants it later.
