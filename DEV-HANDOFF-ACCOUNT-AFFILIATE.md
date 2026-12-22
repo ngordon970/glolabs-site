@@ -53,7 +53,7 @@ Files touched:
 - `assets/js/qrcode.min.js`: QR code generator (qrcode-generator 1.4.4, MIT). It renders the downloadable QR in the browser with no external service. In Next.js use the npm package `qrcode-generator` (or `qrcode`).
 - `custom.css`:
   - **Section 21** holds all `.ac-*` classes, plus the tail rules for `.glo-apply-acct`.
-  - **Section 23** (new) holds the payout request card, the welcome banner and the new status pills.
+  - **Section 23** (new) holds the payout request card, the welcome banner and the new status pills (including `.ac-pill-excluded`).
   - It reuses the checkout's floating-label inputs (`.co-field`, `.co-fields`).
 - `affiliate/index.html`: the public affiliate page.
   - Every "Apply" button now says **Get your code** and points to `/account#affiliate`.
@@ -143,6 +143,7 @@ Status colours, used everywhere:
 
 | Status | Colour | Meaning |
 |---|---|---|
+| No commission | grey | Commission: the affiliate's own order (self-referral). $0 |
 | Pending | grey | Commission: order placed, inside the return window |
 | Available | gold | Commission: confirmed, can be requested |
 | Under review | blue | Payout: requested, waiting for Glo Labs |
@@ -218,9 +219,11 @@ All endpoints are **scoped to the signed-in customer**. Never take a customer or
 6. Return the dashboard payload so the page can show it without reloading.
 
 **Because nobody reviews signups any more, the guardrails have to be on the server:**
-- **Self-referral (important).** Don't pay commission when the order is placed by the affiliate's own customer account. Also block it when the order shares the affiliate's email, phone, shipping address or payment fingerprint, if Lapis exposes these.
+- **Self-referral: block it (Noah confirmed).** Don't pay commission when the order is placed by the affiliate's own customer account. Also block it when the order shares the affiliate's email, phone, shipping address or payment fingerprint, if Lapis exposes these.
   - Without this, anyone can sign up and use their own code for 10% off, then earn 40% back on top.
-  - The customer discount can still apply; only the commission is blocked. **Noah to confirm.**
+  - **The customer discount still applies.** Only the commission is blocked.
+  - Still create the commission row, with status `excluded`, amount 0 and the note "Your own order". The dashboard shows it with a grey "No commission" pill, so the affiliate can see why. The demo has one (#GL-10388).
+  - Admin can override a false match (for example, roommates at the same address).
 - **Rate-limit** the join and code-available endpoints, per account and per IP.
 - **Admin can suspend** any affiliate. A suspended affiliate's code stops working, and the dashboard shows a short notice instead.
 - Admin can rename a code (for example an offensive one) and add words to the blocklist.
@@ -347,7 +350,7 @@ Permissions:
   - Social and payout method can be left blank.
   - A valid submit lands on the dashboard straight away with the code working at checkout.
 - [ ] Signing up twice from the same account returns 409. Two accounts can't take the same code (case-insensitive).
-- [ ] Self-referral: the affiliate buying with their own code gets no commission (once Noah confirms).
+- [ ] Self-referral: an affiliate buying with their own code gets the discount, but the order shows as "No commission" ($0).
 - [ ] Payout request:
   - Disabled under $25. A new commission shows as Pending, then turns Available after 3 days.
   - Can't request more than Available.
@@ -365,8 +368,8 @@ Permissions:
 - Hold window: **3 days** before a commission becomes Available.
 - Head affiliates: **none exist today**. Remove the feature; there's nothing to migrate.
 - Public tiers: **removed**. Rate increases are private, performance-based admin overrides.
+- Self-referral: **blocked**. There's no commission on an affiliate's own orders; the discount still applies.
 
 ## 12. Still open
 
-1. **Self-referral:** block commission when an affiliate buys with their own code? (Recommended: yes. The 10% discount can still apply.)
-2. **Customer discount** on affiliate codes: 10% in the demo.
+1. **Customer discount** on affiliate codes: 10% in the demo.

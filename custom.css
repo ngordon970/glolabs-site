@@ -1440,3 +1440,6 @@ p.ac-empty { text-align: center; }
   .ac-wd-top b { font-size: 32px; }
   .ac-wd .ac-form { max-width: 460px; }
 }
+.ac-pill-excluded { color: #6B6159; background: #F1EBE2; }
+.ac-cm-excluded strong { color: #9A8F85; }
+.ac-cm-excluded .ac-cm-note { color: #6B6159; }

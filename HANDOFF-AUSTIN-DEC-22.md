@@ -16,7 +16,7 @@ python -m http.server 8000
 
 Then open `http://localhost:8000/store/` (hero) and `http://localhost:8000/account/` (account and affiliate).
 
-**CSS:** paste the whole `custom.css` into the Lapis Custom CSS box, as before. The cache-bust on every page is now `?v=20261222b`.
+**CSS:** paste the whole `custom.css` into the Lapis Custom CSS box, as before. The cache-bust on every page is now `?v=20261222c`.
 
 ---
 
@@ -115,7 +115,7 @@ Try it: `/account/?as=customer` → Affiliate tab → Get my affiliate code. The
    - Copies the default rates (40/15) and sends a welcome email.
    - Code is unique, case-insensitive; 409 if it's taken or the customer is already an affiliate.
 2. **Server-side guardrails**, since nobody reviews signups any more:
-   - **No commission on self-referred orders** (Noah to confirm).
+   - **No commission on self-referred orders** (Noah confirmed). Match the affiliate's own account, plus email, phone, address or payment where available. The discount still applies, and the order shows on their dashboard as "No commission".
    - Rate limits, a code blocklist, and admin suspend and rename.
 3. **Payout requests:**
    - `POST /api/affiliate/payout-requests` with validation: at least the minimum, no more than available, a payout method saved, one open request at a time.
@@ -139,8 +139,8 @@ Try it: `/account/?as=customer` → Affiliate tab → Get my affiliate code. The
 - Head affiliates: **none exist**. Remove the feature.
 - Public tiers: **removed**. Rate bumps are private admin overrides.
 - Saturday: **Buy 2, Get 1 Free** replaces the BOGO. That's a separate handoff.
+- Self-referral: **blocked**. An affiliate using their own code gets the discount but no commission. Show the order as "No commission" ($0).
 
 ## Still open (doesn't block the front end)
 
-1. Block commission when an affiliate buys with their own code? (Recommended: yes.)
-2. Customer discount on affiliate codes: is 10% right?
+1. Customer discount on affiliate codes: is 10% right?
