@@ -93,7 +93,7 @@ These cost time already:
 **CSS:** section 18, "benefits rows" block (`.glo-perks`, `.glo-perk`, `.glo-perk-ic`, `.glo-perk-tx`).
 
 **Notes**
-- These claims must match what the store really does (free shipping threshold, protection, the gift). They are tied to the cart rules from Round 9: free Glo H₂O auto-added to every order, free shipping protection, free 2-day shipping at $150 (measured after BOGO savings). If any rule changes, change this copy.
+- These claims must match what the store really does (free shipping threshold, protection, the gift). They are tied to the cart rules from Round 9: free Glo H₂O auto-added to every order, free shipping protection, free 2-day shipping at $150 (measured after deal savings; the BOGO was replaced by Buy 2, Get 1 Free in Round 18). If any rule changes, change this copy.
 - The older Lapis perks `ul` (2-3 day delivery, ships from USA, etc.) is still hidden by an earlier `custom.css` rule (`.aionsci-pdp-rise-late > ul`) as before; these rows replace it visually.
 
 ## C. Compound categories
@@ -175,7 +175,7 @@ Category names follow Evo's. They are navigation labels, not claims. Keep wordin
 |----------|--------|
 | How do I know the purity? | Every lot is tested by an independent third-party lab, and the certificate of analysis is published right above on each product page. You can also look up any lot on the Lab results page. (link: `/lab-results`) |
 | How fast will my order arrive? | Most orders arrive in 2-3 days on average. Shipping is free 2-day air on orders over $150, and you'll get tracking by email once your order ships. |
-| How does the BOGO work? | Pick any two compounds and the cheaper one is free. There is no limit and no code: it applies automatically at checkout. Add four compounds and the two cheaper ones are free. |
+| How does Buy 2, Get 1 Free work? | Add any 3 compounds and the cheapest one is free. Mix and match any products and sizes. Add 6 and the two cheapest are free (up to 2 free per order). No code needed: it applies automatically at checkout. |
 | What payment options are accepted? | Credit and debit cards (including Apple Pay and Google Pay), plus Venmo, Cash App, PayPal and Zelle. With Venmo, Cash App, PayPal or Zelle you send payment first using a code shown at checkout, then place your order. |
 | Is anything included with my order? | Yes. Every order comes with a free vial of Glo H₂O (BAC) as a complimentary gift, plus free shipping protection. |
 | What if my order arrives damaged or lost? | Every order includes free shipping protection. If something arrives damaged or never shows up, contact us with your order number and we'll help sort it out. Details are in our Shipping & Refund Policy. (links: `/contact`, `/legal/refunds`) |

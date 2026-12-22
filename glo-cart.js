@@ -1,10 +1,11 @@
 /* Glo Labs cart drawer (design stand-in).
    Slide-out cart on every page, state in localStorage. In Lapis this UI + rules would come from the real cart.
-   Rules shown here: free-shipping bar at $150 (after BOGO savings), unlimited BOGO (every second unit by price, the cheaper of each pair, is free),
+   Rules shown here: free-shipping bar at $150 (after deal savings), Buy 2 Get 1 Free (one free unit for every 3 units in the cart,
+   at most MAX_FREE = 2 per order; the free units are always the cheapest ones in the cart),
    Glo H2O (BAC) added free to every order as a gift, free shipping protection on every order. */
 (function () {
   var P = {"glp-3rt-81tl": {"n": "GLP-3 (RT)", "s": ["10MG", "20MG", "30MG"], "p": 64.99, "i": "/assets/media/3956716d-52521c92-d110-4506-a738-7615e40db0b8-1795134976544.png"}, "bpc-157-glga": {"n": "BPC-157", "s": ["10MG"], "p": 49.99, "i": "/assets/media/bda76a70-52521c92-d110-4506-a738-7615e40db0b8-1795134800465.png"}, "ghk-cu-fags": {"n": "GHK-Cu", "s": ["50MG", "100MG"], "p": 34.99, "i": "/assets/media/41b979a3-52521c92-d110-4506-a738-7615e40db0b8-1795134847340.png"}, "cjc-1295-no-dac-ipamorelin-ql89": {"n": "CJC (No DAC) + Ipa", "s": ["10MG"], "p": 64.99, "i": "/assets/media/fdd08f3a-52521c92-d110-4506-a738-7615e40db0b8-1795134819454.png"}, "glo-h2o-yio6": {"n": "Glo H₂O (BAC)", "s": ["10ML"], "p": 13.99, "i": "/assets/media/e9b9ca59-52521c92-d110-4506-a738-7615e40db0b8-1795637753595.png"}, "mots-c-sx1e": {"n": "MOTS-c", "s": ["10MG", "40MG"], "p": 42.99, "i": "/assets/media/01c77f7d-52521c92-d110-4506-a738-7615e40db0b8-1795135143566.png"}, "klow-2dfy": {"n": "KLOW", "s": ["80MG"], "p": 99.99, "i": "/assets/media/1452244a-52521c92-d110-4506-a738-7615e40db0b8-1795135061040.png"}, "kpv-7xkp": {"n": "KPV", "s": ["10MG"], "p": 44.99, "i": "/assets/media/366f77e6-52521c92-d110-4506-a738-7615e40db0b8-1795135076949.png"}, "tesamorelin-n0jz": {"n": "Tesamorelin", "s": ["10MG"], "p": 79.99, "i": "/assets/media/198786ec-52521c92-d110-4506-a738-7615e40db0b8-1795135236754.png"}, "melanotan-1-nlog": {"n": "Melanotan I", "s": ["10MG"], "p": 34.99, "i": "/assets/media/aafbc8af-52521c92-d110-4506-a738-7615e40db0b8-1795135097631.png"}, "melanotan-ii-ozot": {"n": "Melanotan II", "s": ["10MG"], "p": 34.99, "i": "/assets/media/0fad79e9-52521c92-d110-4506-a738-7615e40db0b8-1795135123036.png"}, "nad-6pub": {"n": "NAD+", "s": ["500MG"], "p": 69.99, "i": "/assets/media/0234580f-52521c92-d110-4506-a738-7615e40db0b8-1795135183804.png"}, "wolverine-0qgz": {"n": "Wolverine", "s": ["10MG"], "p": 72.99, "i": "/assets/media/ea0be380-52521c92-d110-4506-a738-7615e40db0b8-1795135254416.png"}, "glow-2nkb": {"n": "GLOW", "s": ["70MG"], "p": 79.99, "i": "/assets/media/2a13a869-52521c92-d110-4506-a738-7615e40db0b8-1795134911751.png"}, "glutathione-3z7c": {"n": "Glutathione", "s": ["600MG"], "p": 39.99, "i": "/assets/media/0b016cdf-52521c92-d110-4506-a738-7615e40db0b8-1795135017847.png"}, "semax-viic": {"n": "Semax", "s": ["10MG"], "p": 29.99, "i": "/assets/media/0d6bb784-52521c92-d110-4506-a738-7615e40db0b8-1795135217850.png"}, "selank-wcca": {"n": "Selank", "s": ["10MG"], "p": 29.99, "i": "/assets/media/441c71cc-52521c92-d110-4506-a738-7615e40db0b8-1795135201345.png"}, "ipamorelin-c0gv": {"n": "Ipamorelin", "s": ["10MG"], "p": 44.99, "i": "/assets/media/7455a80d-52521c92-d110-4506-a738-7615e40db0b8-1795135040761.png"}};
-  var GIFT_SLUG = 'glo-h2o-yio6', FREE_AT = 150, SHIP = 9.95, K = 'glo-cart-v1';
+  var GIFT_SLUG = 'glo-h2o-yio6', FREE_AT = 150, SHIP = 9.95, MAX_FREE = 2, K = 'glo-cart-v1';
   var listeners = [];
 
   function load() { try { var c = JSON.parse(localStorage.getItem(K)); return Array.isArray(c) ? c.filter(function (x) { return P[x.slug] && x.q > 0; }) : []; } catch (e) { return []; } }
@@ -17,13 +18,17 @@
       var p = P[c.slug]; for (var k = 0; k < c.q; k++) units.push({ i: i, p: p.p });
       return { idx: i, slug: c.slug, size: c.size, q: c.q, n: p.n, img: p.i, price: p.p, free: 0 };
     });
-    var sub = units.reduce(function (a, u) { return a + u.p; }, 0), bogo = 0;
-    units.slice().sort(function (a, b) { return b.p - a.p; }).forEach(function (u, k) { if (k % 2 === 1) { lines[u.i].free++; bogo += u.p; } });
+    var sub = units.reduce(function (a, u) { return a + u.p; }, 0), deal = 0, freeN = 0;
+    // one free unit per 3 in the cart (max MAX_FREE); the free ones are always the cheapest units
+    freeN = Math.min(MAX_FREE, Math.floor(units.length / 3));
+    units.slice().sort(function (a, b) { return a.p - b.p; }).slice(0, freeN).forEach(function (u) { lines[u.i].free++; deal += u.p; });
     var has = units.length > 0, g = P[GIFT_SLUG];
-    var net = sub - bogo, ship = !has || net >= FREE_AT ? 0 : SHIP;
+    var net = sub - deal, ship = !has || net >= FREE_AT ? 0 : SHIP;
     var giftVal = has ? g.p : 0;
-    return { lines: lines, count: units.length, sub: sub, bogo: bogo, net: net, ship: ship, total: net + ship, has: has,
-      gift: has ? { n: g.n, size: g.s[0], img: g.i, price: g.p } : null, saved: bogo + giftVal, giftVal: giftVal, left: FREE_AT - net };
+    // units still to add before the next free one (0 once the max is reached)
+    var need = freeN >= MAX_FREE ? 0 : (freeN + 1) * 3 - units.length;
+    return { lines: lines, count: units.length, sub: sub, deal: deal, freeN: freeN, need: need, net: net, ship: ship, total: net + ship, has: has,
+      gift: has ? { n: g.n, size: g.s[0], img: g.i, price: g.p } : null, saved: deal + giftVal, giftVal: giftVal, left: FREE_AT - net };
   }
 
   function emit() { store(cart); render(); listeners.forEach(function (f) { try { f(); } catch (e) {} }); }
@@ -45,11 +50,12 @@
   drawer.innerHTML =
     '<header class="gc-head"><div><h2>Your cart</h2><p data-gc="count"></p></div><button type="button" class="gc-x" data-gc-close aria-label="Close cart">' + X + '</button></header>' +
     '<div class="gc-scroll"><div class="gc-fsb" data-gc="fsb"><p data-gc="fsb-text"></p><div class="gc-track"><div data-gc="fsb-fill"></div></div></div>' +
+    '<div class="gc-deal" data-gc="deal"><span class="gc-deal-ic" aria-hidden="true">BUY 2<br>GET 1</span><p data-gc="deal-text"></p><div class="gc-deal-dots" data-gc="deal-dots" aria-hidden="true"></div></div>' +
     '<ul class="gc-items" data-gc="items"></ul>' +
     '<div class="gc-empty" data-gc="empty" hidden><p>Your cart is empty.</p><a class="glo-btn glo-btn-gold" href="/catalog">Browse compounds <span aria-hidden="true">→</span></a></div></div>' +
     '<footer class="gc-foot" data-gc="foot">' +
     '<form class="gc-promo" data-gc="promo"><input type="text" placeholder="Promo code" aria-label="Promo code" autocomplete="off"><button type="submit">Apply</button></form><p class="gc-promo-note" data-gc="promo-note" hidden></p>' +
-    '<dl class="gc-totals"><div><dt>Subtotal</dt><dd data-gc="sub"></dd></div><div class="gc-bogo" data-gc="bogo-row"><dt>BOGO savings</dt><dd data-gc="bogo"></dd></div>' +
+    '<dl class="gc-totals"><div><dt>Subtotal</dt><dd data-gc="sub"></dd></div><div class="gc-bogo" data-gc="bogo-row"><dt>Buy 2, Get 1 Free</dt><dd data-gc="bogo"></dd></div>' +
     '<div><dt>Shipping</dt><dd data-gc="ship"></dd></div><div><dt>Shipping protection</dt><dd class="gc-ok">Free</dd></div>' +
     '<div class="gc-total"><dt>Total</dt><dd data-gc="total"></dd></div></dl>' +
     '<div class="gc-save" data-gc="save"><b data-gc="save-main"></b><small data-gc="save-sub"></small></div>' +
@@ -61,7 +67,7 @@
   function lineHtml(l) {
     var full = l.price * l.q, due = l.price * (l.q - l.free), f = l.free;
     var price = f ? '<span class="gc-was">' + m(full) + '</span>' + (due ? '<b>' + m(due) + '</b>' : '<b class="gc-free">FREE</b>') : '<b>' + m(full) + '</b>';
-    var tag = f ? '<span class="gc-tag">BOGO · ' + (f === l.q ? (l.q > 1 ? 'all ' + f + ' free' : 'free') : f + ' of ' + l.q + ' free') + '</span>' : '';
+    var tag = f ? '<span class="gc-tag">Buy 2 Get 1 · ' + (f === l.q ? (l.q > 1 ? 'all ' + f + ' free' : 'free') : f + ' of ' + l.q + ' free') + '</span>' : '';
     return '<li class="gc-item"><a class="gc-img" href="/catalog/' + l.slug + '"><img src="' + l.img + '" alt=""></a><div class="gc-info"><a class="gc-name" href="/catalog/' + l.slug + '">' + l.n + '</a>' +
       '<p class="gc-size">' + l.size + '</p>' + tag + '<div class="gc-qty" role="group" aria-label="Quantity for ' + l.n + '"><button type="button" data-dec="' + l.idx + '" aria-label="Decrease quantity">−</button><span>' + l.q + '</span><button type="button" data-inc="' + l.idx + '" aria-label="Increase quantity">+</button></div></div>' +
       '<div class="gc-side"><button type="button" class="gc-rm" data-rm="' + l.idx + '" aria-label="Remove ' + l.n + '">' + X + '</button><div class="gc-p">' + price + '</div></div></li>';
@@ -80,11 +86,18 @@
     q('fsb-text').innerHTML = !t.has ? 'Free 2-day shipping on orders over $150' : t.left <= 0 ? CHK + ' You unlocked <b>free 2-day shipping</b>' : 'You\'re <b>' + m(t.left) + '</b> away from free 2-day shipping';
     q('fsb-fill').style.width = Math.min(100, Math.max(t.has ? 4 : 0, t.net / FREE_AT * 100)) + '%';
     q('sub').textContent = m(t.sub);
-    q('bogo').textContent = '−' + m(t.bogo); q('bogo-row').hidden = !t.bogo;
+    q('bogo').textContent = '−' + m(t.deal); q('bogo-row').hidden = !t.deal;
+    var d = q('deal'); d.hidden = !t.has; d.toggleAttribute('data-max', t.need === 0);
+    q('deal-text').innerHTML = t.need === 0 ? CHK + '&nbsp;Max unlocked: <b>2 free compounds</b>'
+      : t.need === 1 ? 'Add <b>1 more compound</b> and the cheapest one is <b>free</b>'
+      : t.need === 2 ? 'Add <b>2 more compounds</b> and get one of them <b>free</b>'
+      : CHK + '&nbsp;<b>1 free compound</b> unlocked. Add 3 more for a <b>second free one</b>';
+    var inGroup = t.need === 0 ? 3 : 3 - t.need;
+    q('deal-dots').innerHTML = [0, 1, 2].map(function (k) { return '<i' + (k < inGroup ? ' class="on"' : '') + (k === 2 ? ' data-free' : '') + '></i>'; }).join('');
     var s = q('ship'); s.textContent = t.ship ? m(t.ship) : 'Free'; s.className = t.ship ? '' : 'gc-ok';
     q('total').textContent = m(t.total);
     q('save-main').innerHTML = 'You\'re saving <span>' + m(t.saved) + '</span> on this order';
-    q('save-sub').textContent = (t.bogo ? m(t.bogo) + ' BOGO + ' : '') + m(t.giftVal) + ' free Glo H₂O gift';
+    q('save-sub').textContent = (t.deal ? m(t.deal) + ' Buy 2 Get 1 + ' : '') + m(t.giftVal) + ' free Glo H₂O gift';
     var n = t.count;
     [].forEach.call(document.querySelectorAll('a[aria-label^="Cart"]'), function (a) {
       a.setAttribute('aria-label', 'Cart (' + n + ')');
@@ -109,7 +122,7 @@
     var f = [].slice.call(drawer.querySelectorAll('a[href],button:not([disabled]),input')).filter(function (x) { return x.offsetParent; }), a = f[0], z = f[f.length - 1];
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
-  q('promo').addEventListener('submit', function (e) { e.preventDefault(); var n = q('promo-note'); n.textContent = 'Promo codes are applied at checkout. BOGO needs no code.'; n.hidden = false; });
+  q('promo').addEventListener('submit', function (e) { e.preventDefault(); var n = q('promo-note'); n.textContent = 'Promo codes are applied at checkout. Buy 2, Get 1 Free needs no code.'; n.hidden = false; });
 
   /* ---------- hooks into the existing pages ---------- */
   function slugFrom(el) { var a = el.querySelector('a[href^="/catalog/"]'); return a ? a.getAttribute('href').replace('/catalog/', '').replace(/\/$/, '') : null; }
@@ -136,7 +149,7 @@
 
   document.body.appendChild(overlay); document.body.appendChild(drawer);
   window.addEventListener('storage', function (e) { if (e.key === K) { cart = load(); render(); listeners.forEach(function (f) { f(); }); } });
-  window.GloCart = { calc: calc, open: open, close: close, on: function (f) { listeners.push(f); }, remove: remove, setQty: setQty, add: add, money: m, product: function (s) { return P[s]; }, FREE_AT: FREE_AT, SHIP: SHIP };
+  window.GloCart = { calc: calc, open: open, close: close, on: function (f) { listeners.push(f); }, remove: remove, setQty: setQty, add: add, money: m, product: function (s) { return P[s]; }, FREE_AT: FREE_AT, SHIP: SHIP, MAX_FREE: MAX_FREE };
 
   /* ---------- mobile menu: open/close for the full-screen panel (the Lapis toggle script isn't in this snapshot) ---------- */
   (function () {

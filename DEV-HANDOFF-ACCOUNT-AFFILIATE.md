@@ -173,7 +173,7 @@ The demo objects in the script mirror these shapes. Field names are suggestions;
 
 ### 3.3 Calculation base
 - Commission is calculated on **eligible product revenue after discounts**, excluding shipping and tax.
-- Free items have no revenue, so they earn nothing: the BOGO free unit and the free Glo H₂O gift.
+- Free items have no revenue, so they earn nothing: the Buy 2, Get 1 Free unit and the free Glo H₂O gift.
 - "New vs returning" is decided per order: is this the customer's first paid order?
 
 ### 3.4 Not retroactive

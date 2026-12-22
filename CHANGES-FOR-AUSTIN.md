@@ -183,3 +183,40 @@ Removed: the "Tap to zoom" pill, the carousel dots under the photo (swiping stil
 - CSS is section 21 of `custom.css`; the QR library is `assets/js/qrcode.min.js` (MIT). Cache-bust is now `?v=20261216a`.
 
 > Full spec for the backend, admin, permissions, migration, API shapes, QA and open questions: see `DEV-HANDOFF-ACCOUNT-AFFILIATE.md`.
+
+## Round 18: Unlimited BOGO replaced by "Buy 2, Get 1 Free"
+
+The unlimited BOGO is ending. It gave away half of every large order. The new offer lifts order size and caps the giveaway.
+
+**The rule (cart/checkout logic):**
+- For every 3 compounds in the cart, 1 is free.
+- **At most 2 free per order.**
+- The free units are **always the cheapest units in the cart.**
+- Mix and match any products and sizes. No code needed; it applies automatically.
+- Promo/affiliate codes still stack on top, as they did with BOGO.
+- Still the same as before:
+  - The free Glo H₂O gift is added to every order and doesn't count toward the 3.
+  - Free shipping protection.
+  - Free 2-day shipping at $150, measured after the deal discount.
+
+| Compounds in cart | Free |
+|---|---|
+| 1–2 | 0 |
+| 3–5 | 1 (the cheapest) |
+| 6+ | 2 (the two cheapest) |
+
+`glo-cart.js` `calc()` is the reference implementation. It returns `deal` (the dollar discount), `freeN` and `need` (how many more units until the next free one). `MAX_FREE = 2` is a constant there; in Lapis it should be a setting.
+
+**What changed on the site:**
+- **Announcement bar (every page):** "BUY 2, GET 1 FREE · Add any 3 compounds. The cheapest one is free."
+- **Product-card sticker:** now reads "BUY 2 / GET 1" (CSS `content` in section 8 of `custom.css`).
+- **Callout on product pages, the home grid and the catalog:** "Buy 2, get 1 free. Mix and match." with the rules in one sentence.
+- **Home hero:** the eyebrow reads "Winter sale · Buy 2, Get 1 Free", the countdown says "Sale ends in", and the button says "Shop the sale".
+- **Product-page FAQ:** the question is now "How does Buy 2, Get 1 Free work?" with the new answer.
+- **Cart drawer:**
+  - A new progress strip under the free-shipping bar (section 22 of `custom.css`). It shows 3 dots and messages like "Add 1 more compound and the cheapest one is free", "1 free compound unlocked. Add 3 more for a second free one" and "Max unlocked: 2 free compounds".
+  - The line tag reads "Buy 2 Get 1 · free".
+  - The totals line "BOGO savings" is now "Buy 2, Get 1 Free".
+- **Checkout:** the same totals and savings wording.
+- **Account page:** the open brief is updated.
+- Class names still say `bogo` (`.glo-bogo`, `.gc-bogo`) so nothing else breaks; only the copy and the logic changed. Cache-bust is now `?v=20261222a`.
