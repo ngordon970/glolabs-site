@@ -295,6 +295,13 @@ Noah: "We're going to remove head affiliates completely for now."
 
 - **New:** Payout requests queue (section 4).
 - **New:** Default rates (40/15), minimum payout ($25) and hold window (3 days) as settings, not code.
+- **New: editable commission rates (Noah's requirement).** The new-customer % and returning-customer % must be editable by Glo Labs at any time, with no developer involved. Stand-in screen to copy: `/admin-rates/` in this repo.
+  - **Default rates:** two number fields (today 40 and 15). Applies to affiliates who sign up after the change. Existing affiliates are not touched.
+  - **Per-affiliate rates:** on each affiliate's admin record, editable new % and returning %, independent of each other (for example 50 / 25). Leaving them blank means "use the default".
+  - **Values:** any number from 0 to 100, decimals allowed (for example 12.5). Reject anything else with a clear message. Never hardcode 40 or 15 anywhere.
+  - **Effect:** a change applies to **new orders only**. Past and pending commissions keep the rate they were created with.
+  - **Dashboard:** the affiliate sees their own current rates (`rates` in the affiliate payload). The public `/affiliate` page and the invite card read the **default** rates from `GET /api/affiliate/config`, so editing the defaults updates the marketing copy too.
+  - **Audit:** log who changed which rate, when, and the old and new values.
 - **No longer needed:** the applications approve/reject queue. Keep it if it's harmless; nothing feeds it now.
 - Per-affiliate rate overrides; suspend and reactivate; rename a code; the code blocklist.
 - Payout methods list (feeds `config.payoutMethods`).
@@ -361,6 +368,8 @@ Permissions:
 - [ ] No Team tab, head badge or recruit link anywhere. `?recruit=` does nothing.
 - [ ] Copy buttons, QR scan and download, and product links all work on iOS Safari and Android Chrome.
 - [ ] A rate change in admin affects only new orders.
+- [ ] Admin can edit the default new % and returning %, and a single affiliate's two rates, with no code change. Invalid values (negative, over 100, blank) are rejected.
+- [ ] Editing the defaults updates the `/affiliate` page and invite card, and leaves existing affiliates' rates alone.
 
 ## 11. Decided by Noah (Dec 22)
 

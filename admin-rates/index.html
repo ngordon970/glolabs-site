@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Affiliate rates (admin stand-in) | Glo Labs</title>
+<style>
+:root{--brown:#4A4038;--gold:#B8862B;--cream:#F6F2EC;--line:#E9E2D8;--ink:#1F1915}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:500 15px/1.45 Inter,system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 4px;color:var(--brown)}h2{font-size:17px;margin:0 0 4px}
+.sub{color:#6B6159;margin:0 0 20px}.note{background:#FFF8E4;border:1px solid #E8D299;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#6B6159;text-transform:uppercase;letter-spacing:.04em}
+.pct{position:relative}.pct input{width:130px;padding:11px 28px 11px 12px;border:1px solid #D9D0C4;border-radius:12px;font:700 18px Inter,system-ui,sans-serif;color:var(--ink)}
+.pct:after{content:"%";position:absolute;right:12px;bottom:11px;font-weight:700;color:#6B6159}
+.pct input:focus{outline:2px solid var(--gold);border-color:var(--gold)}.pct input.bad{border-color:#B3261E;outline-color:#B3261E}
+button{font:700 14px Inter,system-ui,sans-serif;border:0;border-radius:999px;padding:12px 20px;cursor:pointer}
+.go{background:var(--brown);color:#fff}.ghost{background:transparent;border:1px solid #D9D0C4;color:var(--brown)}
+table{width:100%;border-collapse:collapse;margin-top:10px}th{font-size:11px;text-align:left;color:#6B6159;text-transform:uppercase;letter-spacing:.04em;padding:6px 6px}
+td{padding:8px 6px;border-top:1px solid var(--line)}td .pct input{width:96px;padding:8px 24px 8px 10px;font-size:15px}td .pct:after{bottom:8px;right:9px}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#EFE8DC;color:var(--brown)}.tag.cust{background:#FFF8E4;color:#8A6420;border:1px solid #E8D299}
+.msg{min-height:20px;margin:10px 0 0;font-size:13px;font-weight:700;color:#1E7A4A}.err{color:#B3261E}
+.hint{font-size:12px;color:#6B6159;margin:8px 0 0}
+</style></head><body><main>
+<h1>Affiliate commission rates</h1>
+<p class="sub">Edit the defaults and any single affiliate's rates, whenever you want.</p>
+<div class="note"><b>Stand-in screen.</b> It saves to this browser only so you can preview the effect on <a href="/account/">/account/</a>. In Lapis this belongs in the admin (see section 5 and 7 of <code>DEV-HANDOFF-ACCOUNT-AFFILIATE.md</code>).</div>
+
+<section class="card"><h2>Default rates (new affiliates)</h2>
+<p class="hint" style="margin:0 0 12px">Copied onto each affiliate when they sign up. Changing this does not touch existing affiliates.</p>
+<div class="row">
+<label>New customers<span class="pct"><input id="dn" type="number" min="0" max="100" step="0.5" inputmode="decimal"></span></label>
+<label>Returning customers<span class="pct"><input id="dr" type="number" min="0" max="100" step="0.5" inputmode="decimal"></span></label>
+</div></section>
+
+<section class="card"><h2>Per-affiliate rates</h2>
+<p class="hint" style="margin:0">Custom rates override the defaults for that affiliate only. Clear both boxes to go back to the defaults.</p>
+<table><thead><tr><th>Affiliate</th><th>New</th><th>Returning</th><th></th></tr></thead><tbody id="rows"></tbody></table></section>
+
+<div class="row"><button class="go" id="save">Save rates</button><button class="ghost" id="reset">Reset to 40 / 15</button></div>
+<p class="msg" id="msg" role="status"></p>
+<p class="hint">Rate changes apply to <b>new orders only</b>. Past commissions are never recalculated.</p>
+</main>
+<script>
+(function(){
+var KEY='glo_admin_rates',FACT={defaults:{newPct:40,returningPct:15},overrides:{}};
+var AFFS=[{code:'ALEX',name:'Alex Morgan'},{code:'JESSE',name:'Jesse'},{code:'ELLIE',name:'Ellie'}];
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.defaults)return o}catch(e){}return JSON.parse(JSON.stringify(FACT))}
+var S=load(),$=function(i){return document.getElementById(i)};
+function ov(c){return S.overrides[c]||null}
+function draw(){
+  $('dn').value=S.defaults.newPct;$('dr').value=S.defaults.returningPct;
+  $('rows').innerHTML=AFFS.map(function(a){var o=ov(a.code);
+    return '<tr><td><b>'+a.name+'</b><br><small>'+a.code+'</small></td>'+
+    '<td><span class="pct"><input data-c="'+a.code+'" data-k="newPct" type="number" min="0" max="100" step="0.5" placeholder="'+S.defaults.newPct+'" value="'+(o?o.newPct:'')+'"></span></td>'+
+    '<td><span class="pct"><input data-c="'+a.code+'" data-k="returningPct" type="number" min="0" max="100" step="0.5" placeholder="'+S.defaults.returningPct+'" value="'+(o?o.returningPct:'')+'"></span></td>'+
+    '<td><span class="tag'+(o?' cust':'')+'">'+(o?'Custom':'Default')+'</span></td></tr>'}).join('');
+}
+function ok(v){return v!==''&&isFinite(v)&&+v>=0&&+v<=100}
+function say(t,bad){$('msg').textContent=t;$('msg').className='msg'+(bad?' err':'')}
+$('save').onclick=function(){
+  var bad=false,n=$('dn'),r=$('dr');[n,r].forEach(function(i){i.classList.toggle('bad',!ok(i.value));bad=bad||!ok(i.value)});
+  var ovs={};document.querySelectorAll('#rows tr').forEach(function(tr){
+    var ins=tr.querySelectorAll('input'),a=ins[0].value,b=ins[1].value,c=ins[0].dataset.c;
+    ins.forEach(function(i){i.classList.remove('bad')});
+    if(a===''&&b==='')return;
+    if(!ok(a)||!ok(b)){ins.forEach(function(i){if(!ok(i.value))i.classList.add('bad')});bad=true;return}
+    ovs[c]={newPct:+a,returningPct:+b}});
+  if(bad){say('Enter a number from 0 to 100 in the highlighted boxes (an affiliate needs both rates, or neither).',true);return}
+  S={defaults:{newPct:+n.value,returningPct:+r.value},overrides:ovs};
+  localStorage.setItem(KEY,JSON.stringify(S));draw();say('Saved. New orders use these rates. Open /account/ to see them.')};
+$('reset').onclick=function(){S=JSON.parse(JSON.stringify(FACT));localStorage.removeItem(KEY);draw();say('Back to 40 / 15 with no custom rates.')};
+draw();
+})();
+</script></body></html>

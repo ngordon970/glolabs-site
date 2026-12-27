@@ -81,10 +81,16 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
      AFF / TEAM come from the signed-in customer's API responses.
      See DEV-HANDOFF-ACCOUNT-AFFILIATE.md for the data contract.
      =================================================================== */
+  // Preview only: /admin-rates/ saves edits to this browser. In production these come from admin settings (see DEV-HANDOFF-ACCOUNT-AFFILIATE.md).
+  function adminRates() {
+    var f = { defaults: { newPct: 40, returningPct: 15 }, overrides: {} };
+    try { var o = JSON.parse(localStorage.getItem('glo_admin_rates') || 'null'); if (o && o.defaults) { f.defaults = o.defaults; f.overrides = o.overrides || {}; } } catch (e) {}
+    return f;
+  }
   var CONFIG = {
     site: 'https://glolabs.us',
     // Starting rates for every NEW affiliate (admin-editable). Signup is instant: no application, no approval.
-    defaultRates: { newPct: 40, returningPct: 15 },
+    defaultRates: (adminRates().defaults),
     // Payout methods offered to affiliates (admin-editable list).
     payoutMethods: [
       { id: 'venmo', name: 'Venmo', ph: '@username' },
@@ -118,7 +124,7 @@ window.__GLO_PRODUCTS=[{"slug": "glp-3rt-81tl", "name": "GLP-3 (RT)", "img": "/a
     return {
       code: 'ALEX',
       discountPct: 10,
-      rates: { newPct: 40, returningPct: 15 },
+      rates: adminRates().overrides.ALEX || { newPct: 40, returningPct: 15 },
       stats: { sales: 4862.40, salesMonth: 612.75, earned: 1398.09, pending: 90.40, available: 127.57, requested: 0, paid: 1180.12 },
       perf: {
         d30: { clicks: 1284, orders: 21, revenue: 1428.60, newSales: 918.40, retSales: 510.20 },

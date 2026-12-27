@@ -230,3 +230,8 @@ The unlimited BOGO is ending. It gave away half of every large order. The new of
 
 - Default starting rates for newly approved standard affiliates are now **40% new / 15% returning** (was 20% in the PDF). On `/account`, the invite card and the dashboard rates strip both read the value from `CONFIG.defaultRates`, and the demo commission rows and totals are recalculated to match. `DEV-HANDOFF-ACCOUNT-AFFILIATE.md` is updated.
 - In the admin this is just the default-rate setting. Existing affiliates keep their current rates (no retroactive change).
+
+## Round 21: editable commission rates
+
+- New stand-in admin screen `/admin-rates/`: edit the default new-customer % and returning-customer % (today 40 / 15), and set custom rates for one affiliate. Values 0 to 100, decimals allowed. Preview only; it saves to the browser and the `/account/` page reads it.
+- Real requirement for Lapis: rates are admin settings, not code; changes apply to new orders only. Full spec in `DEV-HANDOFF-ACCOUNT-AFFILIATE.md` section 7.
